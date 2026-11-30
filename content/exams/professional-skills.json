@@ -93,16 +93,48 @@
      "parts": [
       {
        "type": "num",
+       "stem": "Convert 2.5 × 10⁻⁷ m into nm.",
+       "value": 250.0,
+       "marks": 1,
+       "unit": "nm",
+       "working": "2.5 × 10⁻⁷ ÷ 10⁻⁹ = <b>250 nm</b>.",
+       "rtol": 0.02,
+       "id": "maths-mock-1-q3a"
+      }
+     ],
+     "id": "maths-mock-1-q3"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
        "stem": "A mitochondrion measures 12 mm on a micrograph taken at × 15 000 magnification. What is its actual length in µm?",
        "value": 0.8,
        "marks": 1,
        "unit": "µm",
        "working": "actual = image ÷ magnification = 12 mm ÷ 15 000 = 8 × 10⁻⁴ mm = <b>0.8 µm</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-1-q3a"
+       "id": "maths-mock-1-q4a"
       }
      ],
-     "id": "maths-mock-1-q3"
+     "id": "maths-mock-1-q4"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A bacterium 2.0 µm long is drawn 8.0 cm long in a textbook. What is the magnification?",
+       "value": 40000.0,
+       "marks": 1,
+       "unit": "",
+       "working": "image ÷ actual = 8.0 × 10⁻² m ÷ 2.0 × 10⁻⁶ m = <b>× 40 000</b>.",
+       "rtol": 0.02,
+       "id": "maths-mock-1-q5a"
+      }
+     ],
+     "id": "maths-mock-1-q5"
     },
     {
      "stem": "",
@@ -115,10 +147,10 @@
        "unit": "cells mL⁻¹",
        "working": "4.2 × 10⁸ × 10⁻³ = <b>4.2 × 10⁵ cells mL⁻¹</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-1-q4a"
+       "id": "maths-mock-1-q6a"
       }
      ],
-     "id": "maths-mock-1-q4"
+     "id": "maths-mock-1-q6"
     },
     {
      "stem": "",
@@ -131,10 +163,10 @@
        "unit": "CFU mL⁻¹",
        "working": "(72 × 10⁵) ÷ 0.1 mL = <b>7.2 × 10⁷ CFU mL⁻¹</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-1-q5a"
+       "id": "maths-mock-1-q7a"
       }
      ],
-     "id": "maths-mock-1-q5"
+     "id": "maths-mock-1-q7"
     },
     {
      "stem": "",
@@ -147,10 +179,10 @@
        "unit": "CFU g⁻¹",
        "working": "(120 × 10⁴) ÷ 0.05 mL = 2.4 × 10⁷ CFU mL⁻¹ of suspension; that mL held 0.5 g, so ÷ 0.5 = <b>4.8 × 10⁷ CFU g⁻¹</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-1-q6a"
+       "id": "maths-mock-1-q8a"
       }
      ],
-     "id": "maths-mock-1-q6"
+     "id": "maths-mock-1-q8"
     },
     {
      "stem": "",
@@ -163,10 +195,10 @@
        "unit": "mol",
        "working": "2.5 ÷ 58.44 = <b>0.0428 mol</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-1-q7a"
+       "id": "maths-mock-1-q9a"
       }
      ],
-     "id": "maths-mock-1-q7"
+     "id": "maths-mock-1-q9"
     },
     {
      "stem": "",
@@ -179,26 +211,10 @@
        "unit": "g",
        "working": "0.2 mol L⁻¹ × 0.25 L × 180.2 = <b>9.01 g</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-1-q8a"
+       "id": "maths-mock-1-q10a"
       }
      ],
-     "id": "maths-mock-1-q8"
-    },
-    {
-     "stem": "",
-     "parts": [
-      {
-       "type": "num",
-       "stem": "A 500 mL solution contains 14.6 g of NaCl (Mr 58.44). What is its molarity?",
-       "value": 0.4997,
-       "marks": 1,
-       "unit": "M",
-       "working": "14.6 ÷ (58.44 × 0.5) = <b>0.500 M</b>.",
-       "rtol": 0.02,
-       "id": "maths-mock-1-q9a"
-      }
-     ],
-     "id": "maths-mock-1-q9"
+     "id": "maths-mock-1-q10"
     },
     {
      "stem": "",
@@ -211,10 +227,10 @@
        "unit": "mL",
        "working": "V₁ = M₂V₂ ÷ M₁ = 0.05 × 400 ÷ 2 = <b>10 mL</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-1-q10a"
+       "id": "maths-mock-1-q11a"
       }
      ],
-     "id": "maths-mock-1-q10"
+     "id": "maths-mock-1-q11"
     },
     {
      "stem": "",
@@ -227,10 +243,26 @@
        "unit": "",
        "working": "−log(3.2 × 10⁻⁵) = <b>4.49</b>.",
        "rtol": 0.005,
-       "id": "maths-mock-1-q11a"
+       "id": "maths-mock-1-q12a"
       }
      ],
-     "id": "maths-mock-1-q11"
+     "id": "maths-mock-1-q12"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "What is [H⁺] for a solution of pH 6.4? Give your answer in µM.",
+       "value": 0.3981,
+       "marks": 1,
+       "unit": "µM",
+       "working": "[H⁺] = 10⁻ᵖᴴ = 10⁻⁶·⁴ = 3.98 × 10⁻⁷ M = <b>0.398 µM</b>.",
+       "rtol": 0.02,
+       "id": "maths-mock-1-q13a"
+      }
+     ],
+     "id": "maths-mock-1-q13"
     },
     {
      "stem": "",
@@ -243,30 +275,10 @@
        "unit": "",
        "working": "4.76 + log(0.4/0.1) = 4.76 + 0.60 = <b>5.36</b>.",
        "rtol": 0.005,
-       "id": "maths-mock-1-q12a"
+       "id": "maths-mock-1-q14a"
       }
      ],
-     "id": "maths-mock-1-q12"
-    },
-    {
-     "stem": "",
-     "parts": [
-      {
-       "type": "mcq",
-       "stem": "Which expression equals log 6x³?",
-       "options": [
-        "log 3x + log 2x²",
-        "log 6 + 3 log x²",
-        "log 12x³ − log 6",
-        "log 3x × log 2x²"
-       ],
-       "answer": 0,
-       "explain": "Law 1: log 3x + log 2x² = log(3x × 2x²) = log 6x³. Option C gives log 2x³.",
-       "marks": 1,
-       "id": "maths-mock-1-q13a"
-      }
-     ],
-     "id": "maths-mock-1-q13"
+     "id": "maths-mock-1-q14"
     },
     {
      "stem": "",
@@ -279,10 +291,10 @@
        "unit": "h⁻¹",
        "working": "k = ln(N/N₀) ÷ t = ln(6.25) ÷ 6 = 1.833 ÷ 6 = <b>0.305 h⁻¹</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-1-q14a"
+       "id": "maths-mock-1-q15a"
       }
      ],
-     "id": "maths-mock-1-q14"
+     "id": "maths-mock-1-q15"
     },
     {
      "stem": "",
@@ -295,42 +307,10 @@
        "unit": "days",
        "working": "t½ = ln 0.5 ÷ k = −0.693 ÷ −0.035 = <b>19.8 days</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-1-q15a"
-      }
-     ],
-     "id": "maths-mock-1-q15"
-    },
-    {
-     "stem": "",
-     "parts": [
-      {
-       "type": "num",
-       "stem": "What is the gradient of the straight line through (2, 5) and (6, 17)?",
-       "value": 3.0,
-       "marks": 1,
-       "unit": "",
-       "working": "(17 − 5) ÷ (6 − 2) = 12 ÷ 4 = <b>3</b>.",
-       "rtol": 0.001,
        "id": "maths-mock-1-q16a"
       }
      ],
      "id": "maths-mock-1-q16"
-    },
-    {
-     "stem": "",
-     "parts": [
-      {
-       "type": "num",
-       "stem": "For that line through (2, 5) and (6, 17), what is the y-intercept c?",
-       "value": -1.0,
-       "marks": 1,
-       "unit": "",
-       "working": "c = y − mx = 5 − 3 × 2 = <b>−1</b>.",
-       "rtol": 0.001,
-       "id": "maths-mock-1-q17a"
-      }
-     ],
-     "id": "maths-mock-1-q17"
     },
     {
      "stem": "",
@@ -343,10 +323,10 @@
        "unit": "µg mL⁻¹",
        "working": "[protein] = (0.687 − 0.012) ÷ 0.045 = <b>15.0 µg mL⁻¹</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-1-q18a"
+       "id": "maths-mock-1-q17a"
       }
      ],
-     "id": "maths-mock-1-q18"
+     "id": "maths-mock-1-q17"
     },
     {
      "stem": "",
@@ -359,10 +339,10 @@
        "unit": "",
        "working": "m₂ = −1/m₁ = <b>−0.25</b>.",
        "rtol": 0.001,
-       "id": "maths-mock-1-q19a"
+       "id": "maths-mock-1-q18a"
       }
      ],
-     "id": "maths-mock-1-q19"
+     "id": "maths-mock-1-q18"
     },
     {
      "stem": "",
@@ -374,6 +354,22 @@
        "marks": 1,
        "unit": "",
        "working": "x = (−4 ± √(16 + 48)) ÷ 2 = (−4 ± 8) ÷ 2 → <b>2</b> or −6 (or factorise: (x + 6)(x − 2)).",
+       "rtol": 0.001,
+       "id": "maths-mock-1-q19a"
+      }
+     ],
+     "id": "maths-mock-1-q19"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A growth curve follows y = 3x² − 18x + 7. At what value of x is the turning point?",
+       "value": 3.0,
+       "marks": 1,
+       "unit": "",
+       "working": "x = −b/2a = 18 ÷ (2 × 3) = <b>3</b>.",
        "rtol": 0.001,
        "id": "maths-mock-1-q20a"
       }
@@ -472,16 +468,32 @@
      "parts": [
       {
        "type": "num",
+       "stem": "A tank measures 40 cm × 30 cm × 25 cm. What is its volume in litres?",
+       "value": 30.0,
+       "marks": 1,
+       "unit": "L",
+       "working": "30 000 cm³ = 30 000 mL = <b>30 L</b>.",
+       "rtol": 0.02,
+       "id": "maths-mock-2-q3a"
+      }
+     ],
+     "id": "maths-mock-2-q3"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
        "stem": "A cell 25 µm across appears 50 mm long in a drawing. What is the magnification?",
        "value": 2000.0,
        "marks": 1,
        "unit": "",
        "working": "image ÷ actual = 50 × 10⁻³ m ÷ 25 × 10⁻⁶ m = <b>× 2000</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-2-q3a"
+       "id": "maths-mock-2-q4a"
       }
      ],
-     "id": "maths-mock-2-q3"
+     "id": "maths-mock-2-q4"
     },
     {
      "stem": "",
@@ -494,10 +506,10 @@
        "unit": "µm",
        "working": "1.5 cm ÷ 30 000 = 5 × 10⁻⁵ cm = 5 × 10⁻⁷ m = <b>0.5 µm</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-2-q4a"
+       "id": "maths-mock-2-q5a"
       }
      ],
-     "id": "maths-mock-2-q4"
+     "id": "maths-mock-2-q5"
     },
     {
      "stem": "",
@@ -510,10 +522,10 @@
        "unit": "",
        "working": "10⁹ → 10⁴ is a 10⁻⁵ dilution: <b>5</b> ten-fold steps.",
        "rtol": 0.001,
-       "id": "maths-mock-2-q5a"
+       "id": "maths-mock-2-q6a"
       }
      ],
-     "id": "maths-mock-2-q5"
+     "id": "maths-mock-2-q6"
     },
     {
      "stem": "",
@@ -526,10 +538,10 @@
        "unit": "CFU mL⁻¹",
        "working": "(48 × 10⁶) ÷ 0.01 mL = <b>4.8 × 10⁹ CFU mL⁻¹</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-2-q6a"
+       "id": "maths-mock-2-q7a"
       }
      ],
-     "id": "maths-mock-2-q6"
+     "id": "maths-mock-2-q7"
     },
     {
      "stem": "",
@@ -546,10 +558,10 @@
        "answer": 2,
        "explain": "Use the plate in the countable range of about 30 to 300: 41 colonies at 10⁻⁴ (312 is just over 300).",
        "marks": 1,
-       "id": "maths-mock-2-q7a"
+       "id": "maths-mock-2-q8a"
       }
      ],
-     "id": "maths-mock-2-q7"
+     "id": "maths-mock-2-q8"
     },
     {
      "stem": "",
@@ -562,10 +574,10 @@
        "unit": "g mol⁻¹",
        "working": "34.0 ÷ 0.25 = <b>136 g mol⁻¹</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-2-q8a"
+       "id": "maths-mock-2-q9a"
       }
      ],
-     "id": "maths-mock-2-q8"
+     "id": "maths-mock-2-q9"
     },
     {
      "stem": "",
@@ -578,42 +590,10 @@
        "unit": "µmol",
        "working": "4.5 × 10⁻³ g ÷ 121.1 = 3.72 × 10⁻⁵ mol = <b>37.2 µmol</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-2-q9a"
-      }
-     ],
-     "id": "maths-mock-2-q9"
-    },
-    {
-     "stem": "",
-     "parts": [
-      {
-       "type": "num",
-       "stem": "What is the molarity of a solution of 0.85 mg of NaCl (Mr 58.44) in 0.5 mL? Give your answer in mM.",
-       "value": 29.09,
-       "marks": 1,
-       "unit": "mM",
-       "working": "0.85 × 10⁻³ ÷ (58.44 × 0.5 × 10⁻³) = 0.0291 M = <b>29.1 mM</b>.",
-       "rtol": 0.02,
        "id": "maths-mock-2-q10a"
       }
      ],
      "id": "maths-mock-2-q10"
-    },
-    {
-     "stem": "",
-     "parts": [
-      {
-       "type": "num",
-       "stem": "How much glucose is in 60 mL of a 12 % (w/v) solution?",
-       "value": 7.2,
-       "marks": 1,
-       "unit": "g",
-       "working": "% (w/v) = g per 100 mL: 12 × 60 ÷ 100 = <b>7.2 g</b>.",
-       "rtol": 0.02,
-       "id": "maths-mock-2-q11a"
-      }
-     ],
-     "id": "maths-mock-2-q11"
     },
     {
      "stem": "",
@@ -626,10 +606,10 @@
        "unit": "µL",
        "working": "V₁ = (10 × 10⁻⁶ × 5 mL) ÷ 20 × 10⁻³ = 2.5 × 10⁻³ mL = <b>2.5 µL</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-2-q12a"
+       "id": "maths-mock-2-q11a"
       }
      ],
-     "id": "maths-mock-2-q12"
+     "id": "maths-mock-2-q11"
     },
     {
      "stem": "",
@@ -642,10 +622,10 @@
        "unit": "nM",
        "working": "10⁻⁸·³ = 5.01 × 10⁻⁹ M = <b>5.01 nM</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-2-q13a"
+       "id": "maths-mock-2-q12a"
       }
      ],
-     "id": "maths-mock-2-q13"
+     "id": "maths-mock-2-q12"
     },
     {
      "stem": "",
@@ -658,10 +638,10 @@
        "unit": "",
        "working": "After mixing (200 mL): [HA] = 0.1 M, [A⁻] = 0.05 M. pH = 4.76 + log(0.05/0.1) = 4.76 − 0.30 = <b>4.46</b>.",
        "rtol": 0.005,
-       "id": "maths-mock-2-q14a"
+       "id": "maths-mock-2-q13a"
       }
      ],
-     "id": "maths-mock-2-q14"
+     "id": "maths-mock-2-q13"
     },
     {
      "stem": "",
@@ -674,26 +654,10 @@
        "unit": "",
        "working": "log ratio = 7.51 − 7.21 = 0.30, so ratio = 10⁰·³ = <b>2.0</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-2-q15a"
+       "id": "maths-mock-2-q14a"
       }
      ],
-     "id": "maths-mock-2-q15"
-    },
-    {
-     "stem": "",
-     "parts": [
-      {
-       "type": "num",
-       "stem": "Simplify log 50 + log 4 − log 2 to a single number.",
-       "value": 2.0,
-       "marks": 1,
-       "unit": "",
-       "working": "log(50 × 4 ÷ 2) = log 100 = <b>2</b>.",
-       "rtol": 0.001,
-       "id": "maths-mock-2-q16a"
-      }
-     ],
-     "id": "maths-mock-2-q16"
+     "id": "maths-mock-2-q14"
     },
     {
      "stem": "",
@@ -706,10 +670,26 @@
        "unit": "cells",
        "working": "5000 × e^(0.25 × 8) = 5000 × e² = 5000 × 7.389 = <b>36 900 cells</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-2-q17a"
+       "id": "maths-mock-2-q15a"
       }
      ],
-     "id": "maths-mock-2-q17"
+     "id": "maths-mock-2-q15"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A culture falls from 8.0 × 10⁶ to 1.0 × 10⁶ cells mL⁻¹ in 5 hours. What is k (h⁻¹)?",
+       "value": -0.4159,
+       "marks": 1,
+       "unit": "h⁻¹",
+       "working": "k = ln(N/N₀) ÷ t = ln(0.125) ÷ 5 = −2.079 ÷ 5 = <b>−0.416 h⁻¹</b> (negative because it is falling).",
+       "rtol": 0.02,
+       "id": "maths-mock-2-q16a"
+      }
+     ],
+     "id": "maths-mock-2-q16"
     },
     {
      "stem": "",
@@ -722,10 +702,10 @@
        "unit": "",
        "working": "5y = 2x + 10 → y = 0.4x + 2: <b>c = 2</b>.",
        "rtol": 0.001,
-       "id": "maths-mock-2-q18a"
+       "id": "maths-mock-2-q17a"
       }
      ],
-     "id": "maths-mock-2-q18"
+     "id": "maths-mock-2-q17"
     },
     {
      "stem": "",
@@ -738,10 +718,10 @@
        "unit": "µM s⁻¹",
        "working": "y-intercept = 1/Vmax, so Vmax = 1 ÷ 0.025 = <b>40 µM s⁻¹</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-2-q19a"
+       "id": "maths-mock-2-q18a"
       }
      ],
-     "id": "maths-mock-2-q19"
+     "id": "maths-mock-2-q18"
     },
     {
      "stem": "",
@@ -753,6 +733,22 @@
        "marks": 1,
        "unit": "months",
        "working": "Turning point at x = −b/2a = 24 ÷ 4 = <b>6 months</b> (y = 228).",
+       "rtol": 0.001,
+       "id": "maths-mock-2-q19a"
+      }
+     ],
+     "id": "maths-mock-2-q19"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Give the positive root of x² − 2x − 15 = 0.",
+       "value": 5.0,
+       "marks": 1,
+       "unit": "",
+       "working": "x = (2 ± √(4 + 60)) ÷ 2 = (2 ± 8) ÷ 2 → <b>5</b> or −3 (or factorise: (x − 5)(x + 3)).",
        "rtol": 0.001,
        "id": "maths-mock-2-q20a"
       }
@@ -835,11 +831,11 @@
      "parts": [
       {
        "type": "num",
-       "stem": "A spherical cell has a diameter of 6 µm. What is its volume in µm³? (V = 4/3 πr³)",
-       "value": 113.1,
+       "stem": "Convert 45 ng into µg.",
+       "value": 0.045,
        "marks": 1,
-       "unit": "µm³",
-       "working": "r = 3 µm; 4/3 × π × 27 = <b>113 µm³</b>.",
+       "unit": "µg",
+       "working": "45 × 10⁻⁹ g ÷ 10⁻⁶ = <b>0.045 µg</b>.",
        "rtol": 0.02,
        "id": "maths-mock-3-q2a"
       }
@@ -851,16 +847,48 @@
      "parts": [
       {
        "type": "num",
-       "stem": "A tank measures 40 cm × 30 cm × 25 cm. What is its volume in litres?",
-       "value": 30.0,
+       "stem": "How many mm³ are in 2.5 cm³?",
+       "value": 2500.0,
        "marks": 1,
-       "unit": "L",
-       "working": "30 000 cm³ = 30 000 mL = <b>30 L</b>.",
+       "unit": "mm³",
+       "working": "1 cm³ = 10³ mm³, so 2.5 × 1000 = <b>2500 mm³</b>.",
        "rtol": 0.02,
        "id": "maths-mock-3-q3a"
       }
      ],
      "id": "maths-mock-3-q3"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A structure 500 nm across appears 2.0 cm wide on a micrograph. What is the magnification?",
+       "value": 40000.0,
+       "marks": 1,
+       "unit": "",
+       "working": "image ÷ actual = 2.0 × 10⁻² m ÷ 5.0 × 10⁻⁷ m = <b>× 40 000</b>.",
+       "rtol": 0.02,
+       "id": "maths-mock-3-q4a"
+      }
+     ],
+     "id": "maths-mock-3-q4"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A 25 mm scale bar on an image taken at × 8000 represents what length in µm?",
+       "value": 3.125,
+       "marks": 1,
+       "unit": "µm",
+       "working": "25 mm ÷ 8000 = 3.125 × 10⁻⁶ m = <b>3.13 µm</b>.",
+       "rtol": 0.02,
+       "id": "maths-mock-3-q5a"
+      }
+     ],
+     "id": "maths-mock-3-q5"
     },
     {
      "stem": "",
@@ -873,10 +901,10 @@
        "unit": "CFU mL⁻¹",
        "working": "(80 × 10²) ÷ 0.01 = <b>8 × 10⁵ CFU mL⁻¹</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-3-q4a"
+       "id": "maths-mock-3-q6a"
       }
      ],
-     "id": "maths-mock-3-q4"
+     "id": "maths-mock-3-q6"
     },
     {
      "stem": "",
@@ -889,10 +917,26 @@
        "unit": "colonies",
        "working": "3 × 10⁷ × 10⁻⁴ = 3000 mL⁻¹; × 0.1 mL = <b>300 colonies</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-3-q5a"
+       "id": "maths-mock-3-q7a"
       }
      ],
-     "id": "maths-mock-3-q5"
+     "id": "maths-mock-3-q7"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "200 µL of the 10⁻³ dilution of a river sample gave 95 colonies. What is the CFU mL⁻¹ of the river water?",
+       "value": 475000.0,
+       "marks": 1,
+       "unit": "CFU mL⁻¹",
+       "working": "(95 × 10³) ÷ 0.2 mL = <b>4.75 × 10⁵ CFU mL⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-mock-3-q8a"
+      }
+     ],
+     "id": "maths-mock-3-q8"
     },
     {
      "stem": "",
@@ -905,10 +949,10 @@
        "unit": "g",
        "working": "0.15 × 0.05 × 111 = <b>0.833 g</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-3-q6a"
+       "id": "maths-mock-3-q9a"
       }
      ],
-     "id": "maths-mock-3-q6"
+     "id": "maths-mock-3-q9"
     },
     {
      "stem": "",
@@ -921,26 +965,10 @@
        "unit": "M",
        "working": "8.0 ÷ 40.0 = 0.2 mol; 0.2 ÷ 0.4 L = <b>0.5 M</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-3-q7a"
+       "id": "maths-mock-3-q10a"
       }
      ],
-     "id": "maths-mock-3-q7"
-    },
-    {
-     "stem": "",
-     "parts": [
-      {
-       "type": "num",
-       "stem": "You need 30 mL of 80 mM MgSO₄ from a 1.5 M stock. What volume of stock (mL)?",
-       "value": 1.6,
-       "marks": 1,
-       "unit": "mL",
-       "working": "0.08 × 30 ÷ 1.5 = <b>1.6 mL</b> (plus 28.4 mL water).",
-       "rtol": 0.02,
-       "id": "maths-mock-3-q8a"
-      }
-     ],
-     "id": "maths-mock-3-q8"
+     "id": "maths-mock-3-q10"
     },
     {
      "stem": "",
@@ -953,10 +981,10 @@
        "unit": "mM",
        "working": "50 × 10 ÷ 80 = <b>6.25 mM</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-3-q9a"
+       "id": "maths-mock-3-q11a"
       }
      ],
-     "id": "maths-mock-3-q9"
+     "id": "maths-mock-3-q11"
     },
     {
      "stem": "",
@@ -969,10 +997,10 @@
        "unit": "",
        "working": "−log(0.025) = <b>1.60</b>.",
        "rtol": 0.005,
-       "id": "maths-mock-3-q10a"
+       "id": "maths-mock-3-q12a"
       }
      ],
-     "id": "maths-mock-3-q10"
+     "id": "maths-mock-3-q12"
     },
     {
      "stem": "",
@@ -985,10 +1013,10 @@
        "unit": "",
        "working": "7.21 + log(0.2/0.05) = 7.21 + 0.60 = <b>7.81</b>.",
        "rtol": 0.005,
-       "id": "maths-mock-3-q11a"
+       "id": "maths-mock-3-q13a"
       }
      ],
-     "id": "maths-mock-3-q11"
+     "id": "maths-mock-3-q13"
     },
     {
      "stem": "",
@@ -1005,26 +1033,10 @@
        "answer": 1,
        "explain": "log([A⁻]/[HA]) is negative when [HA] > [A⁻], so pH < pKa.",
        "marks": 1,
-       "id": "maths-mock-3-q12a"
+       "id": "maths-mock-3-q14a"
       }
      ],
-     "id": "maths-mock-3-q12"
-    },
-    {
-     "stem": "",
-     "parts": [
-      {
-       "type": "num",
-       "stem": "Write 3 log 2 + log 5 as the log of a single number. What is that number?",
-       "value": 40.0,
-       "marks": 1,
-       "unit": "",
-       "working": "log 2³ + log 5 = log(8 × 5) = <b>log 40</b>.",
-       "rtol": 0.001,
-       "id": "maths-mock-3-q13a"
-      }
-     ],
-     "id": "maths-mock-3-q13"
+     "id": "maths-mock-3-q14"
     },
     {
      "stem": "",
@@ -1037,10 +1049,10 @@
        "unit": "year⁻¹",
        "working": "ln(1500/600) ÷ 2 = ln 2.5 ÷ 2 = <b>0.458 year⁻¹</b>.",
        "rtol": 0.02,
-       "id": "maths-mock-3-q14a"
+       "id": "maths-mock-3-q15a"
       }
      ],
-     "id": "maths-mock-3-q14"
+     "id": "maths-mock-3-q15"
     },
     {
      "stem": "",
@@ -1052,22 +1064,6 @@
        "marks": 1,
        "unit": "min⁻¹",
        "working": "ln 2 ÷ 20 = <b>0.0347 min⁻¹</b>.",
-       "rtol": 0.02,
-       "id": "maths-mock-3-q15a"
-      }
-     ],
-     "id": "maths-mock-3-q15"
-    },
-    {
-     "stem": "",
-     "parts": [
-      {
-       "type": "num",
-       "stem": "A ln N against t graph has gradient 0.12 day⁻¹ and y-intercept 4.6. What was N₀?",
-       "value": 99.48,
-       "marks": 1,
-       "unit": "",
-       "working": "ln N₀ = 4.6, so N₀ = e⁴·⁶ = <b>99.5 (about 100)</b>.",
        "rtol": 0.02,
        "id": "maths-mock-3-q16a"
       }
