@@ -35,6 +35,10 @@ def main(spec_path, out_root):
     if os.path.exists(vj):
         existing = {k.split('/')[-1] for k in json.load(open(vj))['notes'] if k.startswith('02 Key Terms/')}
     terms = S.get('terms', {})
+    bad = [k for k in terms if '/' in k or '\\' in k]
+    if bad:
+        raise SystemExit(f"key term names cannot contain a path separator: {bad}\n"
+                         "Rename the term and keep the slashed form as an alias.")
     lines = []
     total_q = 0
     for i, t in enumerate(S['topics'], 1):
