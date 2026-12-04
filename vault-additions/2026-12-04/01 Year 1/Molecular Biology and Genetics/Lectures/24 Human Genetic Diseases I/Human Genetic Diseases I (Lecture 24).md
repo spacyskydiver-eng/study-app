@@ -1,5 +1,5 @@
 ---
-title: "Human Genetic Diseases I"
+title: "Human Genetic Diseases I (Lecture 24)"
 tags: [genetics, hub]
 type: hub
 subject: Molecular Biology and Genetics
@@ -10,7 +10,7 @@ cssclasses: [subject-genetics, page-hub]
 created: 2026-12-04
 updated: 2026-12-04
 ---
-# Human Genetic Diseases I
+# Human Genetic Diseases I (Lecture 24)
 
 > [!path] [[Molecular Biology and Genetics]] › Lecture 24
 

@@ -4,7 +4,7 @@ aliases: ["Non-coding RNAs as epigenetic regulators"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Epigenetics"
+part_of: "Epigenetics (Lecture 23)"
 kind: lecture
 semester: Autumn
 summary: "How much of the genome is transcribed but not translated, and what lncRNAs do"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # Non-coding RNAs as epigenetic regulators
 
-> [!path] [[Molecular Biology and Genetics]] › [[Epigenetics]]
+> [!path] [[Molecular Biology and Genetics]] › [[Epigenetics (Lecture 23)]]
 
 *Source: Lecture 23 Epigenetics (Dr Tracey Swingler), slides 24-27*
 

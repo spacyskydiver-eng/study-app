@@ -4,7 +4,7 @@ aliases: ["Histone modifications"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Epigenetics"
+part_of: "Epigenetics (Lecture 23)"
 kind: lecture
 semester: Autumn
 summary: "Acetylation and methylation of histone tails, the enzymes involved, and the histone code"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # Histone modifications
 
-> [!path] [[Molecular Biology and Genetics]] › [[Epigenetics]]
+> [!path] [[Molecular Biology and Genetics]] › [[Epigenetics (Lecture 23)]]
 
 *Source: Lecture 23 Epigenetics (Dr Tracey Swingler), slides 11-17*
 

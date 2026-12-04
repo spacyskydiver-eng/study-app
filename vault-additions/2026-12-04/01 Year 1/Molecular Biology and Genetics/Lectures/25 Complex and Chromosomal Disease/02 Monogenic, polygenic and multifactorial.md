@@ -4,7 +4,7 @@ aliases: ["Monogenic, polygenic and multifactorial"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Complex and Chromosomal Disease"
+part_of: "Complex and Chromosomal Disease (Lecture 25)"
 kind: lecture
 semester: Autumn
 summary: "The three categories, and why genes and environment cannot be separated"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # Monogenic, polygenic and multifactorial
 
-> [!path] [[Molecular Biology and Genetics]] › [[Complex and Chromosomal Disease]]
+> [!path] [[Molecular Biology and Genetics]] › [[Complex and Chromosomal Disease (Lecture 25)]]
 
 *Source: Lecture 25 Human genetic disease II: Complex genetic diseases (Dr Tracey Swingler), slides 5-7*
 

@@ -4,7 +4,7 @@ aliases: ["What epigenetics is"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Epigenetics"
+part_of: "Epigenetics (Lecture 23)"
 kind: lecture
 semester: Autumn
 summary: "Heritable changes in gene expression that do not alter the DNA sequence"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # What epigenetics is
 
-> [!path] [[Molecular Biology and Genetics]] › [[Epigenetics]]
+> [!path] [[Molecular Biology and Genetics]] › [[Epigenetics (Lecture 23)]]
 
 *Source: Lecture 23 Epigenetics (Dr Tracey Swingler), slides 4-5*
 

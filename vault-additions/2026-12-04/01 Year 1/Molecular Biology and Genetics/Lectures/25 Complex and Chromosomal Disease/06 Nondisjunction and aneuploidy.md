@@ -4,7 +4,7 @@ aliases: ["Nondisjunction and aneuploidy"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Complex and Chromosomal Disease"
+part_of: "Complex and Chromosomal Disease (Lecture 25)"
 kind: lecture
 semester: Autumn
 summary: "How mis-segregation in meiosis produces trisomy and monosomy, and the conditions that result"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # Nondisjunction and aneuploidy
 
-> [!path] [[Molecular Biology and Genetics]] › [[Complex and Chromosomal Disease]]
+> [!path] [[Molecular Biology and Genetics]] › [[Complex and Chromosomal Disease (Lecture 25)]]
 
 *Source: Lecture 25 Human genetic disease II: Complex genetic diseases (Dr Tracey Swingler), slides 24-28*
 

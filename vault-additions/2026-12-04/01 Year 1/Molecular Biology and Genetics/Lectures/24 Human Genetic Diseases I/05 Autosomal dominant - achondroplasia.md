@@ -4,7 +4,7 @@ aliases: ["Autosomal dominant: achondroplasia"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Human Genetic Diseases I"
+part_of: "Human Genetic Diseases I (Lecture 24)"
 kind: lecture
 semester: Autumn
 summary: "The autosomal dominant pattern and the FGFR3 gain-of-function mechanism"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # Autosomal dominant: achondroplasia
 
-> [!path] [[Molecular Biology and Genetics]] › [[Human Genetic Diseases I]]
+> [!path] [[Molecular Biology and Genetics]] › [[Human Genetic Diseases I (Lecture 24)]]
 
 *Source: Lecture 24 Human genetic diseases I (Dr Tracey Swingler), slides 17-20*
 

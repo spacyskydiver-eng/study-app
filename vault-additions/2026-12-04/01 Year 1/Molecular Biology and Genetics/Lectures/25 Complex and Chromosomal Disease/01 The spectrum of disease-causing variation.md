@@ -4,7 +4,7 @@ aliases: ["The spectrum of disease-causing variation"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Complex and Chromosomal Disease"
+part_of: "Complex and Chromosomal Disease (Lecture 25)"
 kind: lecture
 semester: Autumn
 summary: "Frequency against penetrance, from rare Mendelian variants to the infinitesimal model"
@@ -15,11 +15,11 @@ updated: 2026-12-04
 ---
 # The spectrum of disease-causing variation
 
-> [!path] [[Molecular Biology and Genetics]] › [[Complex and Chromosomal Disease]]
+> [!path] [[Molecular Biology and Genetics]] › [[Complex and Chromosomal Disease (Lecture 25)]]
 
 *Source: Lecture 25 Human genetic disease II: Complex genetic diseases (Dr Tracey Swingler), slides 3-4*
 
-The four modes from [[Human Genetic Diseases I]] still apply: **single gene**, **complex/multifactorial**, **chromosomal**, and **mitochondrial** (maternally inherited mtDNA). This lecture takes the last three.
+The four modes from [[Human Genetic Diseases I (Lecture 24)]] still apply: **single gene**, **complex/multifactorial**, **chromosomal**, and **mitochondrial** (maternally inherited mtDNA). This lecture takes the last three.
 
 > [!key] Most disease-causing mutations fall on a spectrum
 > Plot **frequency of the variant allele in the general population** against **penetrance of the variant**:

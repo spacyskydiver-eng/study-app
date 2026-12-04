@@ -1,5 +1,5 @@
 ---
-title: "Epigenetics"
+title: "Epigenetics (Lecture 23)"
 tags: [genetics, hub]
 type: hub
 subject: Molecular Biology and Genetics
@@ -10,7 +10,7 @@ cssclasses: [subject-genetics, page-hub]
 created: 2026-12-04
 updated: 2026-12-04
 ---
-# Epigenetics
+# Epigenetics (Lecture 23)
 
 > [!path] [[Molecular Biology and Genetics]] › Lecture 23
 

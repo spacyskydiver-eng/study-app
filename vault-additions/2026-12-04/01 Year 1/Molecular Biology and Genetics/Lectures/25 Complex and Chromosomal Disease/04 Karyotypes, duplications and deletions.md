@@ -4,7 +4,7 @@ aliases: ["Karyotypes, duplications and deletions"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Complex and Chromosomal Disease"
+part_of: "Complex and Chromosomal Disease (Lecture 25)"
 kind: lecture
 semester: Autumn
 summary: "The four structural abnormalities, gene dosage, and Charcot-Marie-Tooth and cri du chat"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # Karyotypes, duplications and deletions
 
-> [!path] [[Molecular Biology and Genetics]] › [[Complex and Chromosomal Disease]]
+> [!path] [[Molecular Biology and Genetics]] › [[Complex and Chromosomal Disease (Lecture 25)]]
 
 *Source: Lecture 25 Human genetic disease II: Complex genetic diseases (Dr Tracey Swingler), slides 12-19*
 

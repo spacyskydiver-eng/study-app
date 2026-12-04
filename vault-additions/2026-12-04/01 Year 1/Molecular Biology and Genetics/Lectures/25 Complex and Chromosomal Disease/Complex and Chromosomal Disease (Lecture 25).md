@@ -1,5 +1,5 @@
 ---
-title: "Complex and Chromosomal Disease"
+title: "Complex and Chromosomal Disease (Lecture 25)"
 tags: [genetics, hub]
 type: hub
 subject: Molecular Biology and Genetics
@@ -10,7 +10,7 @@ cssclasses: [subject-genetics, page-hub]
 created: 2026-12-04
 updated: 2026-12-04
 ---
-# Complex and Chromosomal Disease
+# Complex and Chromosomal Disease (Lecture 25)
 
 > [!path] [[Molecular Biology and Genetics]] › Lecture 25
 

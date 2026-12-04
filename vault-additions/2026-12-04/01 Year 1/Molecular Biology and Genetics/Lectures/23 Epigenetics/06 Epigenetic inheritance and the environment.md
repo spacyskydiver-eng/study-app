@@ -4,7 +4,7 @@ aliases: ["Epigenetic inheritance and the environment"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Epigenetics"
+part_of: "Epigenetics (Lecture 23)"
 kind: lecture
 semester: Autumn
 summary: "Mitotic vs transgenerational inheritance, and how diet, ageing and chemicals shape the epigenome"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # Epigenetic inheritance and the environment
 
-> [!path] [[Molecular Biology and Genetics]] › [[Epigenetics]]
+> [!path] [[Molecular Biology and Genetics]] › [[Epigenetics (Lecture 23)]]
 
 *Source: Lecture 23 Epigenetics (Dr Tracey Swingler), slides 28-33*
 

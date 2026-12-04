@@ -4,7 +4,7 @@ aliases: ["Modes of genetic disease inheritance"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Human Genetic Diseases I"
+part_of: "Human Genetic Diseases I (Lecture 24)"
 kind: lecture
 semester: Autumn
 summary: "The four basic categories of inherited disease, and a Mendelian reminder"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # Modes of genetic disease inheritance
 
-> [!path] [[Molecular Biology and Genetics]] › [[Human Genetic Diseases I]]
+> [!path] [[Molecular Biology and Genetics]] › [[Human Genetic Diseases I (Lecture 24)]]
 
 *Source: Lecture 24 Human genetic diseases I (Dr Tracey Swingler), slides 4-5*
 
@@ -25,7 +25,7 @@ updated: 2026-12-04
 > 3. **Chromosomal disorders** — missing or duplicated chromosome material
 > 4. **Mitochondrial inheritance** — mutations or variants on **mtDNA**. Mitochondria and mtDNA are inherited **maternally**
 
-This lecture covers single gene disorders; complex and chromosomal disorders follow in [[Complex and Chromosomal Disease]].
+This lecture covers single gene disorders; complex and chromosomal disorders follow in [[Complex and Chromosomal Disease (Lecture 25)]].
 
 ## Mendelian inheritance: a reminder
 Gregor Mendel identified basic patterns of inheritance through experiments with pea plants. **Mendelian traits are primarily determined by variation in a single gene.**

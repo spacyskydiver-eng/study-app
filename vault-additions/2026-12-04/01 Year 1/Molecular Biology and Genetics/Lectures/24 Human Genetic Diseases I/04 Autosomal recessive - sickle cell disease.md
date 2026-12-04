@@ -4,7 +4,7 @@ aliases: ["Autosomal recessive: sickle cell disease"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Human Genetic Diseases I"
+part_of: "Human Genetic Diseases I (Lecture 24)"
 kind: lecture
 semester: Autumn
 summary: "The autosomal recessive pattern and sickle cell disease as its worked example"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # Autosomal recessive: sickle cell disease
 
-> [!path] [[Molecular Biology and Genetics]] › [[Human Genetic Diseases I]]
+> [!path] [[Molecular Biology and Genetics]] › [[Human Genetic Diseases I (Lecture 24)]]
 
 *Source: Lecture 24 Human genetic diseases I (Dr Tracey Swingler), slides 12-16*
 

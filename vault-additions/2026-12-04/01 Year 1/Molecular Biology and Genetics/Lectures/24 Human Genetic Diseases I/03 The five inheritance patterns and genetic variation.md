@@ -4,7 +4,7 @@ aliases: ["The five inheritance patterns and genetic variation"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Human Genetic Diseases I"
+part_of: "Human Genetic Diseases I (Lecture 24)"
 kind: lecture
 semester: Autumn
 summary: "The five single-gene patterns, the types of genetic variant, and reading a pedigree"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # The five inheritance patterns and genetic variation
 
-> [!path] [[Molecular Biology and Genetics]] › [[Human Genetic Diseases I]]
+> [!path] [[Molecular Biology and Genetics]] › [[Human Genetic Diseases I (Lecture 24)]]
 
 *Source: Lecture 24 Human genetic diseases I (Dr Tracey Swingler), slides 8-11*
 

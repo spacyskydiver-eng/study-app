@@ -4,7 +4,7 @@ aliases: ["Sex-linked inheritance"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Human Genetic Diseases I"
+part_of: "Human Genetic Diseases I (Lecture 24)"
 kind: lecture
 semester: Autumn
 summary: "X-linked recessive (haemophilia A), X-linked dominant (fragile X) and Y-linked inheritance"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # Sex-linked inheritance
 
-> [!path] [[Molecular Biology and Genetics]] › [[Human Genetic Diseases I]]
+> [!path] [[Molecular Biology and Genetics]] › [[Human Genetic Diseases I (Lecture 24)]]
 
 *Source: Lecture 24 Human genetic diseases I (Dr Tracey Swingler), slides 21-26*
 

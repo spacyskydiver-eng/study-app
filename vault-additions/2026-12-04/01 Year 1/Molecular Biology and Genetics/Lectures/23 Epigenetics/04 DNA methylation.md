@@ -4,7 +4,7 @@ aliases: ["DNA methylation"]
 tags: [genetics, topic]
 type: topic
 subject: Molecular Biology and Genetics
-part_of: "Epigenetics"
+part_of: "Epigenetics (Lecture 23)"
 kind: lecture
 semester: Autumn
 summary: "5mC at CpG sites, CpG islands in promoters, DNMTs and TETs, and genomic stability"
@@ -15,7 +15,7 @@ updated: 2026-12-04
 ---
 # DNA methylation
 
-> [!path] [[Molecular Biology and Genetics]] › [[Epigenetics]]
+> [!path] [[Molecular Biology and Genetics]] › [[Epigenetics (Lecture 23)]]
 
 *Source: Lecture 23 Epigenetics (Dr Tracey Swingler), slides 19-22*
 
