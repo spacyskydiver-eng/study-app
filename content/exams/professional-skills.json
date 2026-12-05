@@ -2599,6 +2599,1740 @@
      "id": "maths-book-4-q20"
     }
    ]
+  },
+  {
+   "id": "maths-book-5",
+   "title": "Workbook 5: 100 mixed questions with figures",
+   "lecture": "Week 12 maths test",
+   "hub": "01 Year 1/Professional Skills for Biosciences/Professional Skills for Biosciences",
+   "marks": 100,
+   "printable": true,
+   "note": "Written to fill the gap left by Workbooks 1-4: those turn the module workbook's graph questions into coordinate algebra, so nothing in them rehearses reading a figure. Nineteen questions here are built on plotted figures. The questions are written in the workbook style but are not taken from it, so the answers are worked here rather than official. Calculator allowed, equations sheet given.",
+   "duration": "2 hours 30 minutes",
+   "code": "BIO-4008Y",
+   "equations": [
+    [
+     "Prefixes",
+     "G 10⁹ · M 10⁶ · k 10³ · m 10⁻³ · µ 10⁻⁶ · n 10⁻⁹ · p 10⁻¹² · f 10⁻¹⁵"
+    ],
+    [
+     "Magnification",
+     "magnification = image size / actual size"
+    ],
+    [
+     "Colony-forming units",
+     "CFU mL⁻¹ = (number of colonies × dilution factor) / volume plated (mL)"
+    ],
+    [
+     "Moles",
+     "moles (mol) = mass (g) / molar mass (g mol⁻¹)"
+    ],
+    [
+     "Molarity",
+     "molarity (mol L⁻¹) = moles / volume (L) = mass / (molar mass × volume (L))"
+    ],
+    [
+     "Dilution",
+     "M₁V₁ = M₂V₂"
+    ],
+    [
+     "Growth",
+     "N = N₀eᵏᵗ"
+    ],
+    [
+     "pH",
+     "pH = −log[H⁺];  pH = pKa + log([A⁻] / [HA])"
+    ],
+    [
+     "Straight line",
+     "y = mx + c"
+    ],
+    [
+     "Quadratic formula",
+     "x = (−b ± √(b² − 4ac)) / 2a"
+    ]
+   ],
+   "questions": [
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "How many microlitres are there in 2.5 ml?",
+       "value": 2500.0,
+       "marks": 1,
+       "unit": "µl",
+       "working": "1 ml = 1000 µl, so 2.5 × 1000 = <b>2500 µl</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q1a"
+      }
+     ],
+     "id": "maths-book-5-q1"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Express 450 nm in metres. Scientific notation is accepted, e.g. type 1.2e-5 for 1.2 × 10⁻⁵.",
+       "value": 4.5e-07,
+       "marks": 1,
+       "unit": "m",
+       "working": "n is 10⁻⁹, so 450 nm = 450 × 10⁻⁹ = <b>4.5 × 10⁻⁷ m</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q2a"
+      }
+     ],
+     "id": "maths-book-5-q2"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A pipette delivers 20 µl. How many millilitres is that?",
+       "value": 0.02,
+       "marks": 1,
+       "unit": "ml",
+       "working": "20 µl = 20 × 10⁻⁶ l = 2 × 10⁻⁵ l; ÷ 10⁻³ gives <b>0.02 ml</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q3a"
+      }
+     ],
+     "id": "maths-book-5-q3"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Convert 0.0035 g to micrograms.",
+       "value": 3500.0,
+       "marks": 1,
+       "unit": "µg",
+       "working": "0.0035 g = 3.5 × 10⁻³ g; ÷ 10⁻⁶ = <b>3500 µg</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q4a"
+      }
+     ],
+     "id": "maths-book-5-q4"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A genome is 3.1 × 10⁹ base pairs. How many megabase pairs (Mbp) is that?",
+       "value": 3100.0,
+       "marks": 1,
+       "unit": "Mbp",
+       "working": "M is 10⁶, so 3.1 × 10⁹ ÷ 10⁶ = <b>3100 Mbp</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q5a"
+      }
+     ],
+     "id": "maths-book-5-q5"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "How many micrometres are there in 1 cm?",
+       "value": 10000.0,
+       "marks": 1,
+       "unit": "µm",
+       "working": "1 cm = 10⁻² m, and µ is 10⁻⁶, so 10⁻² ÷ 10⁻⁶ = <b>10 000 µm</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q6a"
+      }
+     ],
+     "id": "maths-book-5-q6"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A reaction runs at 2.4 nmol min⁻¹. Express this in pmol min⁻¹.",
+       "value": 2400.0,
+       "marks": 1,
+       "unit": "pmol min⁻¹",
+       "working": "n is 10⁻⁹ and p is 10⁻¹², so 2.4 nmol = 2.4 × 10³ pmol = <b>2400 pmol min⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q7a"
+      }
+     ],
+     "id": "maths-book-5-q7"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Convert 1 m² to square centimetres.",
+       "value": 10000.0,
+       "marks": 1,
+       "unit": "cm²",
+       "working": "1 m = 100 cm, and the conversion is squared: 100² = <b>10 000 cm²</b>. The commonest slip is answering 100.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q8a"
+      }
+     ],
+     "id": "maths-book-5-q8"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Convert 1 cm³ to cubic millimetres.",
+       "value": 1000.0,
+       "marks": 1,
+       "unit": "mm³",
+       "working": "1 cm = 10 mm, cubed: 10³ = <b>1000 mm³</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q9a"
+      }
+     ],
+     "id": "maths-book-5-q9"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A cell culture flask holds 25 ml. Express this volume in litres.",
+       "value": 0.025,
+       "marks": 1,
+       "unit": "l",
+       "working": "25 ml = 25 × 10⁻³ l = <b>0.025 l</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q10a"
+      }
+     ],
+     "id": "maths-book-5-q10"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "Which of these is the largest volume?",
+       "options": [
+        "5 × 10⁻³ l",
+        "500 µl",
+        "0.05 ml",
+        "50 nl"
+       ],
+       "answer": 0,
+       "explain": "5 × 10⁻³ l = 5 ml. The others are 0.5 ml, 0.05 ml and 5 × 10⁻⁵ ml, so the first is the largest by a factor of ten.",
+       "marks": 1,
+       "id": "maths-book-5-q11a"
+      }
+     ],
+     "id": "maths-book-5-q11"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A buffer recipe calls for 2.5 kg of sodium chloride. How many grams is that?",
+       "value": 2500.0,
+       "marks": 1,
+       "unit": "g",
+       "working": "k is 10³, so 2.5 kg = <b>2500 g</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q12a"
+      }
+     ],
+     "id": "maths-book-5-q12"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A micrograph of a cell is printed 90 mm across. The cell is actually 30 µm across. What is the magnification?",
+       "value": 3000.0,
+       "marks": 1,
+       "unit": "×",
+       "working": "Both lengths in the same unit: 90 mm = 90 000 µm. magnification = image / actual = 90 000 ÷ 30 = <b>×3000</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q13a"
+      }
+     ],
+     "id": "maths-book-5-q13"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "An electron micrograph is taken at ×25 000. A mitochondrion measures 50 mm on the image. What is its actual length in µm?",
+       "value": 2.0,
+       "marks": 1,
+       "unit": "µm",
+       "working": "actual = image / magnification = 50 mm ÷ 25 000 = 2 × 10⁻³ mm = <b>2.0 µm</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q14a"
+      }
+     ],
+     "id": "maths-book-5-q14"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A scale bar on a micrograph is 15 mm long and is labelled 5 µm. What is the magnification?",
+       "value": 3000.0,
+       "marks": 1,
+       "unit": "×",
+       "working": "15 mm = 15 000 µm; 15 000 ÷ 5 = <b>×3000</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q15a"
+      }
+     ],
+     "id": "maths-book-5-q15"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "On a map, 300 km is drawn as 30 cm. The scale is written 1 : n. What is n?",
+       "value": 1000000.0,
+       "marks": 1,
+       "unit": "",
+       "working": "300 km = 3 × 10⁷ cm. 3 × 10⁷ : 30 reduces to <b>1 : 1 000 000</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q16a"
+      }
+     ],
+     "id": "maths-book-5-q16"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A 1.5 cm scale bar is printed on an image taken at ×10 000. What length does the bar represent, in µm?",
+       "value": 1.5,
+       "marks": 1,
+       "unit": "µm",
+       "working": "1.5 cm ÷ 10 000 = 1.5 × 10⁻⁴ cm = 1.5 × 10⁻⁶ m = <b>1.5 µm</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q17a"
+      }
+     ],
+     "id": "maths-book-5-q17"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A 0.8 cm scale bar is printed on an image taken at ×1500. What length does it represent, in µm?",
+       "value": 5.333,
+       "marks": 1,
+       "unit": "µm",
+       "working": "0.8 cm ÷ 1500 = 5.33 × 10⁻⁴ cm = <b>5.3 µm</b>.",
+       "rtol": 0.03,
+       "id": "maths-book-5-q18a"
+      }
+     ],
+     "id": "maths-book-5-q18"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "In the micrograph above, the cell body is measured as 3.5 times the length of the scale bar. What is the actual width of the cell, in µm?",
+       "value": 70.0,
+       "marks": 1,
+       "unit": "µm",
+       "working": "The bar represents 20 µm, so 3.5 × 20 = <b>70 µm</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q19a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_scalebar.png",
+     "id": "maths-book-5-q19"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "Using the same micrograph, if the printed scale bar measures 12 mm on the page, what is the magnification of the image?",
+       "options": [
+        "×60",
+        "×600",
+        "×6000",
+        "×60 000"
+       ],
+       "answer": 1,
+       "explain": "The bar is 12 mm = 12 000 µm on the page and represents 20 µm. 12 000 ÷ 20 = ×600.",
+       "marks": 1,
+       "id": "maths-book-5-q20a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_scalebar.png",
+     "id": "maths-book-5-q20"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "What is the volume of a spherical cell 24 µm in diameter? Use V = 4/3 πr³. Give the answer in µm³.",
+       "value": 7238.0,
+       "marks": 1,
+       "unit": "µm³",
+       "working": "r = 12 µm. V = 4/3 × π × 12³ = 4/3 × π × 1728 = <b>7238 µm³</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q21a"
+      }
+     ],
+     "id": "maths-book-5-q21"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A yeast cell is 4.4 µm across. What is its volume, in µm³?",
+       "value": 44.6,
+       "marks": 1,
+       "unit": "µm³",
+       "working": "r = 2.2 µm; 4/3 × π × 2.2³ = <b>44.6 µm³</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q22a"
+      }
+     ],
+     "id": "maths-book-5-q22"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "An eyeball is 24 mm across and weighs 7.5 g. What is its density, in g cm⁻³?",
+       "value": 1.036,
+       "marks": 1,
+       "unit": "g cm⁻³",
+       "working": "r = 12 mm = 1.2 cm. V = 4/3 × π × 1.2³ = 7.24 cm³. density = 7.5 ÷ 7.24 = <b>1.04 g cm⁻³</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q23a"
+      }
+     ],
+     "id": "maths-book-5-q23"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A culture dish has a radius of 3.5 cm. What is its growth area, in cm²? Use A = πr².",
+       "value": 38.48,
+       "marks": 1,
+       "unit": "cm²",
+       "working": "π × 3.5² = π × 12.25 = <b>38.5 cm²</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q24a"
+      }
+     ],
+     "id": "maths-book-5-q24"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "30 daisies grow in 16 cm². At the same density, how many grow in 40 m²?",
+       "value": 750000.0,
+       "marks": 1,
+       "unit": "daisies",
+       "working": "40 m² = 40 × 10⁴ cm² = 400 000 cm². 30 × 400 000 ÷ 16 = <b>750 000</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q25a"
+      }
+     ],
+     "id": "maths-book-5-q25"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A cylindrical tube has radius 0.5 cm and liquid height 4 cm. What volume of liquid does it hold, in ml? Use V = πr²h.",
+       "value": 3.142,
+       "marks": 1,
+       "unit": "ml",
+       "working": "π × 0.5² × 4 = π × 1 = <b>3.14 cm³ = 3.14 ml</b>. 1 cm³ = 1 ml.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q26a"
+      }
+     ],
+     "id": "maths-book-5-q26"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A protein has a density of 1.35 g cm⁻³ and a volume of 2.0 × 10⁻⁵ cm³. What is its mass, in mg?",
+       "value": 0.027,
+       "marks": 1,
+       "unit": "mg",
+       "working": "mass = density × volume = 1.35 × 2.0 × 10⁻⁵ = 2.7 × 10⁻⁵ g = <b>0.027 mg</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q27a"
+      }
+     ],
+     "id": "maths-book-5-q27"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A culture of 8.0 × 10⁹ cells ml⁻¹ is put through three 1 in 10 dilution steps. What is the final concentration, in cells ml⁻¹?",
+       "value": 8000000.0,
+       "marks": 1,
+       "unit": "cells ml⁻¹",
+       "working": "Three 1 in 10 steps is a 10⁻³ dilution: 8.0 × 10⁹ × 10⁻³ = <b>8.0 × 10⁶ cells ml⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q28a"
+      }
+     ],
+     "id": "maths-book-5-q28"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "You have 10⁸ cells ml⁻¹ and want 10³ cells ml⁻¹. What dilution is needed? Give the power of ten, e.g. −4 for 10⁻⁴.",
+       "value": -5.0,
+       "marks": 1,
+       "unit": "",
+       "working": "From 10⁸ to 10³ is a fall of five orders of magnitude, so a <b>10⁻⁵</b> dilution.",
+       "rtol": 0.001,
+       "id": "maths-book-5-q29a"
+      }
+     ],
+     "id": "maths-book-5-q29"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "How do you make a 1 in 50 dilution in a final volume of 10 ml? Give the volume of sample needed, in ml.",
+       "value": 0.2,
+       "marks": 1,
+       "unit": "ml",
+       "working": "1 in 50 means 1 part sample in 50 parts total: 10 ÷ 50 = <b>0.2 ml of sample</b> plus 9.8 ml of diluent.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q30a"
+      }
+     ],
+     "id": "maths-book-5-q30"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "You add 100 µl of culture to 900 µl of medium. What is the dilution factor? Give it as the denominator, e.g. 10 for 1 in 10.",
+       "value": 10.0,
+       "marks": 1,
+       "unit": "",
+       "working": "Total volume is 1000 µl containing 100 µl of culture, so it is 1 in <b>10</b>. The slip is calling it 1 in 9.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q31a"
+      }
+     ],
+     "id": "maths-book-5-q31"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "You add 50 µl of culture to 950 µl of medium. What is the dilution? Give the denominator.",
+       "value": 20.0,
+       "marks": 1,
+       "unit": "",
+       "working": "Total 1000 µl with 50 µl of culture: 1000 ÷ 50 = 1 in <b>20</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q32a"
+      }
+     ],
+     "id": "maths-book-5-q32"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Four successive 1 in 5 dilutions are performed. What is the overall dilution? Give the denominator.",
+       "value": 625.0,
+       "marks": 1,
+       "unit": "",
+       "working": "5⁴ = <b>625</b>, i.e. 1 in 625.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q33a"
+      }
+     ],
+     "id": "maths-book-5-q33"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A stock is diluted 1 in 20, then 1 in 25. The final concentration is 4.0 × 10³ cells ml⁻¹. What was the stock concentration, in cells ml⁻¹?",
+       "value": 2000000.0,
+       "marks": 1,
+       "unit": "cells ml⁻¹",
+       "working": "Overall dilution 20 × 25 = 500. Working back: 4.0 × 10³ × 500 = <b>2.0 × 10⁶ cells ml⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q34a"
+      }
+     ],
+     "id": "maths-book-5-q34"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "You need 5 ml of a 1 in 200 dilution. What volume of diluent is required, in ml?",
+       "value": 4.975,
+       "marks": 1,
+       "unit": "ml",
+       "working": "Sample = 5 ÷ 200 = 0.025 ml, so diluent = 5 − 0.025 = <b>4.975 ml</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q35a"
+      }
+     ],
+     "id": "maths-book-5-q35"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "A 10⁻⁶ dilution is plated. When calculating the original concentration, the count is multiplied by:",
+       "options": [
+        "10⁻⁶",
+        "10⁶",
+        "6",
+        "1/6"
+       ],
+       "answer": 1,
+       "explain": "The dilution factor enters the calculation as a positive power: a 10⁻⁶ dilution means multiplying the count by 10⁶ to get back to the original.",
+       "marks": 1,
+       "id": "maths-book-5-q36a"
+      }
+     ],
+     "id": "maths-book-5-q36"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "100 µl of a 10⁻⁶ dilution gives 50 colonies. What is the cfu ml⁻¹ of the original culture?",
+       "value": 500000000.0,
+       "marks": 1,
+       "unit": "cfu ml⁻¹",
+       "working": "Volume plated must be in ml: 100 µl = 0.1 ml. (50 ÷ 0.1) × 10⁶ = <b>5 × 10⁸ cfu ml⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q37a"
+      }
+     ],
+     "id": "maths-book-5-q37"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "10 µl of a 10⁻⁶ dilution gives 65 colonies. What is the cfu ml⁻¹?",
+       "value": 6500000000.0,
+       "marks": 1,
+       "unit": "cfu ml⁻¹",
+       "working": "10 µl = 0.01 ml. (65 ÷ 0.01) × 10⁶ = <b>6.5 × 10⁹ cfu ml⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q38a"
+      }
+     ],
+     "id": "maths-book-5-q38"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "50 µl of a 10⁻⁴ dilution gives 128 colonies. What is the cfu ml⁻¹?",
+       "value": 25600000.0,
+       "marks": 1,
+       "unit": "cfu ml⁻¹",
+       "working": "50 µl = 0.05 ml. (128 ÷ 0.05) × 10⁴ = <b>2.56 × 10⁷ cfu ml⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q39a"
+      }
+     ],
+     "id": "maths-book-5-q39"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "0.2 g of soil is suspended in 2.0 ml of water and serially diluted. 100 µl of the 10⁻⁴ dilution gives 74 colonies. What is the cfu g⁻¹ of the soil?",
+       "value": 74000000.0,
+       "marks": 1,
+       "unit": "cfu g⁻¹",
+       "working": "(74 ÷ 0.1) × 10⁴ = 7.4 × 10⁶ cfu ml⁻¹ of the suspension. The suspension is 2.0 ml holding 0.2 g, so it holds 7.4 × 10⁶ × 2.0 = 1.48 × 10⁷ cfu in total, ÷ 0.2 g = <b>7.4 × 10⁷ cfu g⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q40a"
+      }
+     ],
+     "id": "maths-book-5-q40"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "Which plate should be used for a viable count?",
+       "options": [
+        "The plate with the most colonies",
+        "A plate with 30 to 300 colonies",
+        "The most dilute plate with any growth",
+        "Any plate, since the dilution factor corrects for it"
+       ],
+       "answer": 1,
+       "explain": "Below about 30 the count is dominated by chance; above about 300 colonies merge and the count is an underestimate. Only the 30 to 300 range is reliable.",
+       "marks": 1,
+       "id": "maths-book-5-q41a"
+      }
+     ],
+     "id": "maths-book-5-q41"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Using the plates shown above, which dilution should be counted? Give the power of ten, e.g. −4 for 10⁻⁴.",
+       "value": -5.0,
+       "marks": 1,
+       "unit": "",
+       "working": "Only the 10⁻⁵ plate (68 colonies) falls within the countable 30 to 300 range. The 10⁻⁴ plate at 412 is too crowded and the 10⁻⁶ plate at 5 is too sparse.",
+       "rtol": 0.001,
+       "id": "maths-book-5-q42a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_plates.png",
+     "id": "maths-book-5-q42"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From the same plates, 100 µl was plated from each dilution. What is the cfu ml⁻¹ of the original culture?",
+       "value": 68000000.0,
+       "marks": 1,
+       "unit": "cfu ml⁻¹",
+       "working": "Use the 10⁻⁵ plate: 100 µl = 0.1 ml. (68 ÷ 0.1) × 10⁵ = <b>6.8 × 10⁷ cfu ml⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q43a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_plates.png",
+     "id": "maths-book-5-q43"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "From those same plates, why is the 10⁻⁴ count of 412 not used, even though more colonies should mean a more precise estimate?",
+       "options": [
+        "It is outside the countable range, so merged colonies cause an undercount",
+        "A higher dilution is always more accurate",
+        "412 is not a round number",
+        "The 10⁻⁴ plate was plated with a different volume"
+       ],
+       "answer": 0,
+       "explain": "Above roughly 300 colonies, neighbouring colonies merge and are counted as one, so the plate systematically undercounts.",
+       "marks": 1,
+       "id": "maths-book-5-q44a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_plates.png",
+     "id": "maths-book-5-q44"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A viable count gives 3.2 × 10⁸ cfu ml⁻¹ in a 250 ml culture. How many cfu are in the whole culture?",
+       "value": 80000000000.0,
+       "marks": 1,
+       "unit": "cfu",
+       "working": "3.2 × 10⁸ × 250 = <b>8.0 × 10¹⁰ cfu</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q45a"
+      }
+     ],
+     "id": "maths-book-5-q45"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "0.5 mol of sodium chloride weighs 29.22 g. What is its molar mass, in g mol⁻¹?",
+       "value": 58.44,
+       "marks": 1,
+       "unit": "g mol⁻¹",
+       "working": "M = m / n = 29.22 ÷ 0.5 = <b>58.44 g mol⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q46a"
+      }
+     ],
+     "id": "maths-book-5-q46"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "How many moles are in 4.5 mg of NaCl (Mr 58.44)?",
+       "value": 7.7e-05,
+       "marks": 1,
+       "unit": "mol",
+       "working": "Convert to grams first: 4.5 mg = 4.5 × 10⁻³ g. n = 4.5 × 10⁻³ ÷ 58.44 = <b>7.70 × 10⁻⁵ mol</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q47a"
+      }
+     ],
+     "id": "maths-book-5-q47"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "How many moles are in 2.7 µg of glucose (Mr 180)?",
+       "value": 1.5e-08,
+       "marks": 1,
+       "unit": "mol",
+       "working": "2.7 µg = 2.7 × 10⁻⁶ g. n = 2.7 × 10⁻⁶ ÷ 180 = <b>1.5 × 10⁻⁸ mol</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q48a"
+      }
+     ],
+     "id": "maths-book-5-q48"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "What mass of ZnCl₂ (Mr 136) is 0.40 µmol? Give the answer in µg.",
+       "value": 54.4,
+       "marks": 1,
+       "unit": "µg",
+       "working": "m = n × M = 0.40 × 10⁻⁶ × 136 = 5.44 × 10⁻⁵ g = <b>54.4 µg</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q49a"
+      }
+     ],
+     "id": "maths-book-5-q49"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "What is the molarity of 12.0 g of Na₂CO₃ (Mr 106) dissolved in 250 ml?",
+       "value": 0.4528,
+       "marks": 1,
+       "unit": "M",
+       "working": "n = 12.0 ÷ 106 = 0.1132 mol. Volume = 0.25 l. M = 0.1132 ÷ 0.25 = <b>0.453 M</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q50a"
+      }
+     ],
+     "id": "maths-book-5-q50"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "What is the molarity of 0.58 mg of NaCl (Mr 58.44) in 0.25 ml?",
+       "value": 0.0397,
+       "marks": 1,
+       "unit": "M",
+       "working": "n = 0.58 × 10⁻³ ÷ 58.44 = 9.92 × 10⁻⁶ mol. V = 0.25 ml = 2.5 × 10⁻⁴ l. M = <b>0.0397 M</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q51a"
+      }
+     ],
+     "id": "maths-book-5-q51"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "What mass of TRIS (Mr 121.1) is needed for 500 ml of a 1 M solution? Give the answer in g.",
+       "value": 60.55,
+       "marks": 1,
+       "unit": "g",
+       "working": "n = 1 M × 0.5 l = 0.5 mol. m = 0.5 × 121.1 = <b>60.55 g</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q52a"
+      }
+     ],
+     "id": "maths-book-5-q52"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "What mass of TRIS (Mr 121.1) is needed for 5 ml of a 1 mM solution? Give the answer in mg.",
+       "value": 0.6055,
+       "marks": 1,
+       "unit": "mg",
+       "working": "n = 1 × 10⁻³ M × 5 × 10⁻³ l = 5 × 10⁻⁶ mol. m = 5 × 10⁻⁶ × 121.1 = 6.06 × 10⁻⁴ g = <b>0.61 mg</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q53a"
+      }
+     ],
+     "id": "maths-book-5-q53"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "How much 0.5 M NaCl stock is needed to make 200 ml of 0.02 M? Give the answer in ml.",
+       "value": 8.0,
+       "marks": 1,
+       "unit": "ml",
+       "working": "M₁V₁ = M₂V₂, so V₁ = M₂V₂ / M₁ = (0.02 × 200) ÷ 0.5 = <b>8 ml</b>, made up to 200 ml.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q54a"
+      }
+     ],
+     "id": "maths-book-5-q54"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "How much 3.0 M CaCl₂ stock is needed to make 30 ml containing 5 mM CaCl₂? Give the answer in µl.",
+       "value": 50.0,
+       "marks": 1,
+       "unit": "µl",
+       "working": "V₁ = (5 × 10⁻³ × 30) ÷ 3.0 = 0.05 ml = <b>50 µl</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q55a"
+      }
+     ],
+     "id": "maths-book-5-q55"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "80 ml of a 15 % (w/v) glucose solution contains what mass of glucose, in g?",
+       "value": 12.0,
+       "marks": 1,
+       "unit": "g",
+       "working": "% (w/v) = g per 100 ml, so 15 % is 15 g per 100 ml. 80 ml holds 15 × 0.8 = <b>12 g</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q56a"
+      }
+     ],
+     "id": "maths-book-5-q56"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "1 litre of TBS contains 87.7 g of NaCl (Mr 58.44). What is the NaCl molarity?",
+       "value": 1.501,
+       "marks": 1,
+       "unit": "M",
+       "working": "n = 87.7 ÷ 58.44 = 1.50 mol in 1 l, so <b>1.50 M</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q57a"
+      }
+     ],
+     "id": "maths-book-5-q57"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "A protocol says 'dilute the 10× buffer to 1× in a final volume of 50 ml'. How much 10× buffer is needed?",
+       "options": [
+        "0.5 ml",
+        "5 ml",
+        "10 ml",
+        "45 ml"
+       ],
+       "answer": 1,
+       "explain": "A 10× stock is diluted ten-fold: 50 ÷ 10 = 5 ml of stock, made up to 50 ml with 45 ml of water.",
+       "marks": 1,
+       "id": "maths-book-5-q58a"
+      }
+     ],
+     "id": "maths-book-5-q58"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Simplify log 20 + log 5 − log 4 to a single number.",
+       "value": 1.398,
+       "marks": 1,
+       "unit": "",
+       "working": "log 20 + log 5 − log 4 = log (20 × 5 ÷ 4) = log 25 = <b>1.398</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q59a"
+      }
+     ],
+     "id": "maths-book-5-q59"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "Simplify log 3x + log 4x² into a single log term.",
+       "options": [
+        "log 12x³",
+        "log 7x³",
+        "log 12x²",
+        "log 12x"
+       ],
+       "answer": 0,
+       "explain": "Adding logs multiplies the arguments: 3x × 4x² = 12x³.",
+       "marks": 1,
+       "id": "maths-book-5-q60a"
+      }
+     ],
+     "id": "maths-book-5-q60"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "Simplify log 6x³ − log 2x into a single log term.",
+       "options": [
+        "log 3x²",
+        "log 4x²",
+        "log 3x³",
+        "log 12x⁴"
+       ],
+       "answer": 0,
+       "explain": "Subtracting logs divides the arguments: 6x³ ÷ 2x = 3x².",
+       "marks": 1,
+       "id": "maths-book-5-q61a"
+      }
+     ],
+     "id": "maths-book-5-q61"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "Simplify 2 log y + log 3y.",
+       "options": [
+        "log 3y³",
+        "log 3y²",
+        "log 5y³",
+        "log 6y²"
+       ],
+       "answer": 0,
+       "explain": "2 log y = log y², and log y² + log 3y = log (y² × 3y) = log 3y³.",
+       "marks": 1,
+       "id": "maths-book-5-q62a"
+      }
+     ],
+     "id": "maths-book-5-q62"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "log₁₀ x = 2.7. What is x?",
+       "value": 501.2,
+       "marks": 1,
+       "unit": "",
+       "working": "x = 10²·⁷ = <b>501</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q63a"
+      }
+     ],
+     "id": "maths-book-5-q63"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Write ln x = 1.6 in exponential form and give x.",
+       "value": 4.953,
+       "marks": 1,
+       "unit": "",
+       "working": "x = e¹·⁶ = <b>4.95</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q64a"
+      }
+     ],
+     "id": "maths-book-5-q64"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "On a log₁₀ scale, how much larger is a value one whole unit further along the axis?",
+       "options": [
+        "twice as large",
+        "ten times as large",
+        "e times as large",
+        "one hundred times as large"
+       ],
+       "answer": 1,
+       "explain": "Each unit on a log₁₀ axis is a factor of ten.",
+       "marks": 1,
+       "id": "maths-book-5-q65a"
+      }
+     ],
+     "id": "maths-book-5-q65"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "What is the pH of a solution with [H⁺] = 3.2 × 10⁻⁵ M?",
+       "value": 4.495,
+       "marks": 1,
+       "unit": "",
+       "working": "pH = −log[H⁺] = −log(3.2 × 10⁻⁵) = <b>4.49</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q66a"
+      }
+     ],
+     "id": "maths-book-5-q66"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A solution has pH 8.4. What is [H⁺], in mol l⁻¹?",
+       "value": 3.981e-09,
+       "marks": 1,
+       "unit": "M",
+       "working": "[H⁺] = 10⁻ᵖᴴ = 10⁻⁸·⁴ = <b>3.98 × 10⁻⁹ M</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q67a"
+      }
+     ],
+     "id": "maths-book-5-q67"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A buffer contains 0.1 M acetic acid and 0.4 M sodium acetate (pKa 4.76). What is the pH?",
+       "value": 5.362,
+       "marks": 1,
+       "unit": "",
+       "working": "pH = pKa + log([A⁻]/[HA]) = 4.76 + log(0.4 ÷ 0.1) = 4.76 + 0.602 = <b>5.36</b>. More base than acid, so the pH sits above the pKa.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q68a"
+      }
+     ],
+     "id": "maths-book-5-q68"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A buffer contains 0.3 M acetic acid and 0.075 M acetate (pKa 4.76). What is the pH?",
+       "value": 4.158,
+       "marks": 1,
+       "unit": "",
+       "working": "pH = 4.76 + log(0.075 ÷ 0.3) = 4.76 + log 0.25 = 4.76 − 0.602 = <b>4.16</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q69a"
+      }
+     ],
+     "id": "maths-book-5-q69"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A phosphate buffer has 0.06 M H₂PO₄⁻ and 0.24 M HPO₄²⁻ (pKa 7.21). What is the pH?",
+       "value": 7.812,
+       "marks": 1,
+       "unit": "",
+       "working": "pH = 7.21 + log 4 = 7.21 + 0.602 = <b>7.81</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q70a"
+      }
+     ],
+     "id": "maths-book-5-q70"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "An acetate buffer (pKa 4.76) must reach pH 5.3 with the acetic acid at 0.5 M. What concentration of acetate is required, in M?",
+       "value": 1.734,
+       "marks": 1,
+       "unit": "M",
+       "working": "log([A⁻]/0.5) = 5.3 − 4.76 = 0.54, so [A⁻]/0.5 = 10⁰·⁵⁴ = 3.47, giving [A⁻] = <b>1.73 M</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q71a"
+      }
+     ],
+     "id": "maths-book-5-q71"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "In the Henderson–Hasselbalch equation, the ratio inside the log is:",
+       "options": [
+        "acid over base, [HA]/[A⁻]",
+        "base over acid, [A⁻]/[HA]",
+        "either, since log of a reciprocal is the same",
+        "total buffer over acid"
+       ],
+       "answer": 1,
+       "explain": "pH = pKa + log([A⁻]/[HA]), conjugate base over acid. Inverting the ratio flips the sign of the correction and is the commonest error in this topic.",
+       "marks": 1,
+       "id": "maths-book-5-q72a"
+      }
+     ],
+     "id": "maths-book-5-q72"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "A buffer has equal concentrations of acid and conjugate base. Its pH is:",
+       "options": [
+        "7.00",
+        "equal to the pKa",
+        "one unit above the pKa",
+        "impossible to say without the concentrations"
+       ],
+       "answer": 1,
+       "explain": "log(1) = 0, so pH = pKa regardless of the absolute concentrations.",
+       "marks": 1,
+       "id": "maths-book-5-q73a"
+      }
+     ],
+     "id": "maths-book-5-q73"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "250 ml of buffer contains 0.02 mol of HA and 0.05 mol of A⁻ (pKa 6.1). What is the pH?",
+       "value": 6.498,
+       "marks": 1,
+       "unit": "",
+       "working": "The volume is shared, so the ratio of moles is the ratio of concentrations: pH = 6.1 + log(0.05 ÷ 0.02) = 6.1 + 0.398 = <b>6.50</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q74a"
+      }
+     ],
+     "id": "maths-book-5-q74"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A culture grows from 2.0 × 10⁴ to 6.4 × 10⁵ cells ml⁻¹ in 5 hours. What is the growth constant k, in h⁻¹?",
+       "value": 0.6931,
+       "marks": 1,
+       "unit": "h⁻¹",
+       "working": "k = ln(N/N₀) / t = ln(32) ÷ 5 = 3.466 ÷ 5 = <b>0.693 h⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q75a"
+      }
+     ],
+     "id": "maths-book-5-q75"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "For a population with k = 0.25 h⁻¹, what is the doubling time, in hours?",
+       "value": 2.773,
+       "marks": 1,
+       "unit": "h",
+       "working": "Doubling time = ln 2 / k = 0.693 ÷ 0.25 = <b>2.77 h</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q76a"
+      }
+     ],
+     "id": "maths-book-5-q76"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A city's population follows Pₙ = 180(1.04)ⁿ thousand, n years after 2015. What is the population in 2025, in thousands?",
+       "value": 266.4,
+       "marks": 1,
+       "unit": "thousand",
+       "working": "n = 10: 180 × 1.04¹⁰ = 180 × 1.4802 = <b>266 thousand</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q77a"
+      }
+     ],
+     "id": "maths-book-5-q77"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "For that same city, in how many years after 2015 does the population reach 300 thousand? Give the exact value of n before rounding.",
+       "value": 13.02,
+       "marks": 1,
+       "unit": "years",
+       "working": "1.04ⁿ = 300 ÷ 180 = 1.6667. n = log 1.6667 ÷ log 1.04 = 0.22185 ÷ 0.017033 = <b>13.0 years</b>, so the threshold is crossed during 2028.",
+       "rtol": 0.03,
+       "id": "maths-book-5-q78a"
+      }
+     ],
+     "id": "maths-book-5-q78"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Using the semi-log plot above, what is the growth constant k, in h⁻¹? It is the gradient of the line.",
+       "value": 0.35,
+       "marks": 1,
+       "unit": "h⁻¹",
+       "working": "Read two points: ln N = 6.9 at t = 0 and ln N = 10.4 at t = 10. Gradient = (10.4 − 6.9) ÷ 10 = <b>0.35 h⁻¹</b>.",
+       "rtol": 0.08,
+       "id": "maths-book-5-q79a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_semilog.png",
+     "id": "maths-book-5-q79"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From that same plot, what is the starting concentration N₀, in cells ml⁻¹? Read the intercept.",
+       "value": 1000.0,
+       "marks": 1,
+       "unit": "cells ml⁻¹",
+       "working": "The y-intercept is ln N₀ = 6.9, so N₀ = e⁶·⁹ = <b>1.0 × 10³ cells ml⁻¹</b>.",
+       "rtol": 0.12,
+       "id": "maths-book-5-q80a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_semilog.png",
+     "id": "maths-book-5-q80"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From the drug clearance curve above, what is the half-life of the drug, in hours?",
+       "value": 8.0,
+       "marks": 1,
+       "unit": "h",
+       "working": "The curve starts at 800 ng ml⁻¹ and falls to 400 ng ml⁻¹ at about t = 8, so the half-life is <b>8 hours</b>. Checking: t½ = ln 2 / k with k = 0.0866 h⁻¹ gives 8.0 h.",
+       "rtol": 0.12,
+       "id": "maths-book-5-q81a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_decay.png",
+     "id": "maths-book-5-q81"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A straight line passes through (1, 7) and (5, 1). What is its gradient?",
+       "value": -1.5,
+       "marks": 1,
+       "unit": "",
+       "working": "m = (y₂ − y₁)/(x₂ − x₁) = (1 − 7) ÷ (5 − 1) = −6 ÷ 4 = <b>−1.5</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q82a"
+      }
+     ],
+     "id": "maths-book-5-q82"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "For that same line through (1, 7) and (5, 1), what is the y-intercept?",
+       "value": 8.5,
+       "marks": 1,
+       "unit": "",
+       "working": "c = y − mx = 7 − (−1.5 × 1) = <b>8.5</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q83a"
+      }
+     ],
+     "id": "maths-book-5-q83"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A line has gradient 0.4. What is the gradient of a line perpendicular to it?",
+       "value": -2.5,
+       "marks": 1,
+       "unit": "",
+       "working": "Perpendicular gradient = −1/m = −1 ÷ 0.4 = <b>−2.5</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q84a"
+      }
+     ],
+     "id": "maths-book-5-q84"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From the graph above, what is the gradient of the line, in mmol l⁻¹ min⁻¹?",
+       "value": -1.5,
+       "marks": 1,
+       "unit": "mmol l⁻¹ min⁻¹",
+       "working": "The line passes through (2, 6) and (6, 0). m = (0 − 6) ÷ (6 − 2) = −6 ÷ 4 = <b>−1.5 mmol l⁻¹ min⁻¹</b>. Substrate is being consumed, so the gradient is negative.",
+       "rtol": 0.08,
+       "id": "maths-book-5-q85a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_line.png",
+     "id": "maths-book-5-q85"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From that same graph, what is the substrate concentration at time zero, in mmol l⁻¹?",
+       "value": 9.0,
+       "marks": 1,
+       "unit": "mmol l⁻¹",
+       "working": "Read the y-intercept: the line meets the axis at <b>9 mmol l⁻¹</b>. Checking with c = y − mx at (6, 0): 0 − (−1.5 × 6) = 9.",
+       "rtol": 0.08,
+       "id": "maths-book-5-q86a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_line.png",
+     "id": "maths-book-5-q86"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Using that graph, at what time, in minutes, would the substrate reach zero?",
+       "value": 6.0,
+       "marks": 1,
+       "unit": "min",
+       "working": "The line crosses the x-axis at <b>6 minutes</b>.",
+       "rtol": 0.08,
+       "id": "maths-book-5-q87a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_line.png",
+     "id": "maths-book-5-q87"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From the Bradford standard curve above, what is the gradient of the line, in absorbance units per µg ml⁻¹?",
+       "value": 0.0125,
+       "marks": 1,
+       "unit": "ml µg⁻¹",
+       "working": "Take two points on the line: (0, 0) and (100, 1.25). Gradient = 1.25 ÷ 100 = <b>0.0125</b> absorbance per µg ml⁻¹.",
+       "rtol": 0.08,
+       "id": "maths-book-5-q88a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_calibration.png",
+     "id": "maths-book-5-q88"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "An unknown sample read on that standard curve gives an absorbance of 0.46. What is its protein concentration, in µg ml⁻¹?",
+       "value": 36.8,
+       "marks": 1,
+       "unit": "µg ml⁻¹",
+       "working": "c = A / gradient = 0.46 ÷ 0.0125 = <b>36.8 µg ml⁻¹</b>.",
+       "rtol": 0.05,
+       "id": "maths-book-5-q89a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_calibration.png",
+     "id": "maths-book-5-q89"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "That unknown sample had been diluted 1 in 5 before reading. What is the protein concentration of the original sample, in µg ml⁻¹?",
+       "value": 184.0,
+       "marks": 1,
+       "unit": "µg ml⁻¹",
+       "working": "The reading gives 36.8 µg ml⁻¹ in the diluted sample; × 5 = <b>184 µg ml⁻¹</b> in the original.",
+       "rtol": 0.05,
+       "id": "maths-book-5-q90a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_calibration.png",
+     "id": "maths-book-5-q90"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From the Lineweaver–Burk plot above, what is Vmax, in µmol min⁻¹?",
+       "value": 0.5,
+       "marks": 1,
+       "unit": "µmol min⁻¹",
+       "working": "The y-intercept is 1/Vmax = 2, so Vmax = 1 ÷ 2 = <b>0.5 µmol min⁻¹</b>.",
+       "rtol": 0.08,
+       "id": "maths-book-5-q91a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_lb.png",
+     "id": "maths-book-5-q91"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From that same plot, what is Km, in mmol l⁻¹?",
+       "value": 2.0,
+       "marks": 1,
+       "unit": "mmol l⁻¹",
+       "working": "The x-intercept is −1/Km = −0.5, so Km = <b>2.0 mmol l⁻¹</b>. Alternatively the gradient is Km/Vmax = 4, and 4 × 0.5 = 2.",
+       "rtol": 0.08,
+       "id": "maths-book-5-q92a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_lb.png",
+     "id": "maths-book-5-q92"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "On a Lineweaver–Burk plot, the axes are:",
+       "options": [
+        "v against [S]",
+        "1/v against 1/[S]",
+        "v against v/[S]",
+        "[S]/v against [S]"
+       ],
+       "answer": 1,
+       "explain": "Lineweaver–Burk is the double-reciprocal plot: 1/v on y against 1/[S] on x. v against v/[S] is Eadie–Hofstee and [S]/v against [S] is Hanes–Woolf.",
+       "marks": 1,
+       "id": "maths-book-5-q93a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_lb.png",
+     "id": "maths-book-5-q93"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "Exponential growth N = N₀eᵏᵗ is linearised by plotting:",
+       "options": [
+        "N against t",
+        "ln N against t",
+        "N against ln t",
+        "1/N against t"
+       ],
+       "answer": 1,
+       "explain": "Taking logs gives ln N = ln N₀ + kt, a straight line of ln N against t with gradient k.",
+       "marks": 1,
+       "id": "maths-book-5-q94a"
+      }
+     ],
+     "id": "maths-book-5-q94"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "For y = ax/(b + x), the double-reciprocal plot of 1/y against 1/x has gradient b/a. If a = 5 and b = 15, what is the gradient?",
+       "value": 3.0,
+       "marks": 1,
+       "unit": "",
+       "working": "gradient = b/a = 15 ÷ 5 = <b>3</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q95a"
+      }
+     ],
+     "id": "maths-book-5-q95"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "Which of these equations does NOT give a straight line?",
+       "options": [
+        "y = 3x + 2",
+        "y = −0.5x",
+        "y = 4/x",
+        "y = x − 7"
+       ],
+       "answer": 2,
+       "explain": "y = 4/x is a hyperbola. The other three are all of the form y = mx + c.",
+       "marks": 1,
+       "id": "maths-book-5-q96a"
+      }
+     ],
+     "id": "maths-book-5-q96"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Solve x² − 7x + 12 = 0. Give the larger root.",
+       "value": 4.0,
+       "marks": 1,
+       "unit": "",
+       "working": "a = 1, b = −7, c = 12. x = (7 ± √(49 − 48)) ÷ 2 = (7 ± 1) ÷ 2, giving 4 and 3. The larger is <b>4</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q97a"
+      }
+     ],
+     "id": "maths-book-5-q97"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "For y = 2x² − 8x + 5, at what value of x does the turning point lie?",
+       "value": 2.0,
+       "marks": 1,
+       "unit": "",
+       "working": "Turning point at x = −b/2a = 8 ÷ (2 × 2) = <b>2</b>. Watch the sign: b is −8, so −b is +8.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q98a"
+      }
+     ],
+     "id": "maths-book-5-q98"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From the curve above, give the larger of the two values of x where y = 0.",
+       "value": 3.0,
+       "marks": 1,
+       "unit": "",
+       "working": "The curve crosses y = 0 at x = 2 and x = 3, so the larger root is <b>3</b>. Checking with the formula on y = x² − 5x + 6: x = (5 ± √(25 − 24)) ÷ 2 = 3 and 2.",
+       "rtol": 0.08,
+       "id": "maths-book-5-q99a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_parabola.png",
+     "id": "maths-book-5-q99"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From that same curve, at what value of x is y at its minimum?",
+       "value": 2.5,
+       "marks": 1,
+       "unit": "",
+       "working": "The turning point sits midway between the roots, at x = <b>2.5</b>. Checking: −b/2a = 5 ÷ 2 = 2.5.",
+       "rtol": 0.08,
+       "id": "maths-book-5-q100a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_parabola.png",
+     "id": "maths-book-5-q100"
+    }
+   ]
   }
  ]
 }

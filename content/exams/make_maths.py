@@ -12,6 +12,7 @@ import json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from make_genetics import P, mcq, text, num, Q  # noqa: E402
+from make_maths5 import W5  # noqa: E402
 
 HUB = '01 Year 1/Professional Skills for Biosciences/Professional Skills for Biosciences'
 NOTE = ('Same style as the week 12 maths test: calculator allowed, no notes, equations sheet given, '
@@ -312,7 +313,14 @@ PAPERS = [('maths-mock-1', 'Maths test mock 1', T1), ('maths-mock-2', 'Maths tes
           ('maths-book-1', 'Workbook 1: rearranging, measurements and volumes (ch 1-2)', W1),
           ('maths-book-2', 'Workbook 2: dilutions, CFU, moles and molarity (ch 3-4)', W2),
           ('maths-book-3', 'Workbook 3: logs, pH and graphs (ch 5-7)', W3),
-          ('maths-book-4', 'Workbook 4: calculus and further applied questions (ch 8-9)', W4)]
+          ('maths-book-4', 'Workbook 4: calculus and further applied questions (ch 8-9)', W4),
+          ('maths-book-5', 'Workbook 5: 100 mixed questions with figures', W5)]
+
+W5NOTE = ("Written to fill the gap left by Workbooks 1-4: those turn the module workbook's graph "
+          'questions into coordinate algebra, so nothing in them rehearses reading a figure. '
+          'Nineteen questions here are built on plotted figures. The questions are written in the '
+          'workbook style but are not taken from it, so the answers are worked here rather than '
+          'official. Calculator allowed, equations sheet given.')
 
 
 def build():
@@ -326,8 +334,10 @@ def build():
                     v = p['value']
                     p['value'] = float(f'{v:.4g}') if v else 0.0
         total = sum(p['marks'] for q in qs for p in q['parts'])
+        note = W5NOTE if pid == 'maths-book-5' else (WNOTE if pid.startswith('maths-book') else NOTE)
+        dur = '2 hours 30 minutes' if pid == 'maths-book-5' else '40 minutes (2 hours allowed in the real test)'
         papers.append({'id': pid, 'title': title, 'lecture': 'Week 12 maths test', 'hub': HUB, 'marks': total,
-                       'printable': True, 'note': (WNOTE if pid.startswith('maths-book') else NOTE), 'duration': '40 minutes (2 hours allowed in the real test)', 'code': 'BIO-4008Y',
+                       'printable': True, 'note': note, 'duration': dur, 'code': 'BIO-4008Y',
                        'equations': EQUATIONS, 'questions': qs})
     out = {'subject': 'Professional Skills for Biosciences', 'module': 'BIO-4008Y', 'keep_questions': True, 'papers': papers}
     json.dump(out, open(os.path.join(HERE, 'professional-skills.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
