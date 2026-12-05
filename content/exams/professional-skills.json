@@ -2602,12 +2602,12 @@
   },
   {
    "id": "maths-book-5",
-   "title": "Workbook 5: 100 mixed questions with figures",
+   "title": "Workbook 5: 144 mixed questions with figures",
    "lecture": "Week 12 maths test",
    "hub": "01 Year 1/Professional Skills for Biosciences/Professional Skills for Biosciences",
-   "marks": 100,
+   "marks": 144,
    "printable": true,
-   "note": "Written to fill the gap left by Workbooks 1-4: those turn the module workbook's graph questions into coordinate algebra, so nothing in them rehearses reading a figure. Nineteen questions here are built on plotted figures. The questions are written in the workbook style but are not taken from it, so the answers are worked here rather than official. Calculator allowed, equations sheet given.",
+   "note": "Written to fill the gap left by Workbooks 1-4: those turn the module workbook's graph questions into coordinate algebra, so nothing in them rehearses reading a figure. Twenty-six questions here are built on plotted figures. Part 1 (questions 1-100) is written in the workbook style rather than taken from it. Part 2 (101-144) covers the questions the module workbook does contain that Workbooks 1-4 miss, chapter 9 above all. Answers throughout are worked here, not official: cross-check against the Chapter answers on Blackboard. Calculator allowed, equations sheet given.",
    "duration": "2 hours 30 minutes",
    "code": "BIO-4008Y",
    "equations": [
@@ -4331,6 +4331,737 @@
      ],
      "img": "assets/exam-img/mb5_parabola.png",
      "id": "maths-book-5-q100"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A conical flask approximates to a cone with a diameter of 95 mm and a height of 150 mm. What is its volume, in litres? Use V = 1/3 πr²h.",
+       "value": 0.3544,
+       "marks": 1,
+       "unit": "l",
+       "working": "Work in cm: r = 4.75 cm, h = 15 cm. V = 1/3 × π × 4.75² × 15 = 1/3 × π × 338.4 = 354.3 cm³. 1000 cm³ = 1 l, so <b>0.354 l</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q101a"
+      }
+     ],
+     "id": "maths-book-5-q101"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "There are 17 amoebae in 15 mm³ of soil. Assuming even distribution, how many would you expect in 1 cm³?",
+       "value": 1133.0,
+       "marks": 1,
+       "unit": "amoebae",
+       "working": "1 cm³ = 10³ = 1000 mm³. 17 × 1000 ÷ 15 = <b>1133</b>. The cubed conversion is the trap: 1 cm³ is 1000 mm³, not 10.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q102a"
+      }
+     ],
+     "id": "maths-book-5-q102"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "There are 8 mice in 20 m² of woodland. Assuming even distribution, how many would you expect in 0.5 km²?",
+       "value": 200000.0,
+       "marks": 1,
+       "unit": "mice",
+       "working": "0.5 km² = 0.5 × 10⁶ = 500 000 m². 8 × 500 000 ÷ 20 = <b>200 000 mice</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q103a"
+      }
+     ],
+     "id": "maths-book-5-q103"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Seals and penguins on a beach are in a ratio of 1:4. There were 160 seals. How many penguins were there?",
+       "value": 640.0,
+       "marks": 1,
+       "unit": "penguins",
+       "working": "4 penguins per seal: 160 × 4 = <b>640 penguins</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q104a"
+      }
+     ],
+     "id": "maths-book-5-q104"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Each goldfish needs 7.5 litres of water. How many goldfish could be kept in a tank 45 cm × 78 cm × 150 cm?",
+       "value": 70.0,
+       "marks": 1,
+       "unit": "goldfish",
+       "working": "Volume = 45 × 78 × 150 = 526 500 cm³. 1000 cm³ = 1 l, so 526.5 l. 526.5 ÷ 7.5 = 70.2, and you cannot keep part of a fish, so <b>70</b>.",
+       "rtol": 0.01,
+       "id": "maths-book-5-q105a"
+      }
+     ],
+     "id": "maths-book-5-q105"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "You have a 50 mmol l⁻¹ stock of a compound. In what volume, in µl, would you resuspend 1 µl of the stock to reach a final concentration of 50 µmol l⁻¹?",
+       "value": 1000.0,
+       "marks": 1,
+       "unit": "µl",
+       "working": "The dilution needed is 50 mmol l⁻¹ ÷ 50 µmol l⁻¹ = 50 × 10⁻³ ÷ 50 × 10⁻⁶ = 1000-fold. 1 µl × 1000 = <b>1000 µl (1 ml)</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q106a"
+      }
+     ],
+     "id": "maths-book-5-q106"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "You have a 50 mM NaCl stock. You take 10 ml and dilute it to 80 ml. What mass of NaCl is in the final solution, in mg? (Mr NaCl = 58.44)",
+       "value": 29.22,
+       "marks": 1,
+       "unit": "mg",
+       "working": "M₂ = M₁V₁/V₂ = (50 × 10) ÷ 80 = 6.25 mM. n = 6.25 × 10⁻³ × 0.080 l = 5.0 × 10⁻⁴ mol. m = 5.0 × 10⁻⁴ × 58.44 = 0.0292 g = <b>29.2 mg</b>. Note the mass never changes on dilution, so you could also take the 10 ml of 50 mM directly.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q107a"
+      }
+     ],
+     "id": "maths-book-5-q107"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "You have 50 ml of a 30 % (w/v) NaCl solution and dilute it to 175 ml. What is the molarity of the final solution? (Mr NaCl = 58.44)",
+       "value": 1.467,
+       "marks": 1,
+       "unit": "M",
+       "working": "30 % (w/v) is 30 g per 100 ml, so 50 ml holds 15 g. n = 15 ÷ 58.44 = 0.2567 mol in 0.175 l. M = <b>1.47 M</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q108a"
+      }
+     ],
+     "id": "maths-book-5-q108"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "You need 30 ml of a solution containing 5 mM CaCl₂, made from a 3.0 M stock. What volume of stock is needed, in µl?",
+       "value": 50.0,
+       "marks": 1,
+       "unit": "µl",
+       "working": "V₁ = M₂V₂/M₁ = (5 × 10⁻³ × 30) ÷ 3.0 = 0.05 ml = <b>50 µl</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q109a"
+      }
+     ],
+     "id": "maths-book-5-q109"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "That same 30 ml solution also needs 80 mM MgSO₄, from a 1.5 M stock. What volume of water is added, in ml, once both stocks are in?",
+       "value": 28.35,
+       "marks": 1,
+       "unit": "ml",
+       "working": "MgSO₄: V₁ = (80 × 10⁻³ × 30) ÷ 1.5 = 1.6 ml. CaCl₂ contributes 0.05 ml. Water = 30 − 1.6 − 0.05 = <b>28.35 ml</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q110a"
+      }
+     ],
+     "id": "maths-book-5-q110"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A solution contains 0.03 g of NaCl in 100 ml (Mr 58.44). You take 50 ml of it and dilute that to 500 ml. What is the molarity of the final solution?",
+       "value": 0.0005133,
+       "marks": 1,
+       "unit": "M",
+       "working": "Original: n = 0.03 ÷ 58.44 = 5.133 × 10⁻⁴ mol in 0.1 l = 5.133 × 10⁻³ M. Taking 50 ml to 500 ml is a ten-fold dilution: <b>5.13 × 10⁻⁴ M</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q111a"
+      }
+     ],
+     "id": "maths-book-5-q111"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "What mass of penicillin G (Mr 334.4) is needed to give 40 µmol l⁻¹ in a 2000 litre tank? Give the answer in g.",
+       "value": 26.75,
+       "marks": 1,
+       "unit": "g",
+       "working": "n = 40 × 10⁻⁶ mol l⁻¹ × 2000 l = 0.08 mol. m = 0.08 × 334.4 = <b>26.8 g</b>. (Tank volume adapted: the workbook's figure could not be read from the file.)",
+       "rtol": 0.02,
+       "id": "maths-book-5-q112a"
+      }
+     ],
+     "id": "maths-book-5-q112"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Sewage must be below 3.5 × 10⁶ cfu ml⁻¹ after first-stage treatment. From a 1 ml sample you perform a 1/10 serial dilution, plate 10 µl from the 10⁻² dilution and count 80 colonies. What is the cfu ml⁻¹?",
+       "value": 800000.0,
+       "marks": 1,
+       "unit": "cfu ml⁻¹",
+       "working": "10 µl = 0.01 ml. (80 ÷ 0.01) × 10² = 8000 × 100 = <b>8 × 10⁵ cfu ml⁻¹</b>, which is below the 3.5 × 10⁶ limit.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q113a"
+      }
+     ],
+     "id": "maths-book-5-q113"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A 1 ml water sample contains 4 × 10⁶ cfu ml⁻¹. You will plate 100 µl from one of the 1/10 dilutions and want between 20 and 50 colonies. Which dilution should you use? Give the power of ten, e.g. −4 for 10⁻⁴.",
+       "value": -4.0,
+       "marks": 1,
+       "unit": "",
+       "working": "Plating 0.1 ml of a 10⁻ⁿ dilution gives 4 × 10⁶ × 10⁻ⁿ × 0.1 colonies. For n = 4 that is 4 × 10⁶ × 10⁻⁴ × 0.1 = <b>40 colonies</b>, inside 20 to 50. n = 3 gives 400 and n = 5 gives 4.",
+       "rtol": 0.001,
+       "id": "maths-book-5-q114a"
+      }
+     ],
+     "id": "maths-book-5-q114"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A bacterium approximates to a cylinder 2 µm long with a circumference of 0.4 µm. What is its volume, in µm³? Use V = πr²h.",
+       "value": 0.02546,
+       "marks": 1,
+       "unit": "µm³",
+       "working": "Circumference = 2πr, so r = 0.4 ÷ (2π) = 0.06366 µm. V = π × 0.06366² × 2 = <b>0.0255 µm³</b>. The step people miss is getting r from the circumference rather than treating 0.4 as the diameter.",
+       "rtol": 0.03,
+       "id": "maths-book-5-q115a"
+      }
+     ],
+     "id": "maths-book-5-q115"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "For that culture: 1 ml was taken from a 50 ml culture and put through a 1/10 dilution series. 100 µl from the 10⁻⁵ dilution gave 48 colonies. What is the concentration, in cfu ml⁻¹?",
+       "value": 48000000.0,
+       "marks": 1,
+       "unit": "cfu ml⁻¹",
+       "working": "100 µl = 0.1 ml. (48 ÷ 0.1) × 10⁵ = <b>4.8 × 10⁷ cfu ml⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q116a"
+      }
+     ],
+     "id": "maths-book-5-q116"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Using those two results, what percentage of the culture volume is taken up by the bacteria themselves?",
+       "value": 0.0001222,
+       "marks": 1,
+       "unit": "%",
+       "working": "Each cell is 0.0255 µm³ and there are 4.8 × 10⁷ per ml, giving 1.22 × 10⁶ µm³ of cells per ml. 1 ml = 1 cm³ = 10¹² µm³. (1.22 × 10⁶ ÷ 10¹²) × 100 = <b>1.2 × 10⁻⁴ %</b>.",
+       "rtol": 0.06,
+       "id": "maths-book-5-q117a"
+      }
+     ],
+     "id": "maths-book-5-q117"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A 2.0 mm length of blood capillary has a diameter of 9 µm and approximates to a cylinder. What is its volume, in µm³?",
+       "value": 127200.0,
+       "marks": 1,
+       "unit": "µm³",
+       "working": "Convert both to µm: length 2.0 mm = 2000 µm, r = 4.5 µm. V = π × 4.5² × 2000 = <b>1.27 × 10⁵ µm³</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q118a"
+      }
+     ],
+     "id": "maths-book-5-q118"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Red blood cells flow through that 2.0 mm capillary at 0.8 cm s⁻¹. How long does it take blood to pass through this length, in seconds?",
+       "value": 0.25,
+       "marks": 1,
+       "unit": "s",
+       "working": "2.0 mm = 0.2 cm. time = distance ÷ speed = 0.2 ÷ 0.8 = <b>0.25 s</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q119a"
+      }
+     ],
+     "id": "maths-book-5-q119"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "If 5000 red blood cells, each of mean volume 10 fl, are in that capillary at one time, what volume do they occupy? Give the answer in µl.",
+       "value": 5e-05,
+       "marks": 1,
+       "unit": "µl",
+       "working": "10 fl = 10 × 10⁻¹⁵ l = 10⁻¹⁴ l. 5000 × 10⁻¹⁴ = 5 × 10⁻¹¹ l. 1 µl = 10⁻⁶ l, so <b>5 × 10⁻⁵ µl</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q120a"
+      }
+     ],
+     "id": "maths-book-5-q120"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "What percentage of that capillary's volume is taken up by those red blood cells?",
+       "value": 39.3,
+       "marks": 1,
+       "unit": "%",
+       "working": "The capillary is 1.272 × 10⁵ µm³, and 1 µm³ = 10⁻¹⁵ l, so it holds 1.272 × 10⁻¹⁰ l. The cells occupy 5 × 10⁻¹¹ l. (5 × 10⁻¹¹ ÷ 1.272 × 10⁻¹⁰) × 100 = <b>39 %</b>.",
+       "rtol": 0.04,
+       "id": "maths-book-5-q121a"
+      }
+     ],
+     "id": "maths-book-5-q121"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "4.93 × 10⁴ kg of copper sulphate was added to a lake of volume 4.29 × 10⁶ m³, where levels were previously negligible. What is the resulting concentration of CuSO₄, in mol l⁻¹? (Mr CuSO₄ = 159.6)",
+       "value": 7.2e-05,
+       "marks": 1,
+       "unit": "mol l⁻¹",
+       "working": "Mass = 4.93 × 10⁴ kg = 4.93 × 10⁷ g. n = 4.93 × 10⁷ ÷ 159.6 = 3.089 × 10⁵ mol. Volume: 1 m³ = 1000 l, so 4.29 × 10⁶ m³ = 4.29 × 10⁹ l. c = <b>7.20 × 10⁻⁵ mol l⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q122a"
+      }
+     ],
+     "id": "maths-book-5-q122"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "For that lake, what is the copper concentration in mg l⁻¹? (Ar Cu = 63.55; one mole of CuSO₄ holds one mole of Cu.)",
+       "value": 4.576,
+       "marks": 1,
+       "unit": "mg l⁻¹",
+       "working": "7.20 × 10⁻⁵ mol l⁻¹ × 63.55 g mol⁻¹ = 4.58 × 10⁻³ g l⁻¹ = <b>4.58 mg l⁻¹</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q123a"
+      }
+     ],
+     "id": "maths-book-5-q123"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "The later permitted maximum for copper was 0.02 mg l⁻¹. By how much, in mg l⁻¹, was that lake above the limit?",
+       "value": 4.556,
+       "marks": 1,
+       "unit": "mg l⁻¹",
+       "working": "4.58 − 0.02 = <b>4.56 mg l⁻¹ above</b> the permitted level, roughly 230 times the limit.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q124a"
+      }
+     ],
+     "id": "maths-book-5-q124"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "The shrimp data above follow y = −0.064x² + 2.4977x + 2.3273, where x is salinity in g l⁻¹. Determine mathematically the salinity at which shrimp were most concentrated, in g l⁻¹.",
+       "value": 19.51,
+       "marks": 1,
+       "unit": "g l⁻¹",
+       "working": "The maximum is the turning point, x = −b/2a = −2.4977 ÷ (2 × −0.064) = <b>19.5 g l⁻¹</b>.",
+       "rtol": 0.03,
+       "id": "maths-book-5-q125a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_shrimp.png",
+     "id": "maths-book-5-q125"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "For that same curve, what is the highest concentration of shrimp, in shrimps l⁻¹?",
+       "value": 26.7,
+       "marks": 1,
+       "unit": "shrimps l⁻¹",
+       "working": "Substitute x = 19.51: y = −0.064(19.51²) + 2.4977(19.51) + 2.3273 = −24.36 + 48.73 + 2.33 = <b>26.7 shrimps l⁻¹</b>.",
+       "rtol": 0.04,
+       "id": "maths-book-5-q126a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_shrimp.png",
+     "id": "maths-book-5-q126"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A fish population during an infection followed y = 38x² − 300x + 690, with x in months. At how many months was the population at its lowest?",
+       "value": 3.947,
+       "marks": 1,
+       "unit": "months",
+       "working": "Turning point at x = −b/2a = 300 ÷ (2 × 38) = <b>3.95 months</b>.",
+       "rtol": 0.03,
+       "id": "maths-book-5-q127a"
+      }
+     ],
+     "id": "maths-book-5-q127"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "For that fish population, what was the minimum number of fish?",
+       "value": 97.89,
+       "marks": 1,
+       "unit": "fish",
+       "working": "Substitute x = 3.947: 38(15.58) − 300(3.947) + 690 = 592.1 − 1184.2 + 690 = <b>98 fish</b>.",
+       "rtol": 0.05,
+       "id": "maths-book-5-q128a"
+      }
+     ],
+     "id": "maths-book-5-q128"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "For that fish population, what was the percentage decrease from the start of the period to the minimum?",
+       "value": 85.81,
+       "marks": 1,
+       "unit": "%",
+       "working": "At x = 0, y = 690. The minimum is 97.9. (690 − 97.9) ÷ 690 × 100 = <b>85.8 %</b>.",
+       "rtol": 0.03,
+       "id": "maths-book-5-q129a"
+      }
+     ],
+     "id": "maths-book-5-q129"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "On the log₁₀ scale above, at what value would a length of 0.038 m be placed?",
+       "value": -1.42,
+       "marks": 1,
+       "unit": "",
+       "working": "log₁₀(0.038) = <b>−1.42</b>, so just past the −1 mark towards −2.",
+       "rtol": 0.05,
+       "id": "maths-book-5-q130a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_logscale.png",
+     "id": "maths-book-5-q130"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "On that same scale, where would 2 × 10⁻⁴ m sit?",
+       "value": -3.699,
+       "marks": 1,
+       "unit": "",
+       "working": "log₁₀(2 × 10⁻⁴) = log 2 − 4 = 0.301 − 4 = <b>−3.70</b>.",
+       "rtol": 0.05,
+       "id": "maths-book-5-q131a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_logscale.png",
+     "id": "maths-book-5-q131"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From the seedling graph above, what is the growth rate of seedling A, in cm day⁻¹?",
+       "value": 0.6,
+       "marks": 1,
+       "unit": "cm day⁻¹",
+       "working": "Line A passes through the origin and reaches 12 cm at 20 days: gradient = 12 ÷ 20 = <b>0.6 cm day⁻¹</b>.",
+       "rtol": 0.08,
+       "id": "maths-book-5-q132a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_seedlings.png",
+     "id": "maths-book-5-q132"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From that graph, what is the initial length of seedling B, in cm?",
+       "value": 5.0,
+       "marks": 1,
+       "unit": "cm",
+       "working": "Line B meets the y-axis at <b>5 cm</b>, so seedling B started larger but grows more slowly.",
+       "rtol": 0.1,
+       "id": "maths-book-5-q133a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_seedlings.png",
+     "id": "maths-book-5-q133"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "From that graph, at what time in days do the two seedlings have the same length?",
+       "value": 12.5,
+       "marks": 1,
+       "unit": "days",
+       "working": "A is y = 0.6x and B is y = 0.2x + 5. Setting them equal: 0.6x = 0.2x + 5, so 0.4x = 5 and x = <b>12.5 days</b>.",
+       "rtol": 0.06,
+       "id": "maths-book-5-q134a"
+      }
+     ],
+     "img": "assets/exam-img/mb5_seedlings.png",
+     "id": "maths-book-5-q134"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "Which plot has 1/v on the y axis and 1/[S] on the x axis, with a y-intercept of 1/Vmax?",
+       "options": [
+        "Hanes–Woolf",
+        "Eadie–Hofstee",
+        "Lineweaver–Burk",
+        "Scatchard"
+       ],
+       "answer": 2,
+       "explain": "Lineweaver–Burk. Eadie–Hofstee plots v against v/[S] with y-intercept Vmax; Hanes–Woolf plots [S]/v against [S] with y-intercept Km/Vmax.",
+       "marks": 1,
+       "id": "maths-book-5-q135a"
+      }
+     ],
+     "id": "maths-book-5-q135"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "On an Eadie–Hofstee plot, what are the axes and the y-intercept?",
+       "options": [
+        "v against v/[S], y-intercept Vmax",
+        "1/v against 1/[S], y-intercept 1/Vmax",
+        "[S]/v against [S], y-intercept Km/Vmax",
+        "v against [S], y-intercept Km"
+       ],
+       "answer": 0,
+       "explain": "Eadie–Hofstee: v on y against v/[S] on x, y-intercept Vmax and x-intercept Vmax/Km.",
+       "marks": 1,
+       "id": "maths-book-5-q136a"
+      }
+     ],
+     "id": "maths-book-5-q136"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "On a Hanes–Woolf plot, what is the x-intercept?",
+       "options": [
+        "−Km",
+        "−1/Km",
+        "Vmax",
+        "Km/Vmax"
+       ],
+       "answer": 0,
+       "explain": "Hanes–Woolf plots [S]/v against [S], giving a y-intercept of Km/Vmax and an x-intercept of −Km.",
+       "marks": 1,
+       "id": "maths-book-5-q137a"
+      }
+     ],
+     "id": "maths-book-5-q137"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "The saturation equation b = BD/(D + K) rearranges to the Scatchard equation, a straight line of b/D against b. What is its gradient?",
+       "options": [
+        "−1/K",
+        "B/K",
+        "−K",
+        "B"
+       ],
+       "answer": 0,
+       "explain": "Rearranging gives b/D = (B − b)/K = B/K − b/K, so the gradient is −1/K, the y-intercept is B/K and the x-intercept is B.",
+       "marks": 1,
+       "id": "maths-book-5-q138a"
+      }
+     ],
+     "id": "maths-book-5-q138"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "mcq",
+       "stem": "Which of these rearranges into a straight line of the form y = mx + c?",
+       "options": [
+        "y = 4/x",
+        "y = 2(5x + 2)",
+        "y = x(3x + 1)",
+        "y = 4x²"
+       ],
+       "answer": 1,
+       "explain": "y = 2(5x + 2) expands to y = 10x + 4, a straight line with c = 4. The others are a hyperbola and two quadratics.",
+       "marks": 1,
+       "id": "maths-book-5-q139a"
+      }
+     ],
+     "id": "maths-book-5-q139"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "For y = x/3 + 1, what is the value of x when y = −12?",
+       "value": -39.0,
+       "marks": 1,
+       "unit": "",
+       "working": "−12 = x/3 + 1, so x/3 = −13 and x = <b>−39</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q140a"
+      }
+     ],
+     "id": "maths-book-5-q140"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "A population follows N = N₀e^(rt). With N₀ = 200 and r = 8, what is N at t = 4? Scientific notation is accepted.",
+       "value": 1.579e+16,
+       "marks": 1,
+       "unit": "",
+       "working": "N = 200 × e^(8 × 4) = 200 × e³² = 200 × 7.896 × 10¹³ = <b>1.58 × 10¹⁶</b>. The number is absurd biologically, which is the point: exponential growth without a limiting term runs away.",
+       "rtol": 0.03,
+       "id": "maths-book-5-q141a"
+      }
+     ],
+     "id": "maths-book-5-q141"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "What is the pH of a solution containing 0.02 mol l⁻¹ sodium dihydrogen phosphate and 0.03 mol l⁻¹ potassium monohydrogen phosphate (pKa 7.21)?",
+       "value": 7.386,
+       "marks": 1,
+       "unit": "",
+       "working": "The monohydrogen form is the conjugate base: pH = 7.21 + log(0.03 ÷ 0.02) = 7.21 + 0.176 = <b>7.39</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q142a"
+      }
+     ],
+     "id": "maths-book-5-q142"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Differentiate y = 3x³ − 2x² + 8 and give dy/dx at x = 2.",
+       "value": 28.0,
+       "marks": 1,
+       "unit": "",
+       "working": "dy/dx = 9x² − 4x. At x = 2: 9(4) − 4(2) = 36 − 8 = <b>28</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q143a"
+      }
+     ],
+     "id": "maths-book-5-q143"
+    },
+    {
+     "stem": "",
+     "parts": [
+      {
+       "type": "num",
+       "stem": "Integrate 4x³ with respect to x and give the value of the definite integral between x = 0 and x = 2.",
+       "value": 16.0,
+       "marks": 1,
+       "unit": "",
+       "working": "∫4x³ dx = x⁴ + C. Between 0 and 2: 2⁴ − 0 = <b>16</b>.",
+       "rtol": 0.02,
+       "id": "maths-book-5-q144a"
+      }
+     ],
+     "id": "maths-book-5-q144"
     }
    ]
   }

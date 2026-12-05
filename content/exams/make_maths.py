@@ -314,13 +314,15 @@ PAPERS = [('maths-mock-1', 'Maths test mock 1', T1), ('maths-mock-2', 'Maths tes
           ('maths-book-2', 'Workbook 2: dilutions, CFU, moles and molarity (ch 3-4)', W2),
           ('maths-book-3', 'Workbook 3: logs, pH and graphs (ch 5-7)', W3),
           ('maths-book-4', 'Workbook 4: calculus and further applied questions (ch 8-9)', W4),
-          ('maths-book-5', 'Workbook 5: 100 mixed questions with figures', W5)]
+          ('maths-book-5', 'Workbook 5: 144 mixed questions with figures', W5)]
 
 W5NOTE = ("Written to fill the gap left by Workbooks 1-4: those turn the module workbook's graph "
           'questions into coordinate algebra, so nothing in them rehearses reading a figure. '
-          'Nineteen questions here are built on plotted figures. The questions are written in the '
-          'workbook style but are not taken from it, so the answers are worked here rather than '
-          'official. Calculator allowed, equations sheet given.')
+          'Twenty-six questions here are built on plotted figures. Part 1 (questions 1-100) is '
+          'written in the workbook style rather than taken from it. Part 2 (101-144) covers the '
+          'questions the module workbook does contain that Workbooks 1-4 miss, chapter 9 above '
+          'all. Answers throughout are worked here, not official: cross-check against the '
+          'Chapter answers on Blackboard. Calculator allowed, equations sheet given.')
 
 
 def build():
