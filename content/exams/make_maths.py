@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from make_genetics import P, mcq, text, num, Q  # noqa: E402
 from make_maths5 import W5  # noqa: E402
+from make_maths6 import W6  # noqa: E402
 
 HUB = '01 Year 1/Professional Skills for Biosciences/Professional Skills for Biosciences'
 NOTE = ('Same style as the week 12 maths test: calculator allowed, no notes, equations sheet given, '
@@ -314,7 +315,14 @@ PAPERS = [('maths-mock-1', 'Maths test mock 1', T1), ('maths-mock-2', 'Maths tes
           ('maths-book-2', 'Workbook 2: dilutions, CFU, moles and molarity (ch 3-4)', W2),
           ('maths-book-3', 'Workbook 3: logs, pH and graphs (ch 5-7)', W3),
           ('maths-book-4', 'Workbook 4: calculus and further applied questions (ch 8-9)', W4),
-          ('maths-book-5', 'Workbook 5: 144 mixed questions with figures', W5)]
+          ('maths-book-5', 'Workbook 5: 144 mixed questions with figures', W5),
+          ('maths-book-6', 'Workbook 6: every workbook question not yet done', W6)]
+
+W6NOTE = ('Every question in the module\'s own Maths Workbook that is not in Workbooks 1-3 '
+          'or in Workbook 5 questions 101-120. Chapters 1 to 9, in order, each stem tagged '
+          'with its chapter and question number so it can be checked against the official '
+          'Chapter answers on Blackboard. Rearrangement and discursive questions are set as '
+          'multiple choice so they can be marked. Answers are worked here, not official.')
 
 W5NOTE = ("Written to fill the gap left by Workbooks 1-4: those turn the module workbook's graph "
           'questions into coordinate algebra, so nothing in them rehearses reading a figure. '
@@ -336,8 +344,8 @@ def build():
                     v = p['value']
                     p['value'] = float(f'{v:.4g}') if v else 0.0
         total = sum(p['marks'] for q in qs for p in q['parts'])
-        note = W5NOTE if pid == 'maths-book-5' else (WNOTE if pid.startswith('maths-book') else NOTE)
-        dur = '2 hours 30 minutes' if pid == 'maths-book-5' else '40 minutes (2 hours allowed in the real test)'
+        note = W6NOTE if pid == 'maths-book-6' else W5NOTE if pid == 'maths-book-5' else (WNOTE if pid.startswith('maths-book') else NOTE)
+        dur = '2 hours 30 minutes' if pid in ('maths-book-5', 'maths-book-6') else '40 minutes (2 hours allowed in the real test)'
         papers.append({'id': pid, 'title': title, 'lecture': 'Week 12 maths test', 'hub': HUB, 'marks': total,
                        'printable': True, 'note': note, 'duration': dur, 'code': 'BIO-4008Y',
                        'equations': EQUATIONS, 'questions': qs})
