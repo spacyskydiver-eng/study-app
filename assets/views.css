@@ -575,6 +575,8 @@ body.is-phone .pg-box { width: 26px; height: 26px; margin: 5px 1px; }
 .exam-score b { font-size: 30px; line-height: 1; } .exam-score span { color: var(--text-muted); font-size: 13px; }
 .exam-meter { height: 8px; border-radius: 99px; background: var(--background-modifier-hover); overflow: hidden; margin: 6px 0 10px; }
 .exam-meter i { display: block; height: 100%; background: var(--interactive-accent); }
+.exam-blanks { margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--background-modifier-hover); font-size: .92em; line-height: 1.5; }
+.exam-blanks .exam-btn { margin-left: 6px; vertical-align: baseline; }
 .exam-part.is-review { padding: 10px 12px; border-radius: 10px; border-left: 4px solid var(--background-modifier-border); background: var(--background-secondary); }
 .exam-part.is-review.full { border-left-color: #34D399; }
 .exam-part.is-review.part { border-left-color: #fbbf24; }

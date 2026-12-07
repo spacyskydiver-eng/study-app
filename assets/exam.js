@@ -107,10 +107,11 @@ const aaList = s => (String(s || '').toUpperCase().match(/[A-Z]{3,4}/g) || []).f
 const ntSeq = s => String(s || '').toUpperCase().replace(/[53]\s*['′’]/g, '').replace(/[^ACGTU]/g, '');
 const rx = r => { try { return new RegExp(r, 'i'); } catch (e) { return /$^/; } };
 
+const isBlank = ans => ans == null || (typeof ans === 'string' && !ans.trim()) || (Array.isArray(ans) && !ans.some(a => a && a.trim()));
+
 function markPart(p, ans) {
   const out = { got: 0, max: p.marks, hits: [] };
-  const blank = ans == null || (typeof ans === 'string' && !ans.trim()) || (Array.isArray(ans) && !ans.some(a => a && a.trim()));
-  if (blank) return out;
+  if (isBlank(ans)) return out;
   if (p.type === 'mcq') out.got = +ans === p.answer ? p.marks : 0;
   else if (p.type === 'text') {
     let g = 0;
@@ -313,10 +314,16 @@ function review(view, p, res) {
     const rec = h.find(r => r.at === res.at); if (rec && rec.score !== S.got) { rec.score = S.got; rec.ed = res.ed || Date.now(); store.set('exam:history', H); changed(); }
     let qn = 0;
     const per = pct(S.got, S.max);
+    // Parts left blank, not already adjusted by hand. A part-finished paper can be marked on
+    // what was attempted, or with the blanks taken as correct.
+    const blanks = p.questions.flatMap(q => q.parts).filter(pt => isBlank(res.answers[pt.id]) && res.adj[pt.id] == null);
+    const blankMarks = blanks.reduce((t, pt) => t + pt.marks, 0);
+    const ifRight = pct(S.got + blankMarks, S.max);
+    const blankLine = blanks.length ? `<p class="exam-blanks">${blanks.length} part${blanks.length > 1 ? 's' : ''} left blank, worth ${fmt(blankMarks)} mark${blankMarks === 1 ? '' : 's'}. On what you attempted that is <b>${fmt(S.got)}/${fmt(S.max - blankMarks)}</b>, ${pct(S.got, S.max - blankMarks)}%. Counting the blanks as correct it is <b>${fmt(S.got + blankMarks)}/${S.max}</b>, ${ifRight}%. <button class="exam-btn ghost" data-award>Count blanks as correct</button></p>` : '';
     view.innerHTML = `<div class="exam-wrap">
       <div class="exam-bar"><a href="${B.hashFor('exam')}" class="exam-back" data-go="exam">${icon('arrow-left')} All papers</a><span class="spacer"></span><button class="exam-btn ghost" data-retry>${icon('rotate')} Try again</button></div>
       <div class="exam-result"><div class="exam-score"><b>${fmt(S.got)}</b><span>/ ${S.max}</span></div><div><div class="exam-paper-lec">${esc(p.lecture)}</div><h1>${esc(p.title)}</h1>
-        <div class="exam-meter"><i style="width:${per}%"></i></div><p>${per}%.${res.paper ? ' Done on paper: multiple-choice and number answers were marked automatically; written answers carry the marks you ticked.' : ''} Text answers are marked by matching the key points of the mark scheme, so check each one and adjust the mark with − and + if the marker missed something.</p></div></div>
+        <div class="exam-meter"><i style="width:${per}%"></i></div><p>${per}%.${res.paper ? ' Done on paper: multiple-choice and number answers were marked automatically; written answers carry the marks you ticked.' : ''} Text answers are marked by matching the key points of the mark scheme, so check each one and adjust the mark with − and + if the marker missed something.</p>${blankLine}</div></div>
       ${p.printable ? paperTools(res.paper) : ''}
       ${p.questions.map(q => { qn++; return `${secHead(p, q, qn)}<section class="exam-q"><div class="exam-qn">${qn}</div><div class="exam-qbody">
         <div class="exam-stem">${q.stem}</div>${q.table ? table(q.table) : ''}${q.img ? `<img class="exam-img" src="${esc(q.img)}" alt="" loading="lazy">` : ''}
@@ -329,6 +336,12 @@ function review(view, p, res) {
     </div>`;
     view.querySelector('[data-go]').onclick = e => { e.preventDefault(); B.go('exam'); };
     view.querySelector('[data-retry]').onclick = () => paper(view, p);
+    const award = view.querySelector('[data-award]');
+    if (award) award.onclick = () => {
+      blanks.forEach(pt => { res.adj[pt.id] = pt.marks; });
+      res.ed = Date.now(); store.set('exam:last:' + p.id, res);
+      const top = view.scrollTop; draw(); view.scrollTop = top;
+    };
     wireTools(view, p);
     inkOn(view, res.ink || [], s => { res.ink = s; res.ed = Date.now(); store.set('exam:last:' + p.id, res); changed(); });
     $$('[data-adj]', view).forEach(b => b.onclick = () => {
