@@ -1273,6 +1273,28 @@ B.registerView('flashcards', {
     return () => { document.removeEventListener('keydown', onKey); stopSpecs(); root = null; keyHandler = null; sess = null; clearInterval(sprintTimer); clearInterval(planTimer); };
   },
 });
+/* #/study/<scope> opens the flashcards view and goes straight into a session for that scope, so
+   other pages (the Jan exam tracker) can link to one deck's cards rather than the dashboard.
+   Scope is whatever scopeCards understands: a deck id, note:<path>, subject:<name>, all. */
+B.registerView('study-scope', {
+  prefix: 'study/', icon: 'cards', cls: 'fc-host',
+  title: id => { const d = D && D.deckById && D.deckById.get(decodeURIComponent(id.slice(6))); return d ? `Cards: ${d.name}` : 'Flashcards'; },
+  show(view, id) {
+    root = view;
+    const scope = decodeURIComponent(id.slice(6));
+    view.innerHTML = `<div class="fc-loading"><span class="books-spinner"></span> Loading cards…</div>`;
+    loadCards().then(() => {
+      if (root !== view) return;
+      B.refreshTabs();
+      if (!scopeCards(scope).length) { B.toast('No cards for that topic yet'); dashboard(); return; }
+      if (!buildQueue(scope).length) { B.toast('Nothing due in that topic right now'); dashboard(); return; }
+      startSession(scope);
+    }).catch(() => { view.innerHTML = '<div class="pane-empty">Could not load the flashcards.</div>'; });
+    const onKey = e => keyHandler && keyHandler(e);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('keydown', onKey); stopSpecs(); root = null; keyHandler = null; sess = null; clearInterval(sprintTimer); clearInterval(planTimer); };
+  },
+});
 let keyHandler = null;
 
 function ring(frac, label, sub) {

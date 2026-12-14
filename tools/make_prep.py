@@ -51,6 +51,15 @@ def notes_under(hub):
     return min(20, sum(1 for k in vault['notes'] if k.startswith(folder)))
 
 
+def questions_note(name):
+    """The '<name> questions' note for a deck, where one was written."""
+    want = (name or '').strip().lower() + ' questions'
+    for k in vault['notes']:
+        if k.split('/')[-1].lower() == want:
+            return k
+    return None
+
+
 def topic(tid, title, lecture, deck=None, papers=(), focus='', gap=False, hub=None, est_read=None):
     d = deck_by_id.get(deck) if deck else None
     h = hub or (d or {}).get('hub')
@@ -64,6 +73,7 @@ def topic(tid, title, lecture, deck=None, papers=(), focus='', gap=False, hub=No
     out = {
         'id': tid, 'title': title, 'lecture': lecture, 'focus': focus,
         'hub': h, 'deck': deck, 'cards': cds, 'notes': n,
+        'questions': questions_note((d or {}).get('name')) if d else None,
         'papers': [p for p in papers if p in paper],
         'steps': [
             {'k': 'read', 'label': 'Notes read', 'est': read},

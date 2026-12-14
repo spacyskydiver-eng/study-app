@@ -113,7 +113,13 @@ function plan() {
 /* The queue: take the next unfinished item from each exam in turn, weighted by what the paper is
    worth, so the three subjects interleave instead of one being left to the end. */
 function queue(limit) {
-  const lanes = P.exams.map(ex => ({ ex, list: items(ex).filter(i => !i.done) }));
+  // a topic with no notes can't be started from here, so it sinks to the end of its lane rather
+  // than sitting at the top of the list as work he can't open
+  const lanes = P.exams.map(ex => ({
+    ex,
+    list: items(ex).filter(i => !i.done)
+      .sort((a, b) => (a.topic && a.topic.gap ? 1 : 0) - (b.topic && b.topic.gap ? 1 : 0)),
+  }));
   const weight = Object.fromEntries(P.exams.map(e => [e.id, Math.max(1, Math.round(e.weight / 25))]));
   const out = []; let mins = 0, guard = 0;
   while (guard++ < 500) {
@@ -142,14 +148,30 @@ function ring(p) {
     </svg><span class="prep-ring-n">${p}<em>%</em></span>`;
 }
 const noteLink = hub => hub ? B.hashFor(hub) : null;
-const deckLink = deck => B.hashFor('flashcards') + (deck ? '' : '');
 const paperLink = id => B.hashFor('exam/' + id);
+const studyLink = deck => B.hashFor('study/' + deck);
 
-function itemLink(i) {
-  if (i.kind === 'paper') return paperLink(i.paper.id);
-  if (i.step.k === 'recall') return B.hashFor('flashcards');
-  if (i.step.k === 'drill' && i.topic.papers.length) return paperLink(i.topic.papers[0]);
-  return noteLink(i.topic.hub) || B.hashFor('flashcards');
+/* Where a step actually goes, and what to call that place. Anything with no real destination
+   returns null, so it renders as plain text rather than a link that lands somewhere wrong. */
+function target(i) {
+  if (i.kind === 'paper') return { href: paperLink(i.paper.id), where: 'paper' };
+  const t = i.topic;
+  switch (i.step.k) {
+    case 'read':
+      return t.hub ? { href: noteLink(t.hub), where: 'notes' } : null;
+    case 'recall':
+      return t.deck && t.cards ? { href: studyLink(t.deck), where: `${t.cards} cards` } : null;
+    case 'drill':
+      if (t.papers.length) return { href: paperLink(t.papers[0]), where: 'paper' };
+      if (t.questions) return { href: noteLink(t.questions), where: 'question set' };
+      return t.hub ? { href: noteLink(t.hub), where: 'questions in the notes' } : null;
+    case 'fix':
+      if (t.papers.length) return { href: paperLink(t.papers[0]), where: 'paper review' };
+      if (t.questions) return { href: noteLink(t.questions), where: 'question set' };
+      return t.hub ? { href: noteLink(t.hub), where: 'notes' } : null;
+    default:
+      return null;
+  }
 }
 const itemName = i => i.kind === 'paper'
   ? `${esc(i.paper.title)}`
@@ -188,10 +210,16 @@ function todayPanel() {
   const pl = plan();
   const q = queue(Math.max(pl.togo, 30));
   if (!q.length) return `<section class="prep-today is-clear"><h2>Nothing left</h2><p>Every topic and every paper is done. Go back over the papers you scored worst on.</p></section>`;
-  const rows = q.map(i => `<li>
+  const rows = q.map(i => {
+    const t = target(i);
+    const name = t ? `<a href="${t.href}" class="prep-q-link">${itemName(i)}</a>`
+                   : `<span class="prep-q-link is-dead">${itemName(i)}</span>`;
+    const where = t ? `· opens the ${esc(t.where)}` : '· nothing to open yet, this one is a gap';
+    return `<li>
       <label class="prep-q"><input type="checkbox" data-k="${esc(i.k)}"><span>
-        <a href="${itemLink(i)}" class="prep-q-link">${itemName(i)}</a>
-        <em class="prep-q-meta">${esc(i.ex.short)} · ${i.est} min</em></span></label></li>`).join('');
+        ${name}
+        <em class="prep-q-meta">${esc(i.ex.short)} · ${i.est} min ${where}</em></span></label></li>`;
+  }).join('');
   return `<section class="prep-today">
     <h2>Next up ${pl.togo ? `<span class="prep-chip">${Math.round(pl.togo / 60 * 10) / 10} h to hit today's number</span>` : '<span class="prep-chip is-good">today&rsquo;s number is hit</span>'}</h2>
     <p class="prep-today-sub">Not a timetable. Work down it in whatever order suits you, stop when you have had enough, and the rest rolls forward.</p>
@@ -202,12 +230,17 @@ function todayPanel() {
 function topicRow(t, ex) {
   const steps = t.steps.map(st => {
     const k = t.id + '.' + st.k;
-    return `<label class="prep-step${isDone(k) ? ' is-done' : ''}"><input type="checkbox" data-k="${esc(k)}"${isDone(k) ? ' checked' : ''}><span>${esc(st.label)}</span><em>${st.est}m</em></label>`;
+    const tg = target({ kind: 'step', topic: t, step: st });
+    const go = tg ? `<a class="prep-step-go" href="${tg.href}" title="Open the ${esc(tg.where)}">${esc(tg.where)}</a>` : '<em class="prep-step-no">gap</em>';
+    return `<div class="prep-step${isDone(k) ? ' is-done' : ''}">
+      <label><input type="checkbox" data-k="${esc(k)}"${isDone(k) ? ' checked' : ''}><span>${esc(st.label)}</span></label>
+      ${go}<em class="prep-step-min">${st.est}m</em></div>`;
   }).join('');
   const doneN = t.steps.filter(st => isDone(t.id + '.' + st.k)).length;
   const links = [];
   if (t.hub) links.push(`<a href="${noteLink(t.hub)}">Notes</a>`);
-  if (t.deck) links.push(`<a href="${B.hashFor('flashcards')}">${t.cards} cards</a>`);
+  if (t.deck && t.cards) links.push(`<a href="${studyLink(t.deck)}">${t.cards} cards</a>`);
+  if (t.questions) links.push(`<a href="${noteLink(t.questions)}">Question set</a>`);
   for (const p of t.papers) if (P.papers[p]) links.push(`<a href="${paperLink(p)}">${esc(P.papers[p].title)}</a>`);
   return `<li class="prep-topic${doneN === t.steps.length ? ' is-complete' : ''}" data-topic="${esc(t.id)}">
     <div class="prep-topic-head">
