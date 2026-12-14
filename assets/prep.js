@@ -26,7 +26,7 @@ const today = () => iso(Date.now());
 const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
 
 /* ------------------------------------------------------------------ state */
-const blank = () => ({ v: 2, start: null, done: {}, dates: {} });
+const blank = () => ({ v: 2, start: null, done: {}, dates: {}, buffer: 7 });
 function load() {
   const s = store.get(KEY, null);
   if (!s || s.v !== 2) { const f = blank(); f.start = today(); store.set(KEY, f); return f; }
@@ -52,7 +52,11 @@ function firstExamMs() {
   const known = set.length ? Math.min(...set) : Infinity;
   return Math.min(known, parseISO(P.window.from));
 }
-const daysLeft = () => Math.max(1, Math.ceil((firstExamMs() - dayStart(Date.now())) / DAY));
+const buffer = () => (typeof S.buffer === 'number' ? S.buffer : 7);
+const readyMs = () => firstExamMs() - buffer() * DAY;
+/* days up to the ready date, which is the first exam less the buffer he wants to be finished by */
+const daysLeft = () => Math.max(1, Math.ceil((readyMs() - dayStart(Date.now())) / DAY));
+const daysToExam = () => Math.max(0, Math.ceil((firstExamMs() - dayStart(Date.now())) / DAY));
 
 /* ------------------------------------------------------------------ work items
    Every unit of work, whether a step of a topic or a practice paper, is one item: an id, an
@@ -101,13 +105,18 @@ function minutesOn(dateStr) {
 /* ------------------------------------------------------------------ the plan */
 function plan() {
   const left = remainingMins(), days = daysLeft(), cap = P.dailyCapMins;
-  const need = Math.ceil(left / days);                 // minutes a day to finish on time
+  const need = Math.ceil(left / days);                 // minutes a day to be ready on time
   const target = Math.min(need, cap);
   const did = minutesOn(today());
   const togo = Math.max(0, target - did);
   // if nothing happens today, tomorrow's number
   const tomorrow = days > 1 ? Math.ceil((left - did) / (days - 1)) : left - did;
-  return { left, days, need, target, did, togo, cap, over: need > cap, tomorrow };
+  // three honest ways out of being over the cap
+  const fits = Math.max(0, cap * days - left);         // spare minutes at the cap
+  const overBy = Math.max(0, left - cap * days);       // minutes that do not fit
+  const bufferThatFits = Math.max(0, daysToExam() - Math.ceil(left / cap));
+  return { left, days, need, target, did, togo, cap, over: need > cap, tomorrow,
+    fits, overBy, buffer: buffer(), bufferThatFits, toExam: daysToExam() };
 }
 
 /* The queue: take the next unfinished item from each exam in turn, weighted by what the paper is
@@ -185,6 +194,7 @@ function header() {
   const when = dates
     ? P.exams.map(e => `${esc(e.short)} ${esc(dateOf(e))}`).join(' · ')
     : `Assessment window ${esc(w.from)} to ${esc(w.to)} · individual dates not published yet`;
+  const ready = iso(readyMs());
   return `<div class="prep-top">
     <div class="prep-top-main">
       <h1>Jan exam progress tracker</h1>
@@ -193,16 +203,24 @@ function header() {
     <div class="prep-ringwrap">${ring(pct(doneN, all.length))}<span class="prep-ringlab">${doneN} of ${all.length} done</span></div>
   </div>
   <div class="prep-plan${pl.over ? ' is-over' : ''}">
+    <p class="prep-aim">Everything done by <b>${esc(ready)}</b>, which is
+      <button class="prep-mini" data-act="buffer">${pl.buffer} day${pl.buffer === 1 ? '' : 's'}</button>
+      clear before the first paper. The last ${pl.buffer} day${pl.buffer === 1 ? '' : 's'} are for going back over what you scored worst on, not for first passes.</p>
     <div class="prep-plan-row">
       <div class="prep-stat"><dt>Today</dt><dd>${Math.round(pl.did / 60 * 10) / 10}<em>h done</em></dd></div>
       <div class="prep-stat"><dt>Left today</dt><dd>${Math.round(pl.togo / 60 * 10) / 10}<em>h</em></dd></div>
-      <div class="prep-stat"><dt>Days left</dt><dd>${pl.days}</dd></div>
+      <div class="prep-stat"><dt>Days to ready</dt><dd>${pl.days}</dd></div>
       <div class="prep-stat"><dt>Work left</dt><dd>${Math.round(pl.left / 60)}<em>h</em></dd></div>
     </div>
     ${bar(pl.did, Math.max(pl.target, pl.did) || 1, 'prep-bar-day')}
     <p class="prep-plan-note">${pl.over
-      ? `Finishing everything by then would need <b>${(pl.need / 60).toFixed(1)} h a day</b>, over your ${pl.cap / 60} h cap. Either the dates move or something gets cut: the queue is ordered so the highest-value work goes first, and the tail is what to drop.`
-      : `<b>${(pl.need / 60).toFixed(1)} h a day</b> finishes everything with nothing to spare. Do nothing today and tomorrow becomes <b>${(pl.tomorrow / 60).toFixed(1)} h a day</b>.`}</p>
+      ? `Being done by ${esc(ready)} needs <b>${(pl.need / 60).toFixed(1)} h a day</b>, over your ${pl.cap / 60} h cap by ${((pl.need - pl.cap) / 60).toFixed(1)} h.
+         At ${pl.cap / 60} h a day that is <b>${Math.round(pl.overBy / 60)} h</b> of work that will not fit.
+         Three ways out, and you pick: raise the cap on some days; drop the buffer to
+         <b>${pl.bufferThatFits} day${pl.bufferThatFits === 1 ? '' : 's'}</b>, which is the most that fits at ${pl.cap / 60} h a day;
+         or cut ${Math.round(pl.overBy / 60)} h from the tail of the queue, which is ordered worst-value last for exactly this.`
+      : `<b>${(pl.need / 60).toFixed(1)} h a day</b> gets you there, with <b>${Math.round(pl.fits / 60)} h</b> spare at your ${pl.cap / 60} h cap.
+         Do nothing today and tomorrow becomes <b>${(pl.tomorrow / 60).toFixed(1)} h a day</b>.`}</p>
   </div>`;
 }
 
@@ -314,6 +332,7 @@ function onClick(e) {
     S = blank(); S.start = today(); save(); render(); B.toast('Tracker reset');
   }
   if (act.dataset.act === 'dates') datesDialog();
+  if (act.dataset.act === 'buffer') bufferDialog();
 }
 function onChange(e) {
   const box = e.target.closest('input[type=checkbox][data-k]');
@@ -322,6 +341,27 @@ function onChange(e) {
   if (k.startsWith('paper.')) { box.checked = !box.checked; B.toast('A paper is ticked by sitting it, on the Exam practice page'); return; }
   setDone(k, box.checked);
   render();
+}
+function bufferDialog() {
+  const pl = plan();
+  const opts = [0, 3, 5, 7, 10].map(n => {
+    const d = Math.max(1, Math.ceil((firstExamMs() - n * DAY - dayStart(Date.now())) / DAY));
+    const h = pl.left / 60 / d;
+    return `<button class="prep-buf${n === pl.buffer ? ' is-on' : ''}" data-buf="${n}">
+      <b>${n === 0 ? 'None' : n + ' days'}</b><em>${h.toFixed(1)} h a day${h > pl.cap / 60 ? ' · over cap' : ''}</em></button>`;
+  }).join('');
+  const box = document.createElement('div');
+  box.className = 'prep-modal';
+  box.innerHTML = `<div class="prep-modal-in"><h2>Finish this far ahead</h2>
+    <p>How clear of the first paper you want every first pass finished. Those days are for re-doing what you got wrong, not for new material.</p>
+    <div class="prep-bufs">${opts}</div>
+    <div class="prep-modal-act"><button data-close>Done</button></div></div>`;
+  document.body.appendChild(box);
+  box.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-buf]');
+    if (b) { S.buffer = Number(b.dataset.buf); save(); box.remove(); render(); return; }
+    if (ev.target.closest('[data-close]') || ev.target === box) { box.remove(); render(); }
+  });
 }
 function datesDialog() {
   const rows = P.exams.map(e => `<label class="prep-date"><span>${esc(e.title)}</span>

@@ -907,3 +907,10 @@ body.is-phone .rd-bar { bottom: calc(72px + env(safe-area-inset-bottom)); }
 body.is-phone .prep-wrap { padding: 16px 14px 90px; }
 body.is-phone .prep-steps { grid-template-columns: 1fr 1fr; }
 body.is-phone .prep-ringwrap { min-width: 88px; }
+.prep-aim { margin: 0 0 12px; font-size: 13px; color: var(--text-muted); }
+.prep-bufs { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.prep-buf { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--background-modifier-border); background: none; color: var(--text-muted); font: inherit; cursor: pointer; }
+.prep-buf b { font-size: 13px; color: var(--text-normal); }
+.prep-buf em { font-style: normal; font-size: 10.5px; }
+.prep-buf.is-on { border-color: var(--interactive-accent); background: var(--background-modifier-hover); }
+.prep-buf:hover { border-color: var(--interactive-accent); }
