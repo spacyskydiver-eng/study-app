@@ -51,6 +51,7 @@ function moreSheet() {
   const nova = B.isNova();
   const el = sheet('More', `
     ${row('progress', 'chart', 'Progress')}
+    ${row('prep', 'target', 'Jan exam progress tracker')}
     ${row('exam', 'clipboard-list', 'Exam practice')}
     ${row('books', 'library', 'Book library')}
     ${row('glossary', 'book-open', 'Key terms')}

@@ -45,6 +45,7 @@ const ICON = {
   'library': '<path d="m16 6 4 14M12 6v14M8 8v12M4 4v16"/>',
   'printer': '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
   'pencil': '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  'target': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
   'clipboard-list': '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
   'help-circle': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',
   'quote': '<path d="M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .01-1 1.03V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>',
@@ -165,6 +166,7 @@ function shell() {
     <button class="clickable-icon" data-act="open" data-id="flashcards" title="Flashcards">${icon('cards')}</button>
     <button class="clickable-icon" data-act="open" data-id="progress" title="Progress">${icon('chart')}</button>
     <button class="clickable-icon" data-act="open" data-id="exam" title="Exam practice">${icon('clipboard-list')}</button>
+    <button class="clickable-icon" data-act="open" data-id="prep" title="Jan exam progress tracker">${icon('target')}</button>
     <button class="clickable-icon" data-act="open" data-id="books" title="Book library">${icon('library')}</button>
     <button class="clickable-icon" data-act="open" data-id="watchlist" title="Biotech investing">${icon('trending-up')}</button>
     <button class="clickable-icon" data-act="open" data-id="markets" title="Markets">${icon('candles')}</button>
@@ -197,6 +199,7 @@ function shell() {
         <button class="clickable-icon" data-act="switcher">${icon('search')}</button>
         <button class="clickable-icon" data-act="open" data-id="flashcards">${icon('cards')}</button>
         <button class="clickable-icon" data-act="open" data-id="exam">${icon('clipboard-list')}</button>
+        <button class="clickable-icon" data-act="open" data-id="prep">${icon('target')}</button>
         <button class="clickable-icon" data-act="graph">${icon('graph')}</button>
         <button class="clickable-icon" data-act="toggle-right">${icon('link')}</button>
       </div>
@@ -433,7 +436,7 @@ function renderBookmarks() {
   }).join('');
   $('#bookmarks').innerHTML = `<div class="pane-header">Bookmarks</div>` + (items || '<div class="pane-empty">No bookmarks</div>') +
     `<div class="pane-header">Views</div>` +
-    [['graph', 'graph', 'Graph view'], ['flashcards', 'cards', 'Flashcards'], ['progress', 'chart', 'Progress'], ['books', 'library', 'Book library'], ['exam', 'clipboard-list', 'Exam practice'], ['watchlist', 'trending-up', 'Biotech investing'], ['markets', 'candles', 'Markets']].filter(([id]) => exists(id))
+    [['graph', 'graph', 'Graph view'], ['flashcards', 'cards', 'Flashcards'], ['progress', 'chart', 'Progress'], ['books', 'library', 'Book library'], ['exam', 'clipboard-list', 'Exam practice'], ['prep', 'target', 'Jan exam progress tracker'], ['watchlist', 'trending-up', 'Biotech investing'], ['markets', 'candles', 'Markets']].filter(([id]) => exists(id))
       .map(([id, ic, t]) => `<div class="tree-item" data-id="${id}">${icon(ic)} ${t}</div>`).join('') +
     `<a class="tree-item" href="legacy/index.html">${icon('layers')} Old study app</a>`;
   $('#bookmarks').onclick = e => { const t = e.target.closest('.tree-item[data-id]'); if (!t) return; go(t.dataset.id); if (isMobile()) setSide('left', false); };

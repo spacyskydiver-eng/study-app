@@ -68,6 +68,9 @@ function mergeProgress(local, remote) {
   // exam practice (exam.js owns the format and the merge)
   const EX = B.examSync;
   out.exam = EX ? EX.merge(local.exam, remote.exam) : (remote.exam || local.exam);
+  // January exam tracker (prep.js owns the format and the merge)
+  const PR = B.prepSync;
+  out.prep = PR ? PR.merge(local.prep, remote.prep) : (remote.prep || local.prep);
   return out;   // newPerDay, goal, name, created come from local
 }
 async function api(path, opts = {}) {
@@ -87,10 +90,12 @@ function sync() {
         if (got.status === 401) { account.user = null; store.set('fcUser', null); refreshAccountBar(); return; }
         if (!got.ok) { dirty = true; return; }
         if (B.examSync) S.exam = B.examSync.merge(S.exam, B.examSync.snapshot());   // what exam.js has saved here
+        if (B.prepSync) S.prep = B.prepSync.merge(S.prep, B.prepSync.snapshot());   // and what prep.js has
         let remote = null;
         try { remote = got.data.data ? JSON.parse(got.data.data) : null; } catch (e) { remote = null; }
         if (remote && remote.v === 1) { S = mergeProgress(S, Object.assign(blank(), remote)); store.set(KEY, S); }
         if (B.examSync && S.exam) B.examSync.apply(S.exam);
+        if (B.prepSync && S.prep) B.prepSync.apply(S.prep);
         account.base = got.data.updated || 0;
         dirty = false;
         const put = await api('/api/fc/progress', { method: 'PUT', body: JSON.stringify({ data: JSON.stringify(S), base: account.base }) });
@@ -117,6 +122,7 @@ function pushNow() {
   if (!account.user || !dirty || account.base == null) return;
   clearTimeout(pushTimer);
   if (B.examSync) S.exam = B.examSync.merge(S.exam, B.examSync.snapshot());
+  if (B.prepSync) S.prep = B.prepSync.merge(S.prep, B.prepSync.snapshot());
   const body = JSON.stringify({ data: JSON.stringify(S), base: account.base });
   fetch('/api/fc/progress', { method: 'PUT', credentials: 'same-origin', keepalive: body.length < 63000, headers: { 'Content-Type': 'application/json' }, body })
     .then(r => (r.ok ? r.json() : null)).then(d => { if (d && d.updated) { account.base = d.updated; dirty = false; } }).catch(() => {});
@@ -128,6 +134,7 @@ window.addEventListener('online', () => sync());
 // flashcards.js runs (and syncs) before exam.js has registered
 const examSaved = () => { dirty = true; schedulePush(); };
 document.addEventListener('bv:exam-changed', examSaved);
+document.addEventListener('bv:prep-changed', examSaved);
 document.addEventListener('bv:exam-ready', examSaved);
 
 const hhmm = t => new Date(t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });

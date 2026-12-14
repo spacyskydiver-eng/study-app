@@ -1,0 +1,2333 @@
+{
+ "_about": "The January exam progress tracker. Built by tools/make_prep.py from cards.json, vault.json and exams.json, plus the exam structure from the Blackboard assessment briefs.",
+ "built": "2026-12-14",
+ "start": "2026-12-14",
+ "window": {
+  "from": "2027-01-11",
+  "to": "2027-01-22",
+  "note": "UEA January assessment period. Individual exam dates were not published on eVision as of 14 Dec."
+ },
+ "dailyCapMins": 240,
+ "exams": [
+  {
+   "id": "chem",
+   "code": "BIO-4017Y",
+   "title": "Biological Chemistry",
+   "short": "Chemistry",
+   "weight": 35,
+   "mode": "In person, handwritten",
+   "minutes": 120,
+   "sections": [
+    {
+     "name": "Section A",
+     "marks": 50,
+     "what": "20 MCQs at 2.5 marks. Reasoning and calculation, not recall. Same style as the Autumn mini quizzes."
+    },
+    {
+     "name": "Section B",
+     "marks": 50,
+     "what": "5 short-answer analytical questions. Full working, equations written out, units attached, or the marks go."
+    }
+   ],
+   "provided": "An equation list is given in the exam.",
+   "topics": [
+    {
+     "id": "chem-atomic",
+     "title": "Atomic structure and the periodic table",
+     "lecture": "Lecture 1",
+     "focus": "Nature of atomic structure; electron configuration; periodicity. Named directly in the exam learning outcomes.",
+     "hub": null,
+     "deck": null,
+     "cards": 0,
+     "notes": 0,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 45
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 5
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ],
+     "gap": "No notes in the vault yet. Work from the slides until they are written."
+    },
+    {
+     "id": "chem-bonding",
+     "title": "How atoms form molecules",
+     "lecture": "Lecture 2",
+     "focus": "Molecular bonding, and how intramolecular bonding sets molecular shape and higher-order structure.",
+     "hub": "01 Year 1/Biological Chemistry/Lectures/02 How Atoms Form Molecules/How Atoms Form Molecules",
+     "deck": "biological-chemistry-how-atoms-form-molecules",
+     "cards": 9,
+     "notes": 11,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 33
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 5
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "chem-structure",
+     "title": "Molecular structure",
+     "lecture": "Lecture 3",
+     "focus": "Polarity, water, carbon. Shape as a consequence of bonding.",
+     "hub": "01 Year 1/Biological Chemistry/Lectures/03 Molecular Structure/Molecular Structure",
+     "deck": "biological-chemistry-molecular-structure",
+     "cards": 9,
+     "notes": 9,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 27
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 5
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "chem-groups",
+     "title": "Organic compounds and functional groups",
+     "lecture": "Lecture 4",
+     "focus": "Hydrocarbons and the functional groups. Recognising them on sight is MCQ bread and butter.",
+     "hub": "01 Year 1/Biological Chemistry/Lectures/04 Functional Groups in Biology/Functional Groups in Biology",
+     "deck": "biological-chemistry-functional-groups-in-biology",
+     "cards": 13,
+     "notes": 14,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 42
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 6
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "chem-reactions",
+     "title": "Common types of reaction in biology",
+     "lecture": "Lecture 5",
+     "focus": "The main reaction classes, and the factors that influence rate.",
+     "hub": "01 Year 1/Biological Chemistry/Lectures/05 Chemical Reactions in Biology/Chemical Reactions in Biology",
+     "deck": "biological-chemistry-chemical-reactions-in-biology",
+     "cards": 28,
+     "notes": 16,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 48
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 14
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "chem-physical",
+     "title": "Physical chemistry",
+     "lecture": "Lecture 6",
+     "focus": "Enthalpy and entropy, and how energy change sets direction and extent.",
+     "hub": "01 Year 1/Biological Chemistry/Lectures/06 Basic Principles of Physical Chemistry/Basic Principles of Physical Chemistry",
+     "deck": "biological-chemistry-basic-principles-of-physical-chemistry",
+     "cards": 45,
+     "notes": 17,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 51
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 22
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "chem-equilibria",
+     "title": "Chemical energy and equilibria I and II",
+     "lecture": "Lectures 7 and 8",
+     "focus": "Chemical equilibria and what shifts them. Gibbs energy. Heavy Section B territory.",
+     "hub": "01 Year 1/Biological Chemistry/Lectures/07 Chemical Energy and Equilibria/Chemical Energy and Equilibria",
+     "deck": "biological-chemistry-chemical-energy-and-equilibria",
+     "cards": 40,
+     "notes": 14,
+     "papers": [
+      "oq-chem-1"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 42
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 20
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 20
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "chem-acids",
+     "title": "Acid-base equilibria I and II",
+     "lecture": "Lectures 9 and 10",
+     "focus": "Acids and bases in biological systems. Ka, pKa, weak acid calculations.",
+     "hub": "01 Year 1/Biological Chemistry/Lectures/08 Acids and Bases/Acids and Bases",
+     "deck": "biological-chemistry-acids-and-bases",
+     "cards": 37,
+     "notes": 15,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 45
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 18
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "chem-buffers",
+     "title": "pH and buffers",
+     "lecture": "Lecture 11",
+     "focus": "Buffers in homeostasis and in the lab. Henderson-Hasselbalch is a near-certain Section B question.",
+     "hub": "01 Year 1/Biological Chemistry/Lectures/09 Buffers/Buffers",
+     "deck": "biological-chemistry-buffers",
+     "cards": 23,
+     "notes": 11,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 33
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 12
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "chem-redox",
+     "title": "Redox and equilibria I and II",
+     "lecture": "Lectures 12 and 13",
+     "focus": "Identify oxidised and reduced forms; relate electron transfer to energy change. Nernst and cell potentials.",
+     "hub": "01 Year 1/Biological Chemistry/Lectures/10 RedOx Chemistry/RedOx Chemistry",
+     "deck": "biological-chemistry-redox-chemistry",
+     "cards": 31,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 16
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "chem-spec1",
+     "title": "Biological spectroscopy I",
+     "lecture": "Lecture 14",
+     "focus": "Principles. Beer-Lambert is the single most likely calculation in the paper.",
+     "hub": "01 Year 1/Biological Chemistry/Lectures/11 Biological Spectroscopy I/Biological Spectroscopy I",
+     "deck": "biological-chemistry-biological-spectroscopy-i",
+     "cards": 44,
+     "notes": 9,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 27
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 22
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "chem-spec2",
+     "title": "Biological spectroscopy II",
+     "lecture": "Lecture 15",
+     "focus": "Applications in the life sciences: fluorescence, CD, Stokes shift.",
+     "hub": "01 Year 1/Biological Chemistry/Lectures/12 Biological Spectroscopy II/Biological Spectroscopy II",
+     "deck": "biological-chemistry-biological-spectroscopy-ii",
+     "cards": 38,
+     "notes": 9,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 27
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 19
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "chem-molecules",
+     "title": "Molecules of life",
+     "lecture": "Supporting",
+     "focus": "Skeletal formulae, carbohydrates, amino acids. Underpins the functional-group questions.",
+     "hub": "01 Year 1/Biological Chemistry/Extras/Molecules of Life/Molecules of Life",
+     "deck": "biological-chemistry-molecules-of-life",
+     "cards": 8,
+     "notes": 9,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 27
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 5
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    }
+   ],
+   "papers": [
+    "chem-mock-1",
+    "chem-mock-2",
+    "oq-chem-1"
+   ],
+   "transfer": {
+    "papers": [
+     "maths-book-3",
+     "maths-book-2"
+    ],
+    "why": "Logs, pH, dilutions and molarity from the maths workbooks are the same arithmetic Section B wants."
+   }
+  },
+  {
+   "id": "gen",
+   "code": "BIO-4018A",
+   "title": "Molecular Biology and Genetics",
+   "short": "Genetics",
+   "weight": 50,
+   "mode": "In person, handwritten",
+   "minutes": 120,
+   "sections": [
+    {
+     "name": "Section A",
+     "marks": 50,
+     "what": "25 MCQs at 2 marks, on an answer grid. The brief says most will not be simple recall."
+    },
+    {
+     "name": "Section B",
+     "marks": 50,
+     "what": "Two analytical questions at 25 marks each, with short numerical answers. Crosses, mapping, probability."
+    }
+   ],
+   "provided": "No notes permitted. No references needed.",
+   "topics": [
+    {
+     "id": "gen-l1",
+     "title": "Heredity and DNA",
+     "lecture": "Lecture 1",
+     "focus": "DNA as the hereditary material, the experiments that proved it, transformation.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/01 Heredity and DNA/Heredity and DNA",
+     "deck": "molecular-biology-and-genetics-heredity-and-dna",
+     "cards": 19,
+     "notes": 8,
+     "papers": [
+      "gen-l1"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 24
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 10
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 57
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l2",
+     "title": "Structure of DNA and RNA",
+     "lecture": "Lecture 2",
+     "focus": "DNA and RNA structure; the three main RNA types and their functions.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/02 Structure of DNA and RNA/Structure of DNA and RNA",
+     "deck": "molecular-biology-and-genetics-structure-of-dna-and-rna",
+     "cards": 24,
+     "notes": 9,
+     "papers": [
+      "gen-l2"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 27
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 12
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 52
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l3",
+     "title": "DNA replication",
+     "lecture": "Lecture 3",
+     "focus": "Semi-conservative and the Meselson-Stahl proof; semi-discontinuous and bidirectional; the E. coli enzymes and their roles; eukaryotic differences.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/03 DNA Replication/DNA Replication",
+     "deck": "molecular-biology-and-genetics-dna-replication",
+     "cards": 22,
+     "notes": 15,
+     "papers": [
+      "gen-l3"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 45
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 11
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 50
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l5",
+     "title": "The genetic code",
+     "lecture": "Lecture 5",
+     "focus": "Central Dogma; triplet, redundant, comma-less, non-overlapping; start and stop codons.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/05 The Genetic Code/The Genetic Code",
+     "deck": "molecular-biology-and-genetics-the-genetic-code",
+     "cards": 17,
+     "notes": 13,
+     "papers": [
+      "gen-l5"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 39
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 8
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 36
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l6",
+     "title": "Transcription",
+     "lecture": "Lecture 6",
+     "focus": "RNA polymerase, promoters, template versus coding strand, capping, tailing, splicing, alternative splicing.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/06 Transcription/Transcription (Lecture 6)",
+     "deck": "molecular-biology-and-genetics-transcription-lecture-6",
+     "cards": 29,
+     "notes": 17,
+     "papers": [
+      "gen-l6"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 51
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 14
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 46
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l7",
+     "title": "Translation",
+     "lecture": "Lecture 7",
+     "focus": "Ribosomes and peptide bonds; aminoacyl tRNA synthetases; codon-anticodon pairing.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/07 Translation/Translation (Lecture 7)",
+     "deck": "molecular-biology-and-genetics-translation-lecture-7",
+     "cards": 17,
+     "notes": 11,
+     "papers": [
+      "gen-l7"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 33
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 8
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 39
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l8",
+     "title": "Plasmids and recombinant DNA",
+     "lecture": "Lecture 9",
+     "focus": "Vectors, restriction enzymes, ligation, selection. No published learning outcomes, so the slides are the spec.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/08 Plasmids and Recombinant DNA/Plasmids and Recombinant DNA (Lecture 8)",
+     "deck": "molecular-biology-and-genetics-plasmids-and-recombinant-dna-lecture-8",
+     "cards": 33,
+     "notes": 12,
+     "papers": [
+      "gen-l8"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 36
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 16
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 42
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l10",
+     "title": "Polymerase chain reaction",
+     "lecture": "Lecture 10",
+     "focus": "The cycle, primer design and Tm, variants. Tm calculations have come up in practice questions.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/10 Polymerase Chain Reaction/Polymerase Chain Reaction (Lecture 10)",
+     "deck": "molecular-biology-and-genetics-polymerase-chain-reaction-lecture-10",
+     "cards": 23,
+     "notes": 11,
+     "papers": [
+      "gen-l10"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 33
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 12
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 32
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l11",
+     "title": "DNA sequencing",
+     "lecture": "Lecture 11",
+     "focus": "Sanger and next-generation sequencing; reading a trace.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/11 DNA Sequencing/DNA Sequencing (Lecture 11)",
+     "deck": "molecular-biology-and-genetics-dna-sequencing-lecture-11",
+     "cards": 29,
+     "notes": 11,
+     "papers": [
+      "gen-l11"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 33
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 14
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 46
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l12",
+     "title": "Chromosomes and genomes",
+     "lecture": "Lectures 12 to 14",
+     "focus": "Prokaryotic and eukaryotic chromosome structure; ploidy, autosomes, sex chromosomes; sex determination; dosage compensation; mutation and variation.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/12 Chromosomes and Genomes/Chromosomes and Genomes (Lectures 12 to 14)",
+     "deck": "molecular-biology-and-genetics-chromosomes-and-genomes-lectures-12-to-14",
+     "cards": 50,
+     "notes": 13,
+     "papers": [
+      "gen-l12"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 39
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 25
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 57
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l15",
+     "title": "DNA damage and repair",
+     "lecture": "Lecture 15",
+     "focus": "UV and pyrimidine dimers, polymerase slippage, mismatch and nucleotide excision repair. Well represented in practice questions.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/15 DNA Damage and Repair/DNA Damage and Repair (Lecture 15)",
+     "deck": "molecular-biology-and-genetics-dna-damage-and-repair-lecture-15",
+     "cards": 27,
+     "notes": 11,
+     "papers": [
+      "gen-l15"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 33
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 14
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 55
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l16",
+     "title": "Chromosomes and cell division",
+     "lecture": "Lecture 16",
+     "focus": "Mitosis versus meiosis, the stages of each, crossing over and genetic diversity.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/16 Chromosomes and Cell Division/Chromosomes and Cell Division (Lecture 16)",
+     "deck": "molecular-biology-and-genetics-chromosomes-and-cell-division-lecture-16",
+     "cards": 18,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 9
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l17",
+     "title": "Mendelian inheritance: allelic segregation",
+     "lecture": "Lecture 17",
+     "focus": "Alleles, genotype, phenotype, dominance, zygosity; ratios in simple crosses.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/17 Mendelian Inheritance - Allelic Segregation/Mendelian Inheritance - Allelic Segregation (Lecture 17)",
+     "deck": "molecular-biology-and-genetics-mendelian-inheritance-allelic-segregation-lecture-17",
+     "cards": 19,
+     "notes": 8,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 24
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 10
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l18",
+     "title": "Mendelian inheritance: independent assortment",
+     "lecture": "Lecture 18",
+     "focus": "Independent assortment, and probability to calculate expected ratios. Prime Section B material.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/18 Mendelian Inheritance - Independent Assortment/Mendelian Inheritance - Independent Assortment (Lecture 18)",
+     "deck": "molecular-biology-and-genetics-mendelian-inheritance-independent-assortment-lecture-18",
+     "cards": 14,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 7
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l20",
+     "title": "Linkage and mapping, part 1",
+     "lecture": "Lecture 20",
+     "focus": "Linkage, modified Mendelian ratios, incomplete linkage from crossing over, map distance.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/20 Linkage and Mapping (Part 1)/Linkage and Mapping Part 1 (Lecture 20)",
+     "deck": "molecular-biology-and-genetics-linkage-and-mapping-part-1-lecture-20",
+     "cards": 12,
+     "notes": 8,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 24
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 6
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l21",
+     "title": "Linkage and mapping, part 2",
+     "lecture": "Lecture 21",
+     "focus": "Three-point mapping in experimental crosses. The most likely 25-mark Section B question in the paper.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/21 Linkage and Mapping (Part 2)/Linkage and Mapping Part 2 (Lecture 21)",
+     "deck": "molecular-biology-and-genetics-linkage-and-mapping-part-2-lecture-21",
+     "cards": 11,
+     "notes": 6,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 18
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 6
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l22",
+     "title": "Review of cell division and genetics",
+     "lecture": "Lecture 22",
+     "focus": "Use it as a checkpoint once 16 to 21 are done.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/22 Interactive Review of Cell Division and Genetics/Interactive Review of Cell Division and Genetics (Lecture 22)",
+     "deck": "molecular-biology-and-genetics-interactive-review-of-cell-division-and-genetics-lecture-22",
+     "cards": 15,
+     "notes": 6,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 18
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 8
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l23",
+     "title": "Epigenetics",
+     "lecture": "Lecture 23",
+     "focus": "Methylation, imprinting, X inactivation. No published learning outcomes.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/23 Epigenetics/Epigenetics (Lecture 23)",
+     "deck": "molecular-biology-and-genetics-epigenetics-lecture-23",
+     "cards": 28,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 14
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l24",
+     "title": "Human genetic diseases I",
+     "lecture": "Lecture 24",
+     "focus": "Single-gene disease, inheritance patterns, pedigrees. No published learning outcomes.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/24 Human Genetic Diseases I/Human Genetic Diseases I (Lecture 24)",
+     "deck": "molecular-biology-and-genetics-human-genetic-diseases-i-lecture-24",
+     "cards": 30,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 15
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-l25",
+     "title": "Complex and chromosomal disease",
+     "lecture": "Lecture 25",
+     "focus": "Aneuploidy, structural abnormalities, multifactorial disease. No published learning outcomes.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Lectures/25 Complex and Chromosomal Disease/Complex and Chromosomal Disease (Lecture 25)",
+     "deck": "molecular-biology-and-genetics-complex-and-chromosomal-disease-lecture-25",
+     "cards": 40,
+     "notes": 8,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 24
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 20
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-pr1",
+     "title": "Practical: DNA concentration",
+     "lecture": "Practical 1",
+     "focus": "Spectrophotometry, A260, purity ratios. Numerical, so Section B relevant.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Practicals/01 DNA Concentration/DNA Concentration practical",
+     "deck": "molecular-biology-and-genetics-dna-concentration-practical",
+     "cards": 8,
+     "notes": 8,
+     "papers": [
+      "gen-pr"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 24
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 5
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 21
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-pr2",
+     "title": "Practical: restriction mapping",
+     "lecture": "Practical 2",
+     "focus": "Reading a gel and building a map. Appears in the data-analysis papers.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Practicals/02 Restriction Mapping/Restriction Mapping practical",
+     "deck": "molecular-biology-and-genetics-restriction-mapping-practical",
+     "cards": 10,
+     "notes": 6,
+     "papers": [
+      "dat-7"
+     ],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 18
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 5
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 56
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-pr3",
+     "title": "Practical: transformation",
+     "lecture": "Practical 3",
+     "focus": "Transformation efficiency calculations.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Practicals/03 Transformation/Transformation practical",
+     "deck": "molecular-biology-and-genetics-transformation-practical",
+     "cards": 8,
+     "notes": 6,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 18
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 5
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "gen-pr4",
+     "title": "Practical: linkage analysis",
+     "lecture": "Practical 4",
+     "focus": "The practical that feeds straight into three-point mapping questions.",
+     "hub": "01 Year 1/Molecular Biology and Genetics/Practicals/04 Linkage Analysis/Linkage Analysis practical",
+     "deck": "molecular-biology-and-genetics-linkage-analysis-practical",
+     "cards": 22,
+     "notes": 9,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 27
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 11
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    }
+   ],
+   "papers": [
+    "gen-l1",
+    "gen-l2",
+    "gen-l3",
+    "gen-l5",
+    "gen-l6",
+    "gen-l7",
+    "gen-l8",
+    "gen-l10",
+    "gen-l11",
+    "gen-l12",
+    "gen-l15",
+    "gen-pr",
+    "oq-gen-1",
+    "dat-ex",
+    "dat-1",
+    "dat-2",
+    "dat-3",
+    "dat-4",
+    "dat-5",
+    "dat-6",
+    "dat-7"
+   ]
+  },
+  {
+   "id": "bio",
+   "code": "BIO-4012Y",
+   "title": "Introduction to Biomedicine",
+   "short": "Biomedicine",
+   "weight": 25,
+   "mode": "Online, on Blackboard",
+   "minutes": 120,
+   "sections": [
+    {
+     "name": "Section A",
+     "marks": 50,
+     "what": "25 MCQs, five options, one correct, 2 marks each."
+    },
+    {
+     "name": "Section B",
+     "marks": 50,
+     "what": "Data interpretation. For each part of an unseen study: (i) aim, (ii) method, (iii) results, (iv) conclusion. That four-part shape is the mark scheme."
+    }
+   ],
+   "provided": "Typed answers: a standard font such as Aptos, 11 pt minimum.",
+   "topics": [
+    {
+     "id": "bio-intro",
+     "title": "Introductory lecture",
+     "lecture": "Grand challenges 1",
+     "focus": "What the grand challenges are. Learning outcome 1 asks you to state them.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Lectures/01 Introductory Lecture/Introductory Lecture",
+     "deck": "introduction-to-biomedicine-introductory-lecture",
+     "cards": 15,
+     "notes": 8,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 24
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 8
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-infect",
+     "title": "Infectious diseases and vaccinations",
+     "lecture": "Grand challenges 2",
+     "focus": "Pathogenesis and prevention.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Lectures/02 Infectious Diseases and Vaccinations/Infectious Diseases and Vaccinations",
+     "deck": "introduction-to-biomedicine-infectious-diseases-and-vaccinations",
+     "cards": 28,
+     "notes": 13,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 39
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 14
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-amr",
+     "title": "Antibiotic resistance",
+     "lecture": "Grand challenges 3",
+     "focus": "Resistance mechanisms and their spread.",
+     "hub": "02 Key Terms/Antimicrobial resistance",
+     "deck": "introduction-to-biomedicine-antimicrobial-resistance",
+     "cards": 30,
+     "notes": 8,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 24
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 15
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-micro",
+     "title": "The human microbiome and health",
+     "lecture": "Grand challenges 4",
+     "focus": "Microbiome in health and disease.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Lectures/04 Microbiome and Human Disease/Microbiome and Human Disease",
+     "deck": "introduction-to-biomedicine-microbiome-and-human-disease",
+     "cards": 28,
+     "notes": 11,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 33
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 14
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-stem",
+     "title": "Stem cells and biomedical engineering",
+     "lecture": "Grand challenges 5",
+     "focus": "Potency, sources, regenerative medicine.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Lectures/03 Stem Cells/Stem Cells",
+     "deck": "introduction-to-biomedicine-stem-cells",
+     "cards": 31,
+     "notes": 14,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 42
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 16
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-cancer",
+     "title": "Will we ever cure cancer?",
+     "lecture": "Grand challenges 6",
+     "focus": "Hallmarks, treatment approaches, why cure is hard.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Lectures/06 Will We Ever Cure Cancer/Will We Ever Cure Cancer?",
+     "deck": "introduction-to-biomedicine-will-we-ever-cure-cancer",
+     "cards": 49,
+     "notes": 10,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 30
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 24
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-pm",
+     "title": "Personalised medicine",
+     "lecture": "Grand challenges 7",
+     "focus": "Exploiting the human genome, from bases to bed.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Lectures/07 Personalised Medicine/Personalised Medicine: From Bases to Bed",
+     "deck": "introduction-to-biomedicine-personalised-medicine-from-bases-to-bed",
+     "cards": 31,
+     "notes": 6,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 18
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 16
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-nutrition",
+     "title": "Nutrition, health and disease",
+     "lecture": "Grand challenges 8",
+     "focus": "Diet as a driver of disease.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Lectures/08 Nutrition, Diet and Health/Nutrition, Diet and Health",
+     "deck": "introduction-to-biomedicine-nutrition-diet-and-health",
+     "cards": 44,
+     "notes": 9,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 27
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 22
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-ageing",
+     "title": "Ageing and degenerative disease",
+     "lecture": "Grand challenges 9",
+     "focus": "Hallmarks of ageing, preventing age-related degeneration.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Lectures/09 The Biology of Healthy Ageing/The Biology of Healthy Ageing",
+     "deck": "introduction-to-biomedicine-the-biology-of-healthy-ageing",
+     "cards": 50,
+     "notes": 9,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 27
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 25
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-obesity",
+     "title": "Obesity and GLP-1 mimetics",
+     "lecture": "Grand challenges 10",
+     "focus": "Energy balance, GLP-1 pharmacology.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Lectures/10 Obesity and GLP-1 Mimetics/Obesity and GLP-1 Mimetics",
+     "deck": "introduction-to-biomedicine-obesity-and-glp-1-mimetics",
+     "cards": 37,
+     "notes": 8,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 24
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 18
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-skin",
+     "title": "Skin and tissue homeostasis",
+     "lecture": "Skin lectures 1 and 2",
+     "focus": "Learning outcome 2 is tissue homeostasis, and these are the lectures that teach it. The single biggest hole in your notes.",
+     "hub": null,
+     "deck": null,
+     "cards": 0,
+     "notes": 0,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 60
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 5
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ],
+     "gap": "No notes in the vault. The slides are on Blackboard as Skin lecture 1 and 2."
+    },
+    {
+     "id": "bio-lab1",
+     "title": "Laboratory research and laboratory medicine",
+     "lecture": "Lab techniques 1",
+     "focus": "Bench to bedside; what a biomedical scientist does.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Laboratory Techniques/11 Introduction to Laboratory Research/Introduction to Laboratory Research (Lab Techniques 1)",
+     "deck": "introduction-to-biomedicine-introduction-to-laboratory-research-lab-techniques-1",
+     "cards": 24,
+     "notes": 6,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 18
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 12
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-lab2",
+     "title": "Investigation of human disease: models and methods",
+     "lecture": "Lab techniques 2",
+     "focus": "Epidemiology, study design, Bradford Hill, model organisms. Learning outcome 4 lives here.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Laboratory Techniques/12 Investigation of Human Disease/Investigation of Human Disease (Lab Techniques 2)",
+     "deck": "introduction-to-biomedicine-investigation-of-human-disease-lab-techniques-2",
+     "cards": 36,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 18
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-lab3",
+     "title": "Light microscopy",
+     "lecture": "Lab techniques 3",
+     "focus": "Resolution limit, staining, fluorescence. Microscopy images appear in Section B.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Laboratory Techniques/13 Light Microscopy/Light Microscopy (Lab Techniques 3)",
+     "deck": "introduction-to-biomedicine-light-microscopy-lab-techniques-3",
+     "cards": 37,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 18
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-lab4",
+     "title": "Flow cytometry and FACS",
+     "lecture": "Lab techniques 4",
+     "focus": "Reading dot plots and gates. Directly examinable as data interpretation.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Laboratory Techniques/14 Flow Cytometry and FACS/Flow Cytometry and FACS (Lab Techniques 4)",
+     "deck": "introduction-to-biomedicine-flow-cytometry-and-facs-lab-techniques-4",
+     "cards": 34,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 17
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-ws1",
+     "title": "Workshop 1: fluorescence imaging and FACS data",
+     "lecture": "Workshop 1",
+     "focus": "The workshop that rehearses Section B. Do this one twice.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Laboratory Techniques/20 Workshop 1 - Fluorescence Imaging and FACS Data/Workshop 1 - Fluorescence Imaging and FACS Data",
+     "deck": "introduction-to-biomedicine-workshop-1-fluorescence-imaging-and-facs-data",
+     "cards": 23,
+     "notes": 5,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 15
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 12
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-lab5",
+     "title": "Gene and gene expression analysis",
+     "lecture": "Lab techniques 5",
+     "focus": "PCR, RT-PCR, microarrays, RNAseq, in situ hybridisation.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Laboratory Techniques/15 Gene and Gene Expression Analysis/Gene and Gene Expression Analysis (Lab Techniques 5)",
+     "deck": "introduction-to-biomedicine-gene-and-gene-expression-analysis-lab-techniques-5",
+     "cards": 33,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 16
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-lab6",
+     "title": "Genetic manipulation and gene therapy",
+     "lecture": "Lab techniques 6",
+     "focus": "Transfection, transduction, silencing, therapy.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Laboratory Techniques/16 Genetic Manipulation and Gene Therapy/Genetic Manipulation and Gene Therapy (Lab Techniques 6)",
+     "deck": "introduction-to-biomedicine-genetic-manipulation-and-gene-therapy-lab-techniques-6",
+     "cards": 34,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 17
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-ws2",
+     "title": "Workshop 2: gene expression data analysis",
+     "lecture": "Workshop 2",
+     "focus": "The second Section B rehearsal, and the workshop the brief names as linked to the exam.",
+     "hub": null,
+     "deck": null,
+     "cards": 0,
+     "notes": 0,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 45
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 5
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ],
+     "gap": "No notes in the vault. Workshop materials are on Blackboard."
+    },
+    {
+     "id": "bio-lab7",
+     "title": "Protein detection: western, IP and ELISA",
+     "lecture": "Lab techniques 7",
+     "focus": "Blots and ELISA plates are classic Section B figures.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Laboratory Techniques/17 Protein Detection - Western, IP and ELISA/Protein Detection: Western, IP and ELISA (Lab Techniques 7)",
+     "deck": "introduction-to-biomedicine-protein-detection-western-ip-and-elisa-lab-techniques-7",
+     "cards": 41,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 20
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-lab8",
+     "title": "Protein detection: mass spectrometry and proteomics",
+     "lecture": "Lab techniques 8",
+     "focus": "Spectra, workflows, quantification.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Laboratory Techniques/18 Protein Detection - Mass Spectrometry and Proteomics/Protein Detection - Mass Spectrometry and Proteomics (Lab Techniques 8)",
+     "deck": "introduction-to-biomedicine-protein-detection-mass-spectrometry-and-proteomics-lab-techniques-8",
+     "cards": 47,
+     "notes": 8,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 24
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 24
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-lab9",
+     "title": "Protein detection: NMR spectroscopy",
+     "lecture": "Lab techniques 9",
+     "focus": "Principles and what NMR tells you about a protein.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Laboratory Techniques/19 Nuclear Magnetic Resonance Spectroscopy/Nuclear Magnetic Resonance Spectroscopy (Lab Techniques 9)",
+     "deck": "introduction-to-biomedicine-nuclear-magnetic-resonance-spectroscopy-lab-techniques-9",
+     "cards": 40,
+     "notes": 7,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 21
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 20
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    },
+    {
+     "id": "bio-lab10",
+     "title": "Experimental design and interpretation",
+     "lecture": "Lab techniques 10",
+     "focus": "The spine of Section B: aim, approach, result, conclusion. Everything else in the paper is scored through this.",
+     "hub": null,
+     "deck": null,
+     "cards": 0,
+     "notes": 0,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 60
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 5
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ],
+     "gap": "No slides on Blackboard. The content exists only in the lecture recording, so watch it and write it up."
+    },
+    {
+     "id": "bio-sem",
+     "title": "Seminars: from bench to bedside",
+     "lecture": "Seminars 1 and 2",
+     "focus": "Experimental models and how research reaches patients. Supports learning outcome 4.",
+     "hub": "01 Year 1/Introduction to Biomedicine/Seminars/01 From Bench to Bedside/From Bench to Bedside (Seminar 1)",
+     "deck": "introduction-to-biomedicine-from-bench-to-bedside-seminar-1",
+     "cards": 28,
+     "notes": 11,
+     "papers": [],
+     "steps": [
+      {
+       "k": "read",
+       "label": "Notes read",
+       "est": 33
+      },
+      {
+       "k": "recall",
+       "label": "Flashcards to 100%",
+       "est": 14
+      },
+      {
+       "k": "drill",
+       "label": "Questions done",
+       "est": 25
+      },
+      {
+       "k": "fix",
+       "label": "Wrong ones redone",
+       "est": 15
+      }
+     ]
+    }
+   ],
+   "papers": []
+  }
+ ],
+ "papers": {
+  "chem-mock-1": {
+   "id": "chem-mock-1",
+   "title": "Mock exam 1",
+   "marks": 100.0
+  },
+  "chem-mock-2": {
+   "id": "chem-mock-2",
+   "title": "Mock exam 2",
+   "marks": 100.0
+  },
+  "dat-ex": {
+   "id": "dat-ex",
+   "title": "Official example test (with the module's answers)",
+   "marks": 20
+  },
+  "dat-1": {
+   "id": "dat-1",
+   "title": "Data analysis practice test 1",
+   "marks": 20
+  },
+  "dat-2": {
+   "id": "dat-2",
+   "title": "Data analysis practice test 2",
+   "marks": 20
+  },
+  "dat-3": {
+   "id": "dat-3",
+   "title": "Data analysis practice test 3",
+   "marks": 20
+  },
+  "dat-4": {
+   "id": "dat-4",
+   "title": "Data analysis practice test 4",
+   "marks": 20
+  },
+  "dat-5": {
+   "id": "dat-5",
+   "title": "Data analysis practice test 5 (wider)",
+   "marks": 20
+  },
+  "dat-6": {
+   "id": "dat-6",
+   "title": "Data analysis big practice test (30 questions)",
+   "marks": 60
+  },
+  "dat-7": {
+   "id": "dat-7",
+   "title": "Gel mapping drill (questions 1 and 2 types)",
+   "marks": 40
+  },
+  "gen-l1": {
+   "id": "gen-l1",
+   "title": "Heredity and DNA",
+   "marks": 41
+  },
+  "gen-l2": {
+   "id": "gen-l2",
+   "title": "Structure of DNA and RNA",
+   "marks": 37
+  },
+  "gen-l3": {
+   "id": "gen-l3",
+   "title": "DNA Replication",
+   "marks": 36
+  },
+  "gen-l5": {
+   "id": "gen-l5",
+   "title": "The Genetic Code",
+   "marks": 26
+  },
+  "gen-l6": {
+   "id": "gen-l6",
+   "title": "Transcription",
+   "marks": 33
+  },
+  "gen-l7": {
+   "id": "gen-l7",
+   "title": "Translation",
+   "marks": 28
+  },
+  "gen-l8": {
+   "id": "gen-l8",
+   "title": "Plasmids and Recombinant DNA",
+   "marks": 30
+  },
+  "gen-l10": {
+   "id": "gen-l10",
+   "title": "Polymerase Chain Reaction",
+   "marks": 23
+  },
+  "gen-l11": {
+   "id": "gen-l11",
+   "title": "DNA Sequencing",
+   "marks": 33
+  },
+  "gen-l12": {
+   "id": "gen-l12",
+   "title": "Chromosomes and Genomes",
+   "marks": 41
+  },
+  "gen-l15": {
+   "id": "gen-l15",
+   "title": "DNA Damage and Repair",
+   "marks": 39
+  },
+  "gen-pr": {
+   "id": "gen-pr",
+   "title": "Practicals",
+   "marks": 15
+  },
+  "oq-chem-1": {
+   "id": "oq-chem-1",
+   "title": "Thermodynamics and equilibrium quiz",
+   "marks": 14
+  },
+  "oq-gen-1": {
+   "id": "oq-gen-1",
+   "title": "Genetics quiz: Mendel, meiosis and chromosomes",
+   "marks": 20
+  },
+  "maths-mock-1": {
+   "id": "maths-mock-1",
+   "title": "Maths test mock 1",
+   "marks": 20
+  },
+  "maths-mock-2": {
+   "id": "maths-mock-2",
+   "title": "Maths test mock 2",
+   "marks": 20
+  },
+  "maths-mock-3": {
+   "id": "maths-mock-3",
+   "title": "Maths test mock 3",
+   "marks": 20
+  },
+  "maths-book-1": {
+   "id": "maths-book-1",
+   "title": "Workbook 1: rearranging, measurements and volumes (ch 1-2)",
+   "marks": 15
+  },
+  "maths-book-2": {
+   "id": "maths-book-2",
+   "title": "Workbook 2: dilutions, CFU, moles and molarity (ch 3-4)",
+   "marks": 20
+  },
+  "maths-book-3": {
+   "id": "maths-book-3",
+   "title": "Workbook 3: logs, pH and graphs (ch 5-7)",
+   "marks": 20
+  },
+  "maths-book-4": {
+   "id": "maths-book-4",
+   "title": "Workbook 4: calculus and further applied questions (ch 8-9)",
+   "marks": 20
+  },
+  "maths-book-5": {
+   "id": "maths-book-5",
+   "title": "Workbook 5: 144 mixed questions with figures",
+   "marks": 144
+  },
+  "maths-book-6": {
+   "id": "maths-book-6",
+   "title": "Workbook 6: every workbook question not yet done",
+   "marks": 98
+  }
+ }
+}
