@@ -948,3 +948,5 @@ body.is-phone .prep-host .prep-wrap { padding: 16px 14px 100px; }
 body.is-phone .prep-steps { grid-template-columns: 1fr; }
 body.is-phone .prep-ringwrap { min-width: 92px; }
 body.is-phone .prep-wrap h1 { font-size: 23px; }
+.prep-qlist li.is-ticked .prep-q-link { color: var(--text-muted); text-decoration: line-through; }
+.prep-qlist li.is-ticked .prep-q-meta { opacity: .55; }

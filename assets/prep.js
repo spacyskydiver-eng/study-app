@@ -119,28 +119,38 @@ function plan() {
     fits, overBy, buffer: buffer(), bufferThatFits, toExam: daysToExam() };
 }
 
-/* The queue: take the next unfinished item from each exam in turn, weighted by what the paper is
-   worth, so the three subjects interleave instead of one being left to the end. */
+/* The running order of every item, done ones included.
+
+   Each exam is a lane, and an item's key is its position in that lane divided by what that paper
+   is worth, so a 50% paper comes round twice as often as a 25% one. The lanes are staggered by a
+   fraction of a step so the same subject does not win every tie and lead the list forever.
+
+   The key depends only on an item's own position in a fixed list, never on what has been ticked,
+   so ticking something removes it and moves nothing else. The earlier version rebuilt the lanes
+   from the unfinished items and took from the front of each on every redraw, so the moment a
+   chemistry item was ticked the next chemistry item jumped to the top of the whole list. */
+function order() {
+  const lanes = P.exams.length;
+  const out = [];
+  P.exams.forEach((ex, lane) => {
+    const w = Math.max(1, ex.weight / 25);
+    // a topic with no notes can't be started from here, so it sinks to the end of its own lane
+    const list = items(ex).sort((a, b) =>
+      (a.topic && a.topic.gap ? 1 : 0) - (b.topic && b.topic.gap ? 1 : 0));
+    list.forEach((it, n) => { it.key = (n + lane / lanes) / w; it.lane = lane; out.push(it); });
+  });
+  return out.sort((a, b) => a.key - b.key || a.lane - b.lane);
+}
+
+/* Today's list. Fixed for the day: it holds what was still outstanding when the day started, so
+   working down it does not reshuffle it. Items ticked today stay on it, struck through. */
 function queue(limit) {
-  // a topic with no notes can't be started from here, so it sinks to the end of its lane rather
-  // than sitting at the top of the list as work he can't open
-  const lanes = P.exams.map(ex => ({
-    ex,
-    list: items(ex).filter(i => !i.done)
-      .sort((a, b) => (a.topic && a.topic.gap ? 1 : 0) - (b.topic && b.topic.gap ? 1 : 0)),
-  }));
-  const weight = Object.fromEntries(P.exams.map(e => [e.id, Math.max(1, Math.round(e.weight / 25))]));
-  const out = []; let mins = 0, guard = 0;
-  while (guard++ < 500) {
-    let moved = false;
-    for (const lane of lanes) {
-      for (let n = 0; n < weight[lane.ex.id]; n++) {
-        if (!lane.list.length) break;
-        const it = lane.list.shift(); out.push(it); mins += it.est; moved = true;
-        if (limit && mins >= limit) return out;
-      }
-    }
-    if (!moved) break;
+  const startOfDay = parseISO(today());
+  const live = order().filter(i => !i.done || (S.done[i.k] || 0) >= startOfDay);
+  const out = []; let mins = 0;
+  for (const it of live) {
+    out.push(it); mins += it.est;
+    if (limit && mins >= limit) break;
   }
   return out;
 }
@@ -226,21 +236,21 @@ function header() {
 
 function todayPanel() {
   const pl = plan();
-  const q = queue(Math.max(pl.togo, 30));
+  const q = queue(Math.max(pl.target, 30));
   if (!q.length) return `<section class="prep-today is-clear"><h2>Nothing left</h2><p>Every topic and every paper is done. Go back over the papers you scored worst on.</p></section>`;
   const rows = q.map(i => {
     const t = target(i);
     const name = t ? `<a href="${t.href}" class="prep-q-link">${itemName(i)}</a>`
                    : `<span class="prep-q-link is-dead">${itemName(i)}</span>`;
     const where = t ? `· opens the ${esc(t.where)}` : '· nothing to open yet, this one is a gap';
-    return `<li>
-      <label class="prep-q"><input type="checkbox" data-k="${esc(i.k)}"><span>
+    return `<li class="${i.done ? 'is-ticked' : ''}">
+      <label class="prep-q"><input type="checkbox" data-k="${esc(i.k)}"${i.done ? ' checked' : ''}><span>
         ${name}
         <em class="prep-q-meta">${esc(i.ex.short)} · ${i.est} min ${where}</em></span></label></li>`;
   }).join('');
   return `<section class="prep-today">
     <h2>Next up ${pl.togo ? `<span class="prep-chip">${Math.round(pl.togo / 60 * 10) / 10} h to hit today's number</span>` : '<span class="prep-chip is-good">today&rsquo;s number is hit</span>'}</h2>
-    <p class="prep-today-sub">Not a timetable. Work down it in whatever order suits you, stop when you have had enough, and the rest rolls forward.</p>
+    <p class="prep-today-sub">Not a timetable. Work down it in whatever order suits you, stop when you have had enough, and the rest rolls forward. The list is fixed for the day, so ticking something will not reshuffle the rest.</p>
     <ul class="prep-qlist">${rows}</ul>
   </section>`;
 }
