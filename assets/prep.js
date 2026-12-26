@@ -26,7 +26,7 @@ const today = () => iso(Date.now());
 const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
 
 /* ------------------------------------------------------------------ state */
-const blank = () => ({ v: 2, start: null, done: {}, dates: {}, buffer: 7 });
+const blank = () => ({ v: 2, start: null, done: {}, dates: {}, buffer: 7, pace: 1 });
 function load() {
   const s = store.get(KEY, null);
   if (!s || s.v !== 2) { const f = blank(); f.start = today(); store.set(KEY, f); return f; }
@@ -71,17 +71,23 @@ function paperScore(id) {
 const PAPER_PASS = 80;            // a paper counts done at 80% or better
 function paperDone(id) { const s = paperScore(id); return !!(s && s.pct >= PAPER_PASS); }
 
+/* The estimates in prep.json are one person's guess at how long a step takes. Pace is how much
+   faster he actually works, so 1.3 means a 30-minute step really takes him about 23. Scaling here,
+   at the source, keeps the queue, the day's target and the minutes on every row in step. */
+const pace = () => (typeof S.pace === 'number' && S.pace > 0 ? S.pace : 1);
+const mins = m => Math.max(1, Math.round(m / pace()));
+
 function items(ex) {
   const out = [];
   for (const t of ex.topics) {
     for (const st of t.steps) {
       const k = t.id + '.' + st.k;
-      out.push({ k, kind: 'step', est: st.est, done: isDone(k), topic: t, step: st, ex });
+      out.push({ k, kind: 'step', est: mins(st.est), done: isDone(k), topic: t, step: st, ex });
     }
   }
   for (const pid of ex.papers) {
     const p = P.papers[pid]; if (!p) continue;
-    out.push({ k: 'paper.' + pid, kind: 'paper', est: Math.max(20, Math.round((p.marks || 20) * 1.4)),
+    out.push({ k: 'paper.' + pid, kind: 'paper', est: mins(Math.max(20, Math.round((p.marks || 20) * 1.4))),
       done: paperDone(pid), paper: p, ex });
   }
   return out;
@@ -115,8 +121,13 @@ function plan() {
   const fits = Math.max(0, cap * days - left);         // spare minutes at the cap
   const overBy = Math.max(0, left - cap * days);       // minutes that do not fit
   const bufferThatFits = Math.max(0, daysToExam() - Math.ceil(left / cap));
+  // working the cap every day from today, the day the last item is done
+  const atCapDays = Math.ceil(left / cap);
+  const atCap = iso(dayStart(Date.now()) + atCapDays * DAY);
+  const capClear = Math.round((firstExamMs() - dayStart(Date.now())) / DAY) - atCapDays;
   return { left, days, need, target, did, togo, cap, over: need > cap, tomorrow,
-    fits, overBy, buffer: buffer(), bufferThatFits, toExam: daysToExam() };
+    fits, overBy, buffer: buffer(), bufferThatFits, toExam: daysToExam(),
+    atCap, atCapDays, capClear, pace: pace() };
 }
 
 /* The running order of every item, done ones included.
@@ -215,7 +226,8 @@ function header() {
   <div class="prep-plan${pl.over ? ' is-over' : ''}">
     <p class="prep-aim">Everything done by <b>${esc(ready)}</b>, which is
       <button class="prep-mini" data-act="buffer">${pl.buffer} day${pl.buffer === 1 ? '' : 's'}</button>
-      clear before the first paper. The last ${pl.buffer} day${pl.buffer === 1 ? '' : 's'} are for going back over what you scored worst on, not for first passes.</p>
+      clear before the first paper. The last ${pl.buffer} day${pl.buffer === 1 ? '' : 's'} are for going back over what you scored worst on, not for first passes.
+      Timings assume you work at <button class="prep-mini" data-act="pace">${pl.pace === 1 ? 'the listed pace' : pl.pace.toFixed(2) + '\u00d7 the listed pace'}</button>.</p>
     <div class="prep-plan-row">
       <div class="prep-stat"><dt>Today</dt><dd>${Math.round(pl.did / 60 * 10) / 10}<em>h done</em></dd></div>
       <div class="prep-stat"><dt>Left today</dt><dd>${Math.round(pl.togo / 60 * 10) / 10}<em>h</em></dd></div>
@@ -223,6 +235,10 @@ function header() {
       <div class="prep-stat"><dt>Work left</dt><dd>${Math.round(pl.left / 60)}<em>h</em></dd></div>
     </div>
     ${bar(pl.did, Math.max(pl.target, pl.did) || 1, 'prep-bar-day')}
+    <p class="prep-capline">Working your ${pl.cap / 60} h cap every day from today, the last item is done on
+      <b>${esc(pl.atCap)}</b>${pl.capClear >= 0
+        ? `, ${pl.capClear} day${pl.capClear === 1 ? '' : 's'} before the first paper.`
+        : `, ${-pl.capClear} day${pl.capClear === -1 ? '' : 's'} <b>after</b> it.`}</p>
     <p class="prep-plan-note">${pl.over
       ? `Being done by ${esc(ready)} needs <b>${(pl.need / 60).toFixed(1)} h a day</b>, over your ${pl.cap / 60} h cap by ${((pl.need - pl.cap) / 60).toFixed(1)} h.
          At ${pl.cap / 60} h a day that is <b>${Math.round(pl.overBy / 60)} h</b> of work that will not fit.
@@ -262,7 +278,7 @@ function topicRow(t, ex) {
     const go = tg ? `<a class="prep-step-go" href="${tg.href}" title="Open the ${esc(tg.where)}">${esc(tg.where)}</a>` : '<em class="prep-step-no">gap</em>';
     return `<div class="prep-step${isDone(k) ? ' is-done' : ''}">
       <label><input type="checkbox" data-k="${esc(k)}"${isDone(k) ? ' checked' : ''}><span>${esc(st.label)}</span></label>
-      ${go}<em class="prep-step-min">${st.est}m</em></div>`;
+      ${go}<em class="prep-step-min">${mins(st.est)}m</em></div>`;
   }).join('');
   const doneN = t.steps.filter(st => isDone(t.id + '.' + st.k)).length;
   const links = [];
@@ -343,6 +359,7 @@ function onClick(e) {
   }
   if (act.dataset.act === 'dates') datesDialog();
   if (act.dataset.act === 'buffer') bufferDialog();
+  if (act.dataset.act === 'pace') paceDialog();
 }
 function onChange(e) {
   const box = e.target.closest('input[type=checkbox][data-k]');
@@ -351,6 +368,29 @@ function onChange(e) {
   if (k.startsWith('paper.')) { box.checked = !box.checked; B.toast('A paper is ticked by sitting it, on the Exam practice page'); return; }
   setDone(k, box.checked);
   render();
+}
+function paceDialog() {
+  const pl = plan(), raw = pl.left * pl.pace;   // back to the listed estimates
+  const opts = [1, 1.2, 1.35, 1.5, 1.75, 2].map(f => {
+    const perDay = raw / f / 60 / pl.days;
+    return `<button class="prep-buf${Math.abs(f - pl.pace) < 0.01 ? ' is-on' : ''}" data-pace="${f}">
+      <b>${f === 1 ? 'As listed' : f + '\u00d7 faster'}</b>
+      <em>${perDay.toFixed(1)} h a day${perDay > pl.cap / 60 ? ' \u00b7 over cap' : ''}</em></button>`;
+  }).join('');
+  const box = document.createElement('div');
+  box.className = 'prep-modal';
+  box.innerHTML = `<div class="prep-modal-in"><h2>Your real pace</h2>
+    <p>The minutes on each step are an estimate. If you reliably finish them faster, set it here and
+    every number on the page follows. This only helps if it is true: setting it high makes the page
+    say you are fine while the work is still there.</p>
+    <div class="prep-bufs">${opts}</div>
+    <div class="prep-modal-act"><button data-close>Done</button></div></div>`;
+  document.body.appendChild(box);
+  box.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-pace]');
+    if (b) { S.pace = Number(b.dataset.pace); save(); box.remove(); render(); return; }
+    if (ev.target.closest('[data-close]') || ev.target === box) { box.remove(); render(); }
+  });
 }
 function bufferDialog() {
   const pl = plan();
