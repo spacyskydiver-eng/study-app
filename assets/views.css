@@ -952,3 +952,28 @@ body.is-phone .prep-wrap h1 { font-size: 23px; }
 .prep-qlist li.is-ticked .prep-q-meta { opacity: .55; }
 .prep-capline { margin: 12px 0 0; font-size: 13px; color: var(--text-muted); }
 .prep-capline b { color: var(--text-normal); }
+
+/* ---- tracker rebuilt around the past papers (26 Dec 2026) */
+.prep-daynums { margin: 10px 0 0; font-size: 13px; color: var(--text-muted); display: flex; gap: 8px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.prep-daynums .prep-mini { margin: 2px 0 2px 6px; }
+.prep-wrap .prep-aim { margin-bottom: 0; font-size: 14.5px; }
+.prep-today h2 { margin-bottom: 6px; }
+.prep-q { cursor: default; }
+.prep-topic { scroll-margin-top: 14px; }
+.prep-topic.is-hit { border-color: var(--interactive-accent); }
+.prep-topic .prep-focus { color: var(--text-normal); font-size: 13.5px; }
+.prep-years { display: flex; gap: 6px; flex-wrap: wrap; }
+.prep-years i { font-style: normal; font-size: 11px; color: var(--text-muted); background: var(--prep-card-2); border-radius: 7px; padding: 3px 8px; font-variant-numeric: tabular-nums; }
+.prep-years i b { margin-left: 6px; }
+.prep-years i.is-in b { color: var(--interactive-accent); }
+.prep-method { margin: 12px 0 0; padding: 12px 14px 12px 34px; background: var(--prep-card-2); border-radius: 10px; font-size: 13.5px; line-height: 1.6; color: var(--text-normal); }
+.prep-method li + li { margin-top: 4px; }
+.prep-pages { margin: 12px 0 0; display: flex; gap: 7px; flex-wrap: wrap; }
+.prep-pages a { font-size: 12.5px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--prep-line); color: var(--text-normal); }
+.prep-pages a:hover { border-color: var(--interactive-accent); text-decoration: none; }
+.prep-links:empty { display: none; }
+.prep-ticks { display: flex; gap: 8px 22px; flex-wrap: wrap; margin: 13px 0 0; padding-top: 11px; border-top: 1px solid var(--prep-line); }
+.prep-tick { display: inline-flex; gap: 9px; align-items: center; font-size: 13px; cursor: pointer; color: var(--text-normal); }
+.prep-tick input { accent-color: var(--interactive-accent); width: 17px; height: 17px; }
+.prep-tick em { font-style: normal; font-size: 11.5px; color: var(--text-muted); }
+.prep-tick.is-done span { text-decoration: line-through; color: var(--text-muted); }

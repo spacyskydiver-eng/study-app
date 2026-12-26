@@ -1,22 +1,20 @@
 /* Jan exam progress tracker.
-   One job: get every topic of the three January papers from "not started" to "done", and say what
-   to do next. Topic list and exam structure come from data/prep.json (built by tools/make_prep.py).
+   Everything on it comes from what UEA's January papers have asked (data/prep.json, built by
+   tools/make_prep.py): the papers themselves, the Section B question types with a method for each,
+   and the Section A topics in order of how many questions they get.
 
-   State is a flat map of ticks: `done['<topicId>.<step>'] = timestamp`, negative once un-ticked, so
-   the newest change always wins when two devices merge. Minutes done on a day are derived from
-   those timestamps, so there is no separate log to keep in step.
+   State is a flat map of ticks: `done['<id>.<step>'] = timestamp`, negative once un-ticked, so the
+   newest change wins when two devices merge. Minutes done on a day come from those timestamps.
 
-   The plan is a queue, not a timetable. It works out how many minutes a day are left to do, caps
-   that at the daily cap, and hands over the next things to do in that order. Miss a day and the
-   number per day goes up on its own; the header says by how much and what it would take to get back. */
+   Two phases. "learn" is all the learning plus the older papers, finished by the ready date.
+   "final" is the newest papers, kept back for the days between the ready date and the first exam.
+   It is a queue, not a timetable: miss a day and the hours per day go up, nothing else moves. */
 (function () {
 const B = window.BV, store = B.store, esc = B.esc, $ = B.$, $$ = B.$$;
-const KEY = 'prep:v2';
+const KEY = 'prep:v2';            // same key as the first tracker, so its ticks carry over
 const DAY = 86400000;
 
 let P = null;                     // data/prep.json
-let topicById = new Map();
-let examOf = new Map();           // topic id -> exam
 let root = null;                  // the live view element, for redraws
 
 /* ------------------------------------------------------------------ dates */
@@ -33,6 +31,8 @@ function load() {
   return s;
 }
 let S = load();
+/* settings carry the time they were changed, so the newest device wins when two merge */
+function setOpt(name, value) { S[name] = value; S.optAt = Date.now(); save(); }
 const save = () => { store.set(KEY, S); document.dispatchEvent(new Event('bv:prep-changed')); };
 
 const isDone = k => (S.done[k] || 0) > 0;
@@ -58,385 +58,269 @@ const readyMs = () => firstExamMs() - buffer() * DAY;
 const daysLeft = () => Math.max(1, Math.ceil((readyMs() - dayStart(Date.now())) / DAY));
 const daysToExam = () => Math.max(0, Math.ceil((firstExamMs() - dayStart(Date.now())) / DAY));
 
-/* ------------------------------------------------------------------ work items
-   Every unit of work, whether a step of a topic or a practice paper, is one item: an id, an
-   estimate in minutes, which exam it belongs to and how to open it. */
-function paperScore(id) {
-  const h = (store.get('exam:history', {}) || {})[id] || [];
-  if (!h.length) return null;
-  let best = 0, max = 0;
-  for (const r of h) { if (r.max && r.score / r.max >= best / (max || 1)) { best = r.score; max = r.max; } }
-  return max ? { got: best, max, pct: Math.round(100 * best / max) } : null;
-}
-const PAPER_PASS = 80;            // a paper counts done at 80% or better
-function paperDone(id) { const s = paperScore(id); return !!(s && s.pct >= PAPER_PASS); }
-
-/* The estimates in prep.json are one person's guess at how long a step takes. Pace is how much
-   faster he actually works, so 1.3 means a 30-minute step really takes him about 23. Scaling here,
-   at the source, keeps the queue, the day's target and the minutes on every row in step. */
+/* ------------------------------------------------------------------ work items */
+/* Pace is how much faster he works than the listed minutes. */
 const pace = () => (typeof S.pace === 'number' && S.pace > 0 ? S.pace : 1);
 const mins = m => Math.max(1, Math.round(m / pace()));
+const stepMins = st => st.k === 'sit' ? st.est : mins(st.est);   // a timed paper takes its full time
+const sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
+const hrs = m => (Math.round(m / 6) / 10).toString();
 
 function items(ex) {
   const out = [];
-  for (const t of ex.topics) {
-    for (const st of t.steps) {
-      const k = t.id + '.' + st.k;
-      out.push({ k, kind: 'step', est: mins(st.est), done: isDone(k), topic: t, step: st, ex });
-    }
+  const add = (kind, src, phase) => src.steps.forEach(st => {
+    const k = src.id + '.' + st.k;
+    out.push({ k, kind, src, step: st, ex, phase, est: stepMins(st), done: isDone(k) });
+  });
+  // Section B first: half the marks. One of its question types, then two topics, and so on, so the
+  // calculations and the facts behind them move together. The older papers close the learning.
+  const sb = ex.sectionB.slice(), tp = ex.topics.slice();
+  while (sb.length || tp.length) {
+    if (sb.length) add('b', sb.shift(), 'learn');
+    for (let i = 0; i < 2 && tp.length; i++) add('topic', tp.shift(), 'learn');
   }
-  for (const pid of ex.papers) {
-    const p = P.papers[pid]; if (!p) continue;
-    out.push({ k: 'paper.' + pid, kind: 'paper', est: mins(Math.max(20, Math.round((p.marks || 20) * 1.4))),
-      done: paperDone(pid), paper: p, ex });
-  }
+  ex.past.filter(p => p.phase === 'learn').forEach(p => add('past', p, 'learn'));
+  ex.past.filter(p => p.phase === 'final').forEach(p => add('past', p, 'final'));
   return out;
 }
 const allItems = () => P.exams.flatMap(items);
 
-const sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
-const remainingMins = () => sum(allItems().filter(i => !i.done), i => i.est);
-
 function minutesOn(dateStr) {
   const from = parseISO(dateStr), to = from + DAY;
-  let n = 0;
-  for (const i of allItems()) {
-    if (i.kind !== 'step') continue;
-    const ts = S.done[i.k] || 0;
-    if (ts > 0 && ts >= from && ts < to) n += i.est;
-  }
-  return n;
+  return sum(allItems().filter(i => { const ts = S.done[i.k] || 0; return ts >= from && ts < to; }), i => i.est);
 }
 
 /* ------------------------------------------------------------------ the plan */
 function plan() {
-  const left = remainingMins(), days = daysLeft(), cap = P.dailyCapMins;
-  const need = Math.ceil(left / days);                 // minutes a day to be ready on time
-  const target = Math.min(need, cap);
-  const did = minutesOn(today());
-  const togo = Math.max(0, target - did);
-  // if nothing happens today, tomorrow's number
-  const tomorrow = days > 1 ? Math.ceil((left - did) / (days - 1)) : left - did;
-  // three honest ways out of being over the cap
-  const fits = Math.max(0, cap * days - left);         // spare minutes at the cap
-  const overBy = Math.max(0, left - cap * days);       // minutes that do not fit
-  const bufferThatFits = Math.max(0, daysToExam() - Math.ceil(left / cap));
-  // working the cap every day from today, the day the last item is done
-  const atCapDays = Math.ceil(left / cap);
-  const atCap = iso(dayStart(Date.now()) + atCapDays * DAY);
-  const capClear = Math.round((firstExamMs() - dayStart(Date.now())) / DAY) - atCapDays;
-  return { left, days, need, target, did, togo, cap, over: need > cap, tomorrow,
-    fits, overBy, buffer: buffer(), bufferThatFits, toExam: daysToExam(),
-    atCap, atCapDays, capClear, pace: pace() };
+  const all = allItems(), cap = P.dailyCapMins;
+  const left = ph => sum(all.filter(i => !i.done && i.phase === ph), i => i.est);
+  const learn = left('learn'), final = left('final'), did = minutesOn(today());
+  const inFinal = !learn || dayStart(Date.now()) >= readyMs();
+  const days = inFinal ? Math.max(1, daysToExam()) : daysLeft();
+  // the day's number is set by what was left this morning, so ticking things does not lower it
+  const morning = (inFinal ? learn + final : learn) + did;
+  const need = Math.ceil(morning / days);
+  const ifSkipped = days > 1 ? Math.ceil((morning - did) / (days - 1)) : morning - did;
+  return { learn, final, did, days, need, cap, inFinal, over: need > cap, ifSkipped, togo: Math.max(0, need - did) };
 }
 
-/* The running order of every item, done ones included.
-
-   Each exam is a lane, and an item's key is its position in that lane divided by what that paper
-   is worth, so a 50% paper comes round twice as often as a 25% one. The lanes are staggered by a
-   fraction of a step so the same subject does not win every tie and lead the list forever.
-
-   The key depends only on an item's own position in a fixed list, never on what has been ticked,
-   so ticking something removes it and moves nothing else. The earlier version rebuilt the lanes
-   from the unfinished items and took from the front of each on every redraw, so the moment a
-   chemistry item was ticked the next chemistry item jumped to the top of the whole list. */
+/* The running order. Each exam is a lane; an item's place is its position in the lane over what the
+   exam is worth, so a 50% paper comes round twice as often as a 25% one. Places depend only on the
+   fixed list, never on ticks, so ticking something moves nothing else. */
 function order() {
-  const lanes = P.exams.length;
-  const out = [];
+  const lanes = P.exams.length, out = [];
   P.exams.forEach((ex, lane) => {
-    const w = Math.max(1, ex.weight / 25);
-    // a topic with no notes can't be started from here, so it sinks to the end of its own lane
-    const list = items(ex).sort((a, b) =>
-      (a.topic && a.topic.gap ? 1 : 0) - (b.topic && b.topic.gap ? 1 : 0));
-    list.forEach((it, n) => { it.key = (n + lane / lanes) / w; it.lane = lane; out.push(it); });
+    const w = ex.weight / 25;
+    items(ex).forEach((it, n) => { it.key = (it.phase === 'final' ? 1e4 : 0) + (n + lane / lanes) / w; out.push(it); });
   });
-  return out.sort((a, b) => a.key - b.key || a.lane - b.lane);
+  return out.sort((a, b) => a.key - b.key);
 }
-
-/* Today's list. Fixed for the day: it holds what was still outstanding when the day started, so
-   working down it does not reshuffle it. Items ticked today stay on it, struck through. */
+/* Fixed for the day: what was outstanding this morning. Ticked items stay on it, struck through. */
 function queue(limit) {
-  const startOfDay = parseISO(today());
-  const live = order().filter(i => !i.done || (S.done[i.k] || 0) >= startOfDay);
-  const out = []; let mins = 0;
-  for (const it of live) {
-    out.push(it); mins += it.est;
-    if (limit && mins >= limit) break;
+  const start = parseISO(today()), out = [];
+  let m = 0;
+  for (const it of order()) {
+    if (it.done && (S.done[it.k] || 0) < start) continue;
+    out.push(it); m += it.est;
+    if (m >= limit) break;
   }
   return out;
 }
 
 /* ------------------------------------------------------------------ drawing */
 const pct = (a, b) => (b ? Math.round(100 * a / b) : 0);
-function bar(a, b, cls) {
-  return `<div class="prep-bar ${cls || ''}"><i style="width:${pct(a, b)}%"></i></div>`;
-}
+const bar = (a, b, cls) => `<div class="prep-bar ${cls || ''}"><i style="width:${pct(a, b)}%"></i></div>`;
 function ring(p) {
   const r = 26, c = 2 * Math.PI * r;
   return `<svg class="prep-ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}"/>
     <circle cx="32" cy="32" r="${r}" class="prep-ring-v" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p / 100)}"/>
     </svg><span class="prep-ring-n">${p}<em>%</em></span>`;
 }
-const noteLink = hub => hub ? B.hashFor(hub) : null;
-const paperLink = id => B.hashFor('exam/' + id);
-const studyLink = deck => B.hashFor('study/' + deck);
+const niceDate = ms => new Date(ms).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 
-/* Where a step actually goes, and what to call that place. Anything with no real destination
-   returns null, so it renders as plain text rather than a link that lands somewhere wrong. */
+/* Where a queue item goes: a paper to UEA's PDF, cards to their deck, anything else to its own card
+   on this page, which holds the exact note pages. */
 function target(i) {
-  if (i.kind === 'paper') return { href: paperLink(i.paper.id), where: 'paper' };
-  const t = i.topic;
-  switch (i.step.k) {
-    case 'read':
-      return t.hub ? { href: noteLink(t.hub), where: 'notes' } : null;
-    case 'recall':
-      return t.deck && t.cards ? { href: studyLink(t.deck), where: `${t.cards} cards` } : null;
-    case 'drill':
-      if (t.papers.length) return { href: paperLink(t.papers[0]), where: 'paper' };
-      if (t.questions) return { href: noteLink(t.questions), where: 'question set' };
-      return t.hub ? { href: noteLink(t.hub), where: 'questions in the notes' } : null;
-    case 'fix':
-      if (t.papers.length) return { href: paperLink(t.papers[0]), where: 'paper review' };
-      if (t.questions) return { href: noteLink(t.questions), where: 'question set' };
-      return t.hub ? { href: noteLink(t.hub), where: 'notes' } : null;
-    default:
-      return null;
-  }
+  if (i.kind === 'past') return i.step.k === 'sit' ? { href: i.src.url, ext: true } : { jump: i.src.id };
+  if (i.step.k === 'recall') return { href: B.hashFor('study/' + i.src.deck) };
+  return { jump: i.src.id };
 }
-const itemName = i => i.kind === 'paper'
-  ? `${esc(i.paper.title)}`
-  : `${esc(i.topic.title)} <em>· ${esc(i.step.label.toLowerCase())}</em>`;
+function tick(k, label, m) {
+  return `<label class="prep-tick${isDone(k) ? ' is-done' : ''}"><input type="checkbox" data-k="${esc(k)}"${isDone(k) ? ' checked' : ''}>
+    <span>${label}</span><em>${m} min</em></label>`;
+}
 
 function header() {
-  const pl = plan();
-  const all = allItems(), doneN = all.filter(i => i.done).length;
-  const w = P.window;
-  const dates = P.exams.every(dateOf);
-  const when = dates
-    ? P.exams.map(e => `${esc(e.short)} ${esc(dateOf(e))}`).join(' · ')
-    : `Assessment window ${esc(w.from)} to ${esc(w.to)} · individual dates not published yet`;
-  const ready = iso(readyMs());
+  const pl = plan(), all = allItems(), n = all.filter(i => i.done).length;
+  const known = P.exams.filter(dateOf);
+  const when = known.length
+    ? P.exams.map(e => `${esc(e.short)} ${dateOf(e) ? niceDate(parseISO(dateOf(e))) : 'date not set'}`).join(' · ')
+    : `Exams are between ${niceDate(parseISO(P.window.from))} and ${niceDate(parseISO(P.window.to))}. eVision has no dates yet.`;
+  const ready = niceDate(readyMs());
+  let line;
+  if (!pl.learn && !pl.final) line = 'Everything is done.';
+  else if (pl.inFinal) line = `<b>${hrs(pl.learn + pl.final)} h</b> left, ${pl.days} day${pl.days === 1 ? '' : 's'} to the first exam: <b>${hrs(pl.need)} h a day</b>.`;
+  else line = `<b>${hrs(pl.learn)} h</b> to finish by <b>${ready}</b>: <b>${hrs(pl.need)} h a day</b>. Then ${hrs(pl.final)} h of the newest papers in the last ${buffer()} days.`;
+  if (pl.over) line += ` That is over your ${pl.cap / 60} h.`;
+  if (pl.togo && pl.days > 1) line += ` Skip the rest of today and it becomes ${hrs(pl.ifSkipped)} h a day.`;
   return `<div class="prep-top">
-    <div class="prep-top-main">
-      <h1>Jan exam progress tracker</h1>
-      <p class="prep-when">${when} <button class="prep-mini" data-act="dates">Set exam dates</button></p>
-    </div>
-    <div class="prep-ringwrap">${ring(pct(doneN, all.length))}<span class="prep-ringlab">${doneN} of ${all.length} done</span></div>
+    <div class="prep-top-main"><h1>Jan exam progress tracker</h1><p class="prep-when">${when}</p></div>
+    <div class="prep-ringwrap">${ring(pct(n, all.length))}<span class="prep-ringlab">${n} of ${all.length}</span></div>
   </div>
   <div class="prep-plan${pl.over ? ' is-over' : ''}">
-    <p class="prep-aim">Everything done by <b>${esc(ready)}</b>, which is
-      <button class="prep-mini" data-act="buffer">${pl.buffer} day${pl.buffer === 1 ? '' : 's'}</button>
-      clear before the first paper. The last ${pl.buffer} day${pl.buffer === 1 ? '' : 's'} are for going back over what you scored worst on, not for first passes.
-      Timings assume you work at <button class="prep-mini" data-act="pace">${pl.pace === 1 ? 'the listed pace' : pl.pace.toFixed(2) + '\u00d7 the listed pace'}</button>.</p>
-    <div class="prep-plan-row">
-      <div class="prep-stat"><dt>Today</dt><dd>${Math.round(pl.did / 60 * 10) / 10}<em>h done</em></dd></div>
-      <div class="prep-stat"><dt>Left today</dt><dd>${Math.round(pl.togo / 60 * 10) / 10}<em>h</em></dd></div>
-      <div class="prep-stat"><dt>Days to ready</dt><dd>${pl.days}</dd></div>
-      <div class="prep-stat"><dt>Work left</dt><dd>${Math.round(pl.left / 60)}<em>h</em></dd></div>
-    </div>
-    ${bar(pl.did, Math.max(pl.target, pl.did) || 1, 'prep-bar-day')}
-    <p class="prep-capline">Working your ${pl.cap / 60} h cap every day from today, the last item is done on
-      <b>${esc(pl.atCap)}</b>${pl.capClear >= 0
-        ? `, ${pl.capClear} day${pl.capClear === 1 ? '' : 's'} before the first paper.`
-        : `, ${-pl.capClear} day${pl.capClear === -1 ? '' : 's'} <b>after</b> it.`}</p>
-    <p class="prep-plan-note">${pl.over
-      ? `Being done by ${esc(ready)} needs <b>${(pl.need / 60).toFixed(1)} h a day</b>, over your ${pl.cap / 60} h cap by ${((pl.need - pl.cap) / 60).toFixed(1)} h.
-         At ${pl.cap / 60} h a day that is <b>${Math.round(pl.overBy / 60)} h</b> of work that will not fit.
-         Three ways out, and you pick: raise the cap on some days; drop the buffer to
-         <b>${pl.bufferThatFits} day${pl.bufferThatFits === 1 ? '' : 's'}</b>, which is the most that fits at ${pl.cap / 60} h a day;
-         or cut ${Math.round(pl.overBy / 60)} h from the tail of the queue, which is ordered worst-value last for exactly this.`
-      : `<b>${(pl.need / 60).toFixed(1)} h a day</b> gets you there, with <b>${Math.round(pl.fits / 60)} h</b> spare at your ${pl.cap / 60} h cap.
-         Do nothing today and tomorrow becomes <b>${(pl.tomorrow / 60).toFixed(1)} h a day</b>.`}</p>
+    <p class="prep-aim">${line}</p>
+    ${bar(pl.did, Math.max(pl.need, pl.did) || 1, 'prep-bar-day')}
+    <p class="prep-daynums">Today: ${hrs(pl.did)} of ${hrs(pl.need)} h
+      <span><button class="prep-mini" data-act="dates">Exam dates</button><button class="prep-mini" data-act="buffer">Finish ${buffer()} days early</button><button class="prep-mini" data-act="pace">Pace ${pace() === 1 ? 'as listed' : pace() + '\u00d7'}</button></span></p>
   </div>`;
 }
 
 function todayPanel() {
-  const pl = plan();
-  const q = queue(Math.max(pl.target, 30));
-  if (!q.length) return `<section class="prep-today is-clear"><h2>Nothing left</h2><p>Every topic and every paper is done. Go back over the papers you scored worst on.</p></section>`;
+  const q = queue(Math.max(plan().need, 30));
+  if (!q.length) return '';
   const rows = q.map(i => {
-    const t = target(i);
-    const name = t ? `<a href="${t.href}" class="prep-q-link">${itemName(i)}</a>`
-                   : `<span class="prep-q-link is-dead">${itemName(i)}</span>`;
-    const where = t ? `· opens the ${esc(t.where)}` : '· nothing to open yet, this one is a gap';
-    return `<li class="${i.done ? 'is-ticked' : ''}">
-      <label class="prep-q"><input type="checkbox" data-k="${esc(i.k)}"${i.done ? ' checked' : ''}><span>
-        ${name}
-        <em class="prep-q-meta">${esc(i.ex.short)} · ${i.est} min ${where}</em></span></label></li>`;
+    const t = target(i), name = esc(i.kind === 'past' ? `${i.ex.short} paper, ${i.src.label}` : i.src.title);
+    const link = t.jump ? `<a href="#" data-jump="${esc(t.jump)}" data-ex="${esc(i.ex.id)}" class="prep-q-link">${name}</a>`
+      : `<a href="${esc(t.href)}"${t.ext ? ' target="_blank" rel="noopener"' : ''} class="prep-q-link">${name}</a>`;
+    return `<li class="${i.done ? 'is-ticked' : ''}"><div class="prep-q">
+      <input type="checkbox" data-k="${esc(i.k)}" aria-label="${name}: ${esc(i.step.label)}"${i.done ? ' checked' : ''}>
+      <span>${link}<em class="prep-q-meta">${esc(i.ex.short)} · ${i.kind === 'b' ? 'Section B · ' : ''}${esc(i.step.label)} · ${i.est} min</em></span></div></li>`;
   }).join('');
-  return `<section class="prep-today">
-    <h2>Next up ${pl.togo ? `<span class="prep-chip">${Math.round(pl.togo / 60 * 10) / 10} h to hit today's number</span>` : '<span class="prep-chip is-good">today&rsquo;s number is hit</span>'}</h2>
-    <p class="prep-today-sub">Not a timetable. Work down it in whatever order suits you, stop when you have had enough, and the rest rolls forward. The list is fixed for the day, so ticking something will not reshuffle the rest.</p>
-    <ul class="prep-qlist">${rows}</ul>
-  </section>`;
+  return `<section class="prep-today"><h2>Next up</h2><ul class="prep-qlist">${rows}</ul></section>`;
 }
 
-function topicRow(t, ex) {
-  const steps = t.steps.map(st => {
-    const k = t.id + '.' + st.k;
-    const tg = target({ kind: 'step', topic: t, step: st });
-    const go = tg ? `<a class="prep-step-go" href="${tg.href}" title="Open the ${esc(tg.where)}">${esc(tg.where)}</a>` : '<em class="prep-step-no">gap</em>';
-    return `<div class="prep-step${isDone(k) ? ' is-done' : ''}">
-      <label><input type="checkbox" data-k="${esc(k)}"${isDone(k) ? ' checked' : ''}><span>${esc(st.label)}</span></label>
-      ${go}<em class="prep-step-min">${mins(st.est)}m</em></div>`;
-  }).join('');
-  const doneN = t.steps.filter(st => isDone(t.id + '.' + st.k)).length;
-  const links = [];
-  if (t.hub) links.push(`<a href="${noteLink(t.hub)}">Notes</a>`);
-  if (t.deck && t.cards) links.push(`<a href="${studyLink(t.deck)}">${t.cards} cards</a>`);
-  if (t.questions) links.push(`<a href="${noteLink(t.questions)}">Question set</a>`);
-  for (const p of t.papers) if (P.papers[p]) links.push(`<a href="${paperLink(p)}">${esc(P.papers[p].title)}</a>`);
-  return `<li class="prep-topic${doneN === t.steps.length ? ' is-complete' : ''}" data-topic="${esc(t.id)}">
-    <div class="prep-topic-head">
-      <div class="prep-topic-id"><b>${esc(t.title)}</b><em>${esc(t.lecture)}</em></div>
-      <div class="prep-topic-prog">${doneN}/${t.steps.length}${bar(doneN, t.steps.length)}</div>
-    </div>
-    ${t.focus ? `<p class="prep-focus">${esc(t.focus)}</p>` : ''}
-    ${t.gap ? `<p class="prep-gap"><b>Gap:</b> ${esc(t.gap)}</p>` : ''}
-    <div class="prep-steps">${steps}</div>
-    ${links.length ? `<p class="prep-links">${links.join('')}</p>` : ''}
-  </li>`;
-}
+const pagesRow = pages => `<p class="prep-pages">${pages.map(n => `<a href="${B.hashFor(n.id)}">${esc(n.title)}</a>`).join('')}</p>`;
+const gapRow = m => m ? `<p class="prep-gap">${esc(m)}</p>` : '';
+const allDone = o => o.steps.every(s => isDone(o.id + '.' + s.k));
+const ticks = o => `<div class="prep-ticks">${o.steps.map(s => tick(o.id + '.' + s.k, esc(s.label), stepMins(s))).join('')}</div>`;
 
-function paperRow(pid, ex) {
-  const p = P.papers[pid]; if (!p) return '';
-  const s = paperScore(pid), done = paperDone(pid);
-  const state = s ? `<b class="${done ? 'is-good' : 'is-mid'}">${s.pct}%</b> <em>${s.got}/${s.max}</em>` : '<em>not attempted</em>';
-  return `<li class="prep-paper${done ? ' is-complete' : ''}">
-    <a href="${paperLink(pid)}">${esc(p.title)}</a>
-    <span class="prep-paper-score">${state}</span></li>`;
+function yearsRow(ex, nums, unit) {
+  return `<span class="prep-years">${nums.map((n, i) =>
+    `<i class="${n ? 'is-in' : ''}" title="${esc(ex.years[i])}: ${n ? n + ' ' + unit : 'not asked'}">${esc(ex.years[i])}<b>${n || '–'}</b></i>`).join('')}</span>`;
 }
 
 function examPane(ex) {
-  const its = items(ex), doneN = its.filter(i => i.done).length;
-  const secs = ex.sections.map(s => `<div class="prep-sec"><b>${esc(s.name)}</b><span class="prep-sec-m">${s.marks} marks</span><p>${esc(s.what)}</p></div>`).join('');
-  const papers = ex.papers.length
-    ? `<h3>Exam practice <em>${ex.papers.filter(paperDone).length} of ${ex.papers.length} at ${PAPER_PASS}%+</em></h3>
-       <ul class="prep-papers">${ex.papers.map(p => paperRow(p, ex)).join('')}</ul>`
-    : `<h3>Exam practice</h3><p class="prep-gap"><b>Gap:</b> there are no practice papers for this exam in the app yet. Section B of this paper is the one you can least afford to meet cold.</p>`;
-  const tr = ex.transfer ? `<p class="prep-transfer">${esc(ex.transfer.why)} ${ex.transfer.papers.map(p => P.papers[p] ? `<a href="${paperLink(p)}">${esc(P.papers[p].title)}</a>` : '').join(' ')}</p>` : '';
+  const its = items(ex), n = its.filter(i => i.done).length;
+  const past = ex.past.map(p => `<li class="prep-topic${allDone(p) ? ' is-complete' : ''}" id="prep-${esc(p.id)}">
+      <div class="prep-topic-head"><div class="prep-topic-id"><b>${esc(p.label)}</b><em>${p.phase === 'final' ? 'keep for the last week' : 'sit once the topics are done'}</em></div></div>
+      ${p.note ? `<p class="prep-focus">${esc(p.note)}</p>` : ''}<p class="prep-pages"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open the PDF</a></p>${ticks(p)}</li>`).join('');
+  const sb = ex.sectionB.map(t => `<li class="prep-topic${allDone(t) ? ' is-complete' : ''}" id="prep-${esc(t.id)}">
+      <div class="prep-topic-head"><div class="prep-topic-id"><b>${esc(t.title)}</b></div>${yearsRow(ex, t.marks, 'marks')}</div>
+      <p class="prep-focus">${esc(t.asks)}</p>
+      <ol class="prep-method">${t.method.map(m => `<li>${esc(m)}</li>`).join('')}</ol>
+      ${gapRow(t.missing)}${pagesRow(t.pages)}${ticks(t)}</li>`).join('');
+  const tp = ex.topics.map(t => `<li class="prep-topic${allDone(t) ? ' is-complete' : ''}" id="prep-${esc(t.id)}">
+      <div class="prep-topic-head"><div class="prep-topic-id"><b>${esc(t.title)}</b></div>${yearsRow(ex, t.asked, 'questions')}</div>
+      <p class="prep-focus">${esc(t.asks)}</p>
+      ${gapRow(t.missing)}${pagesRow(t.pages)}
+      <p class="prep-links">${t.cards ? `<a href="${B.hashFor('study/' + t.deck)}">Flashcards</a>` : ''}${t.practice.map(p => `<a href="${B.hashFor('exam/' + p.id)}">Practice: ${esc(p.title)}</a>`).join('')}</p>
+      ${ticks(t)}</li>`).join('');
   return `<div class="prep-pane" data-pane="${esc(ex.id)}">
-    <div class="prep-exam-head">
-      <div><p class="prep-code">${esc(ex.code)}</p><h2>${esc(ex.title)}</h2>
-        <p class="prep-mode">${esc(ex.mode)} · ${ex.minutes / 60} hours · ${ex.weight}% of the module</p></div>
-      <div class="prep-exam-prog">${doneN}/${its.length}${bar(doneN, its.length)}</div>
-    </div>
-    <div class="prep-secs">${secs}</div>
-    <p class="prep-provided">${esc(ex.provided)}</p>
-    ${papers}${tr}
-    <h3>Topics <em>${ex.topics.length}</em></h3>
-    <ul class="prep-topics">${ex.topics.map(t => topicRow(t, ex)).join('')}</ul>
+    <div class="prep-exam-head"><div><p class="prep-code">${esc(ex.code)} · ${ex.weight}% of the module</p><h2>${esc(ex.title)}</h2></div>
+      <div class="prep-exam-prog">${n} of ${its.length}${bar(n, its.length)}</div></div>
+    <p class="prep-provided">${esc(ex.format)}</p>
+    <h3>UEA's past papers</h3>
+    <ul class="prep-topics">${past}</ul>
+    <p class="prep-provided">UEA publishes no mark schemes with these. ${esc(ex.toget)}</p>
+    <h3>Section B: what comes up <em>marks in each paper</em></h3>
+    <ul class="prep-topics">${sb}</ul>
+    <h3>Section A: most asked first <em>questions in each paper</em></h3>
+    <ul class="prep-topics">${tp}</ul>
+    <h3>Never asked in these papers</h3>
+    <p class="prep-provided">${ex.unseen.map(esc).join(' · ')}.</p>
+    <p class="prep-provided">Not counted above. They were taught, so one could still turn up: only look once the rest is done.</p>
+    ${ex.extra.length ? `<h3>Extra practice <em>written for this site, not by UEA</em></h3><p class="prep-links">${ex.extra.map(p => `<a href="${B.hashFor('exam/' + p.id)}">${esc(p.title)}</a>`).join('')}</p>` : ''}
   </div>`;
 }
 
 let activeTab = store.get('prep:tab', null);
 function render() {
-  if (!root || !root.isConnected) return;
-  if (!activeTab || !P.exams.some(e => e.id === activeTab)) activeTab = P.exams[0].id;
+  if (!root || !root.isConnected || !P) return;
+  const top = root.scrollTop;
+  if (!P.exams.some(e => e.id === activeTab)) activeTab = P.exams[0].id;
   const tabs = P.exams.map(e => {
-    const its = items(e), d = its.filter(i => i.done).length;
-    return `<button class="prep-tab${e.id === activeTab ? ' is-active' : ''}" data-tab="${esc(e.id)}">
-      <b>${esc(e.short)}</b><em>${pct(d, its.length)}%</em></button>`;
+    const its = items(e), on = e.id === activeTab;
+    return `<button class="prep-tab${on ? ' is-active' : ''}" role="tab" aria-selected="${on}" data-tab="${esc(e.id)}"><b>${esc(e.short)}</b><em>${pct(its.filter(i => i.done).length, its.length)}%</em></button>`;
   }).join('');
-  root.innerHTML = `<div class="prep-wrap">
-    ${header()}
-    ${todayPanel()}
+  root.innerHTML = `<div class="prep-wrap">${header()}${todayPanel()}
     <div class="prep-tabs" role="tablist">${tabs}</div>
     ${examPane(P.exams.find(e => e.id === activeTab))}
-    <p class="prep-foot">Ticks save on this device and sync with your flashcard sign-in. Started ${esc(S.start || today())}.
-      <button class="prep-mini" data-act="reset">Reset every tick</button></p>
-  </div>`;
+    <p class="prep-foot"><button class="prep-mini" data-act="reset">Reset every tick</button></p></div>`;
+  root.scrollTop = top;
 }
 
 function onClick(e) {
+  const jump = e.target.closest('[data-jump]');
+  if (jump) {
+    e.preventDefault();
+    activeTab = jump.dataset.ex; store.set('prep:tab', activeTab); render();
+    const el = document.getElementById('prep-' + jump.dataset.jump);
+    if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('is-hit'); setTimeout(() => el.classList.remove('is-hit'), 1600); }
+    return;
+  }
   const tab = e.target.closest('[data-tab]');
   if (tab) { activeTab = tab.dataset.tab; store.set('prep:tab', activeTab); render(); return; }
   const act = e.target.closest('[data-act]');
   if (!act) return;
   if (act.dataset.act === 'reset') {
     if (act.dataset.sure !== '1') { act.dataset.sure = '1'; act.textContent = 'Tap again to wipe every tick'; return; }
-    S = blank(); S.start = today(); save(); render(); B.toast('Tracker reset');
+    const now = Date.now();                       // negative, so the wipe wins on the other devices too
+    for (const k of Object.keys(S.done)) S.done[k] = -now;
+    save(); render(); B.toast('Tracker reset');
   }
   if (act.dataset.act === 'dates') datesDialog();
-  if (act.dataset.act === 'buffer') bufferDialog();
-  if (act.dataset.act === 'pace') paceDialog();
+  if (act.dataset.act === 'buffer') pick('Finish the learning this early', 'buffer', buffer(), [3, 5, 7, 10], n => `${n} days`);
+  if (act.dataset.act === 'pace') pick('How fast you really work', 'pace', pace(), [1, 1.2, 1.35, 1.5, 1.75, 2], n => n === 1 ? 'As listed' : n + '\u00d7 faster');
 }
 function onChange(e) {
   const box = e.target.closest('input[type=checkbox][data-k]');
   if (!box) return;
-  const k = box.dataset.k;
-  if (k.startsWith('paper.')) { box.checked = !box.checked; B.toast('A paper is ticked by sitting it, on the Exam practice page'); return; }
-  setDone(k, box.checked);
+  setDone(box.dataset.k, box.checked);
   render();
 }
-function paceDialog() {
-  const pl = plan(), raw = pl.left * pl.pace;   // back to the listed estimates
-  const opts = [1, 1.2, 1.35, 1.5, 1.75, 2].map(f => {
-    const perDay = raw / f / 60 / pl.days;
-    return `<button class="prep-buf${Math.abs(f - pl.pace) < 0.01 ? ' is-on' : ''}" data-pace="${f}">
-      <b>${f === 1 ? 'As listed' : f + '\u00d7 faster'}</b>
-      <em>${perDay.toFixed(1)} h a day${perDay > pl.cap / 60 ? ' \u00b7 over cap' : ''}</em></button>`;
-  }).join('');
+function dialog(html, onEvent) {
   const box = document.createElement('div');
   box.className = 'prep-modal';
-  box.innerHTML = `<div class="prep-modal-in"><h2>Your real pace</h2>
-    <p>The minutes on each step are an estimate. If you reliably finish them faster, set it here and
-    every number on the page follows. This only helps if it is true: setting it high makes the page
-    say you are fine while the work is still there.</p>
-    <div class="prep-bufs">${opts}</div>
-    <div class="prep-modal-act"><button data-close>Done</button></div></div>`;
+  box.innerHTML = `<div class="prep-modal-in" role="dialog" aria-modal="true">${html}<div class="prep-modal-act"><button data-close>Done</button></div></div>`;
   document.body.appendChild(box);
-  box.addEventListener('click', ev => {
-    const b = ev.target.closest('[data-pace]');
-    if (b) { S.pace = Number(b.dataset.pace); save(); box.remove(); render(); return; }
-    if (ev.target.closest('[data-close]') || ev.target === box) { box.remove(); render(); }
-  });
+  const close = () => { box.remove(); render(); };
+  box.addEventListener('click', ev => { if (onEvent(ev) || ev.target.closest('[data-close]') || ev.target === box) close(); });
+  return box;
 }
-function bufferDialog() {
-  const pl = plan();
-  const opts = [0, 3, 5, 7, 10].map(n => {
-    const d = Math.max(1, Math.ceil((firstExamMs() - n * DAY - dayStart(Date.now())) / DAY));
-    const h = pl.left / 60 / d;
-    return `<button class="prep-buf${n === pl.buffer ? ' is-on' : ''}" data-buf="${n}">
-      <b>${n === 0 ? 'None' : n + ' days'}</b><em>${h.toFixed(1)} h a day${h > pl.cap / 60 ? ' · over cap' : ''}</em></button>`;
+/* one setting, each choice shown with the hours a day it leads to */
+function pick(title, name, now, opts, label) {
+  const was = S[name];
+  const rows = opts.map(n => {
+    S[name] = n; const pl = plan();
+    return `<button class="prep-buf${n === now ? ' is-on' : ''}" data-v="${n}"><b>${label(n)}</b><em>${hrs(pl.need)} h a day${pl.over ? ' · over' : ''}</em></button>`;
   }).join('');
-  const box = document.createElement('div');
-  box.className = 'prep-modal';
-  box.innerHTML = `<div class="prep-modal-in"><h2>Finish this far ahead</h2>
-    <p>How clear of the first paper you want every first pass finished. Those days are for re-doing what you got wrong, not for new material.</p>
-    <div class="prep-bufs">${opts}</div>
-    <div class="prep-modal-act"><button data-close>Done</button></div></div>`;
-  document.body.appendChild(box);
-  box.addEventListener('click', ev => {
-    const b = ev.target.closest('[data-buf]');
-    if (b) { S.buffer = Number(b.dataset.buf); save(); box.remove(); render(); return; }
-    if (ev.target.closest('[data-close]') || ev.target === box) { box.remove(); render(); }
+  S[name] = was;
+  dialog(`<h2>${title}</h2><div class="prep-bufs">${rows}</div>`, ev => {
+    const b = ev.target.closest('[data-v]');
+    if (b) setOpt(name, Number(b.dataset.v));
+    return !!b;
   });
 }
 function datesDialog() {
   const rows = P.exams.map(e => `<label class="prep-date"><span>${esc(e.title)}</span>
     <input type="date" data-ex="${esc(e.id)}" value="${esc(dateOf(e) || '')}" min="${esc(P.window.from)}" max="${esc(P.window.to)}"></label>`).join('');
-  const box = document.createElement('div');
-  box.className = 'prep-modal';
-  box.innerHTML = `<div class="prep-modal-in"><h2>Exam dates</h2>
-    <p>From your eVision timetable once it is published. Until then everything counts down to ${esc(P.window.from)}.</p>
-    ${rows}<div class="prep-modal-act"><button data-close>Done</button></div></div>`;
-  document.body.appendChild(box);
-  box.addEventListener('change', ev => {
+  dialog(`<h2>Exam dates</h2>${rows}`, () => false).addEventListener('change', ev => {
     const i = ev.target.closest('input[data-ex]'); if (!i) return;
-    if (i.value) S.dates[i.dataset.ex] = i.value; else delete S.dates[i.dataset.ex];
-    save();
+    const d = Object.assign({}, S.dates);
+    if (i.value) d[i.dataset.ex] = i.value; else delete d[i.dataset.ex];
+    setOpt('dates', d);
   });
-  box.addEventListener('click', ev => { if (ev.target.closest('[data-close]') || ev.target === box) { box.remove(); render(); } });
 }
 
 /* ------------------------------------------------------------------ sync
-   flashcards.js carries this in the signed-in progress blob, the same way it carries exam practice.
-   Each tick is a time, negative once cleared, so the newest change wins whichever device made it. */
-function snapshot() { return { v: 2, start: S.start, done: S.done, dates: S.dates }; }
+   flashcards.js carries this in the signed-in progress blob. Ticks merge one by one, newest change
+   wins; the settings (dates, days early, pace) go together, from whichever device set them last. */
+function snapshot() { return { v: 2, start: S.start, done: S.done, dates: S.dates || {}, buffer: S.buffer, pace: S.pace, optAt: S.optAt || 0 }; }
 function merge(a, b) {
   a = a || {}; b = b || {};
-  const out = { v: 2, start: a.start || b.start, done: {}, dates: Object.assign({}, b.dates, a.dates) };
+  const s = (b.optAt || 0) > (a.optAt || 0) ? b : a, o = s === a ? b : a;
+  const out = { v: 2, start: a.start || b.start, done: {}, dates: s.optAt ? (s.dates || {}) : Object.assign({}, b.dates, a.dates), optAt: s.optAt || 0 };
+  for (const n of ['buffer', 'pace']) out[n] = typeof s[n] === 'number' ? s[n] : o[n];
   const da = a.done || {}, db = b.done || {};
   for (const k of new Set([...Object.keys(da), ...Object.keys(db)])) {
     out.done[k] = Math.abs(db[k] || 0) > Math.abs(da[k] || 0) ? db[k] : da[k];
@@ -446,7 +330,7 @@ function merge(a, b) {
 function apply(m) {
   if (!m || m.v !== 2) return;
   const before = JSON.stringify(S);
-  S = merge(m, S); store.set(KEY, S);
+  S = merge(S, m); store.set(KEY, S);
   if (JSON.stringify(S) !== before) render();
 }
 B.prepSync = { snapshot, merge, apply };
@@ -454,28 +338,20 @@ B.prepSync = { snapshot, merge, apply };
 /* ------------------------------------------------------------------ view */
 let loading = null;
 function data() {
-  if (loading) return loading;
-  loading = fetch('data/prep.json').then(r => r.json()).then(j => {
-    P = j;
-    topicById = new Map(); examOf = new Map();
-    for (const ex of P.exams) for (const t of ex.topics) { topicById.set(t.id, t); examOf.set(t.id, ex); }
-    if (!S.start) { S.start = today(); save(); }
-    return P;
-  });
+  if (!loading) loading = fetch('data/prep.json?v=20261226b').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { P = j; })
+    .catch(e => { loading = null; throw e; });
   return loading;
 }
-
 B.registerView('prep', {
-  title: () => 'Jan exam progress tracker', icon: 'clipboard-list', cls: 'prep-host',
+  title: () => 'Jan exam progress tracker', icon: 'target', cls: 'prep-host',
   show(view) {
     root = view;
     view.innerHTML = '<div class="fc-loading"><span class="books-spinner"></span> Loading the tracker…</div>';
-    data().then(() => { render(); }).catch(() => { view.innerHTML = '<div class="pane-empty">Could not load the tracker.</div>'; });
+    data().then(render).catch(() => { view.innerHTML = '<div class="pane-empty">Could not load the tracker.</div>'; });
     view.addEventListener('click', onClick);
     view.addEventListener('change', onChange);
-    return () => { root = null; };
+    return () => { root = null; view.removeEventListener('click', onClick); view.removeEventListener('change', onChange); };
   },
 });
-document.addEventListener('bv:exam-changed', () => render());
 document.dispatchEvent(new Event('bv:prep-ready'));
 })();
