@@ -503,9 +503,9 @@ prep = json.load(open(D('prep.json'), encoding='utf-8'))
 cards = {}
 for e in prep['exams']:
     for t in e['sectionB']:
-        cards[t['id']] = {'title': t['title'], 'exam': e['id'], 'method': t['method'], 'try': t['try']}
+        cards[t['id']] = {'title': t['title'], 'exam': e['id'], 'method': t['method'], 'words': t['words'], 'try': t['try']}
     for t in e['topics']:
-        cards[t['id']] = {'title': t['title'], 'exam': e['id'], 'method': None, 'try': None}
+        cards[t['id']] = {'title': t['title'], 'exam': e['id'], 'method': None, 'points': t['points'], 'try': None}
 if set(C) != set(cards):
     raise SystemExit(f'cards without drills {set(cards) - set(C)}, drills without cards {set(C) - set(cards)}')
 
@@ -529,14 +529,14 @@ for cid, card in cards.items():
         for i, text in enumerate(card['method'], 1):
             if not src.get(i):
                 raise SystemExit(f'{cid} step {i} has no questions')
-            groups.append({'key': str(i), 'text': text, 'qs': [finish(q, f'{cid}.{i}.{n}') for n, q in enumerate(src[i], 1)]})
+            groups.append({'key': str(i), 'step': text, 'qs': [finish(q, f'{cid}.{i}.{n}') for n, q in enumerate(src[i], 1)]})
         assert set(src) == set(range(1, len(card['method']) + 1)) | {'full'}, cid
-        groups.append({'key': 'full', 'text': 'All of it together', 'intro': src['full']['intro'],
+        groups.append({'key': 'full', 'step': {'t': 'All the steps on one question', 'how': 'This is how the exam asks it. Do the parts in order. Each part uses one or two of the steps, and later parts often need an earlier answer.', 'eg': ''}, 'intro': src['full']['intro'],
                        'qs': [finish(q, f'{cid}.full.{n}') for n, q in enumerate(src['full']['qs'], 1)]})
     else:
-        groups.append({'key': '1', 'text': '', 'qs': [finish(q, f'{cid}.1.{n}') for n, q in enumerate(src, 1)]})
+        groups.append({'key': '1', 'points': card['points'], 'qs': [finish(q, f'{cid}.1.{n}') for n, q in enumerate(src, 1)]})
     total += sum(len(x['qs']) for x in groups)
-    out[cid] = {'title': card['title'], 'exam': card['exam'], 'steps': bool(card['method']), 'try': card['try'], 'groups': groups}
+    out[cid] = {'title': card['title'], 'exam': card['exam'], 'steps': bool(card['method']), 'try': card['try'], 'words': card.get('words'), 'groups': groups}
 json.dump(out, open(D('drills.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 # how many each step holds, for the counts on the tracker
 for e in prep['exams']:

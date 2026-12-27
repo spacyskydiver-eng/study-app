@@ -6,7 +6,7 @@
 'use strict';
 const B = window.BV, { esc } = B;
 let D = null;
-const load = () => D ? Promise.resolve(D) : fetch('data/drills.json?v=20261227c').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => (D = j));
+const load = () => D ? Promise.resolve(D) : fetch('data/drills.json?v=20261227e').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => (D = j));
 
 const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
 /* Reads 0.13, −7.97, 9/16, ¾, 5,120, 3.2e-8, 3.2 × 10^-8, 10⁻⁵ */
@@ -50,7 +50,10 @@ function draw(view, id, key) {
   view.innerHTML = `<div class="prep-wrap dr-wrap">
     <p class="dr-back"><a href="${B.hashFor('prep')}" data-back="${esc(id)}">Back to the tracker</a></p>
     <h1>${esc(c.title)}</h1>${chips}
-    ${g.text ? `<div class="dr-step"><b>${g.key === 'full' ? 'Full question' : 'Step ' + g.key}</b><p>${esc(g.text)}</p></div>` : ''}
+${B.prepWords(c.words)}
+    ${g.step ? `<div class="dr-step"><b>${g.key === 'full' ? 'Full question' : 'Step ' + g.key}</b><h2>${esc(g.step.t)}</h2><p>${esc(g.step.how)}</p>
+      ${g.step.eg ? `<div class="dr-eg dr-ctx"><b>Example</b>${g.step.eg}</div>` : ''}</div>` : ''}
+    ${g.points ? `<div class="dr-step"><b>What to know</b><ul class="prep-points">${g.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
     ${g.intro ? `<div class="dr-ctx dr-intro">${g.intro}</div>` : ''}
     <ol class="dr-list">${g.qs.map((q, i) => question(q, i + 1)).join('')}</ol>
     <p class="dr-next">${next ? `<a class="dr-btn" href="${link(id, next.key)}">${next.key === 'full' ? 'Full question' : 'Step ' + next.key}</a>`

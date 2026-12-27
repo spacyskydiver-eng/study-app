@@ -146,13 +146,14 @@ function target(i) {
   if (i.step.k === 'recall') return { href: B.hashFor('study/' + i.src.deck) };
   return { jump: i.src.id };
 }
+B.prepWords = w => w && w.length ? `<details class="prep-words"><summary>What the words mean</summary><dl>${w.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></details>` : '';
 const drillLink = (id, key) => B.hashFor('drill/' + id + (key ? '/' + key : ''));
 function drillCount(id, key, n) {
   let got = 0;
   for (let i = 1; i <= n; i++) if (isDone(`q.${id}.${key}.${i}`)) got++;
   return `<em class="prep-dn${got === n ? ' is-full' : ''}">${got} of ${n}</em>`;
 }
-const methodRow = (t, text, key) => `<li><a href="${drillLink(t.id, key)}"><span>${esc(text)}</span>${drillCount(t.id, key, t.drill[key])}</a></li>`;
+const methodRow = (t, title, how, key) => `<li><a href="${drillLink(t.id, key)}"><span><b>${esc(title)}</b>${how ? `<i>${esc(how)}</i>` : ''}</span>${drillCount(t.id, key, t.drill[key])}</a></li>`;
 function tick(k, label, m) {
   return `<label class="prep-tick${isDone(k) ? ' is-done' : ''}"><input type="checkbox" data-k="${esc(k)}"${isDone(k) ? ' checked' : ''}>
     <span>${label}</span><em>${m} min</em></label>`;
@@ -214,13 +215,13 @@ function examPane(ex) {
       ${p.note ? `<p class="prep-focus">${esc(p.note)}</p>` : ''}<p class="prep-pages"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open the PDF</a></p>${ticks(p)}</li>`).join('');
   const sb = ex.sectionB.map(t => `<li class="prep-topic${allDone(t) ? ' is-complete' : ''}" id="prep-${esc(t.id)}">
       <div class="prep-topic-head"><div class="prep-topic-id"><b>${esc(t.title)}</b></div>${yearsRow(ex, t.marks, 'marks')}</div>
-      <p class="prep-focus">${esc(t.asks)}</p>
-      <ol class="prep-method">${t.method.map((m, i) => methodRow(t, m, String(i + 1))).join('')}${methodRow(t, 'Full question, all the steps together', 'full')}</ol>
+      <p class="prep-focus">${esc(t.asks)}</p>${B.prepWords(t.words)}
+      <ol class="prep-method">${t.method.map((m, i) => methodRow(t, m.t, m.how, String(i + 1))).join('')}${methodRow(t, 'Full question', 'All the steps on one question, the way the exam asks it.', 'full')}</ol>
       ${t.try ? `<p class="prep-try"><b>Then the real one:</b> <a href="${esc(t.try.url)}" target="_blank" rel="noopener">${esc(t.try.text)}</a></p>` : ''}
       ${gapRow(t.missing)}${pagesRow(t.pages)}${ticks(t)}</li>`).join('');
   const tp = ex.topics.map(t => `<li class="prep-topic${allDone(t) ? ' is-complete' : ''}" id="prep-${esc(t.id)}">
       <div class="prep-topic-head"><div class="prep-topic-id"><b>${esc(t.title)}</b></div>${yearsRow(ex, t.asked, 'questions')}</div>
-      <p class="prep-focus">${esc(t.asks)}</p>
+      <ul class="prep-points">${t.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
       ${gapRow(t.missing)}${pagesRow(t.pages)}
       <p class="prep-links"><a href="${drillLink(t.id)}">Questions ${drillCount(t.id, '1', t.drill['1'])}</a>${t.cards ? `<a href="${B.hashFor('study/' + t.deck)}">Flashcards</a>` : ''}${t.practice.map(p => `<a href="${B.hashFor('exam/' + p.id)}">Practice: ${esc(p.title)}</a>`).join('')}</p>
       ${ticks(t)}</li>`).join('');
@@ -232,7 +233,7 @@ function examPane(ex) {
     <ul class="prep-topics">${past}</ul>
     <p class="prep-provided">UEA publishes no mark schemes with these. ${esc(ex.toget)}</p>
     <h3>Section B: what comes up <em>marks in each paper</em></h3>
-    <p class="prep-provided">Tap a step to practise it. Then the full question, then the real one from a past paper.</p>
+    <p class="prep-provided">Tap a step for a worked example and questions on it. Then the full question, then the real one from a past paper.</p>
     <ul class="prep-topics">${sb}</ul>
     <h3>Section A: most asked first <em>questions in each paper</em></h3>
     <p class="prep-provided">Read the pages, do the cards, then the questions.</p>
@@ -353,7 +354,7 @@ B.prepTicks = { is: isDone, set: setDone, open: id => { openAt = id; } };
 /* ------------------------------------------------------------------ view */
 let loading = null;
 function data() {
-  if (!loading) loading = fetch('data/prep.json?v=20261227c').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { P = j; })
+  if (!loading) loading = fetch('data/prep.json?v=20261227e').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { P = j; })
     .catch(e => { loading = null; throw e; });
   return loading;
 }
