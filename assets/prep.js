@@ -142,9 +142,17 @@ const niceDate = ms => new Date(ms).toLocaleDateString('en-GB', { weekday: 'shor
    on this page, which holds the exact note pages. */
 function target(i) {
   if (i.kind === 'past') return i.step.k === 'sit' ? { href: i.src.url, ext: true } : { jump: i.src.id };
+  if (i.kind === 'b' || i.step.k === 'quiz') return { href: drillLink(i.src.id) };
   if (i.step.k === 'recall') return { href: B.hashFor('study/' + i.src.deck) };
   return { jump: i.src.id };
 }
+const drillLink = (id, key) => B.hashFor('drill/' + id + (key ? '/' + key : ''));
+function drillCount(id, key, n) {
+  let got = 0;
+  for (let i = 1; i <= n; i++) if (isDone(`q.${id}.${key}.${i}`)) got++;
+  return `<em class="prep-dn${got === n ? ' is-full' : ''}">${got} of ${n}</em>`;
+}
+const methodRow = (t, text, key) => `<li><a href="${drillLink(t.id, key)}"><span>${esc(text)}</span>${drillCount(t.id, key, t.drill[key])}</a></li>`;
 function tick(k, label, m) {
   return `<label class="prep-tick${isDone(k) ? ' is-done' : ''}"><input type="checkbox" data-k="${esc(k)}"${isDone(k) ? ' checked' : ''}>
     <span>${label}</span><em>${m} min</em></label>`;
@@ -207,14 +215,14 @@ function examPane(ex) {
   const sb = ex.sectionB.map(t => `<li class="prep-topic${allDone(t) ? ' is-complete' : ''}" id="prep-${esc(t.id)}">
       <div class="prep-topic-head"><div class="prep-topic-id"><b>${esc(t.title)}</b></div>${yearsRow(ex, t.marks, 'marks')}</div>
       <p class="prep-focus">${esc(t.asks)}</p>
-      <ol class="prep-method">${t.method.map(m => `<li>${esc(m)}</li>`).join('')}</ol>
-      ${t.try ? `<p class="prep-try"><b>Practise on:</b> <a href="${esc(t.try.url)}" target="_blank" rel="noopener">${esc(t.try.text)}</a></p>` : ''}
+      <ol class="prep-method">${t.method.map((m, i) => methodRow(t, m, String(i + 1))).join('')}${methodRow(t, 'Full question, all the steps together', 'full')}</ol>
+      ${t.try ? `<p class="prep-try"><b>Then the real one:</b> <a href="${esc(t.try.url)}" target="_blank" rel="noopener">${esc(t.try.text)}</a></p>` : ''}
       ${gapRow(t.missing)}${pagesRow(t.pages)}${ticks(t)}</li>`).join('');
   const tp = ex.topics.map(t => `<li class="prep-topic${allDone(t) ? ' is-complete' : ''}" id="prep-${esc(t.id)}">
       <div class="prep-topic-head"><div class="prep-topic-id"><b>${esc(t.title)}</b></div>${yearsRow(ex, t.asked, 'questions')}</div>
       <p class="prep-focus">${esc(t.asks)}</p>
       ${gapRow(t.missing)}${pagesRow(t.pages)}
-      <p class="prep-links">${t.cards ? `<a href="${B.hashFor('study/' + t.deck)}">Flashcards</a>` : ''}${t.practice.map(p => `<a href="${B.hashFor('exam/' + p.id)}">Practice: ${esc(p.title)}</a>`).join('')}</p>
+      <p class="prep-links"><a href="${drillLink(t.id)}">Questions ${drillCount(t.id, '1', t.drill['1'])}</a>${t.cards ? `<a href="${B.hashFor('study/' + t.deck)}">Flashcards</a>` : ''}${t.practice.map(p => `<a href="${B.hashFor('exam/' + p.id)}">Practice: ${esc(p.title)}</a>`).join('')}</p>
       ${ticks(t)}</li>`).join('');
   return `<div class="prep-pane" data-pane="${esc(ex.id)}">
     <div class="prep-exam-head"><div><p class="prep-code">${esc(ex.code)} · ${ex.weight}% of the module</p><h2>${esc(ex.title)}</h2></div>
@@ -224,10 +232,10 @@ function examPane(ex) {
     <ul class="prep-topics">${past}</ul>
     <p class="prep-provided">UEA publishes no mark schemes with these. ${esc(ex.toget)}</p>
     <h3>Section B: what comes up <em>marks in each paper</em></h3>
-    <p class="prep-provided">Read the method once, cover it, do the question on paper. Tick it when you can do one without looking.</p>
+    <p class="prep-provided">Tap a step to practise it. Then the full question, then the real one from a past paper.</p>
     <ul class="prep-topics">${sb}</ul>
     <h3>Section A: most asked first <em>questions in each paper</em></h3>
-    <p class="prep-provided">Read the pages, do the cards, move on.</p>
+    <p class="prep-provided">Read the pages, do the cards, then the questions.</p>
     <ul class="prep-topics">${tp}</ul>
     <h3>Never asked in these papers</h3>
     <p class="prep-provided">${ex.unseen.map(esc).join(' · ')}.</p>
@@ -252,15 +260,16 @@ function render() {
   root.scrollTop = top;
 }
 
+function goCard(id) {
+  const ex = P.exams.find(x => [...x.past, ...x.sectionB, ...x.topics].some(t => t.id === id));
+  if (!ex) return;
+  activeTab = ex.id; store.set('prep:tab', activeTab); render();
+  const el = document.getElementById('prep-' + id);
+  if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('is-hit'); setTimeout(() => el.classList.remove('is-hit'), 1600); }
+}
 function onClick(e) {
   const jump = e.target.closest('[data-jump]');
-  if (jump) {
-    e.preventDefault();
-    activeTab = jump.dataset.ex; store.set('prep:tab', activeTab); render();
-    const el = document.getElementById('prep-' + jump.dataset.jump);
-    if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('is-hit'); setTimeout(() => el.classList.remove('is-hit'), 1600); }
-    return;
-  }
+  if (jump) { e.preventDefault(); goCard(jump.dataset.jump); return; }
   const tab = e.target.closest('[data-tab]');
   if (tab) { activeTab = tab.dataset.tab; store.set('prep:tab', activeTab); render(); return; }
   const act = e.target.closest('[data-act]');
@@ -337,11 +346,14 @@ function apply(m) {
   if (JSON.stringify(S) !== before) render();
 }
 B.prepSync = { snapshot, merge, apply };
+/* drill.js keeps each question answered right as a tick here, and comes back to the card it left */
+let openAt = null;
+B.prepTicks = { is: isDone, set: setDone, open: id => { openAt = id; } };
 
 /* ------------------------------------------------------------------ view */
 let loading = null;
 function data() {
-  if (!loading) loading = fetch('data/prep.json?v=20261227').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { P = j; })
+  if (!loading) loading = fetch('data/prep.json?v=20261227c').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { P = j; })
     .catch(e => { loading = null; throw e; });
   return loading;
 }
@@ -350,7 +362,7 @@ B.registerView('prep', {
   show(view) {
     root = view;
     view.innerHTML = '<div class="fc-loading"><span class="books-spinner"></span> Loading the tracker…</div>';
-    data().then(render).catch(() => { view.innerHTML = '<div class="pane-empty">Could not load the tracker.</div>'; });
+    data().then(() => { render(); if (openAt) { goCard(openAt); openAt = null; } }).catch(() => { view.innerHTML = '<div class="pane-empty">Could not load the tracker.</div>'; });
     view.addEventListener('click', onClick);
     view.addEventListener('change', onChange);
     return () => { root = null; view.removeEventListener('click', onClick); view.removeEventListener('change', onChange); };

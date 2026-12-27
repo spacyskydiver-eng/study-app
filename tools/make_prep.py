@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build data/prep.json: the January exam progress tracker.
 
-Usage:  python3 tools/make_prep.py
+Usage:  python3 tools/make_prep.py && python3 tools/make_drills.py
+        (the second adds each card's practice questions to prep.json)
 
 The plan is built from what UEA's own January papers ask, not from the lecture list. Each Section A
 topic carries how many questions it had in each past paper; each Section B question type carries the
@@ -114,6 +115,7 @@ CHEM = {
                   'Draw every lone pair. Leaving them off loses the mark.',
                   'H can hydrogen bond only if it is attached to N, O or F.',
                   'Draw the H-bond as a dashed line from that H to a lone pair on O, N or F.',
+                  'Functional groups: –OH hydroxyl, –COOH carboxyl, –CHO aldehyde, C–CO–C ketone, –NH₂ amino, –SH thiol, –COO–C ester.',
                   'Oxidation number: each bond\'s electrons go to the more electronegative atom, C to C is shared evenly. Then valence electrons minus electrons owned.'],
                  notes(CH + '02', 6, 9) + notes(CH + '03', 2) + notes(CH + '04', 5, 6, 9, 10, 12) + notes(CH + '10', 3), 40,
                  tryit=('question 21, 2023-24 paper', '247a89797d/bio-4117y-biological-chemistry-2023-24.pdf')),
@@ -220,7 +222,7 @@ GEN = {
                  tryit=('the trp operon question in Section B, 2023-24 paper', '89252b6eda/bio-4018a-molecular-biology-and-genetics-jan-2023-24.pdf')),
         sectionb('b-gen-transform', 'Transformation efficiency', (25, 0, 0, 0),
                  'Colonies on a plate to efficiency, through the dilutions.',
-                 ['Work out how much DNA actually went on the plate: DNA added × fraction of the mix that was plated.',
+                 ['Work out how much DNA actually went on the plate: DNA added × any dilution × fraction of the mix that was plated.',
                   'Efficiency = colonies ÷ µg of DNA plated.',
                   'Frequency is different: transformed cells per mL ÷ total cells per mL.',
                   'Cells per mL = colonies × dilution factor ÷ mL plated.'],

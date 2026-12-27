@@ -113,7 +113,16 @@
        "label": "Can do it with no notes",
        "est": 45
       }
-     ]
+     ],
+     "drill": {
+      "1": 3,
+      "2": 3,
+      "3": 2,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "full": 5
+     }
     },
     {
      "id": "b-chem-thermo",
@@ -172,7 +181,16 @@
        "label": "Can do it with no notes",
        "est": 50
       }
-     ]
+     ],
+     "drill": {
+      "1": 2,
+      "2": 3,
+      "3": 2,
+      "4": 3,
+      "5": 2,
+      "6": 2,
+      "full": 6
+     }
     },
     {
      "id": "b-chem-lewis",
@@ -191,6 +209,7 @@
       "Draw every lone pair. Leaving them off loses the mark.",
       "H can hydrogen bond only if it is attached to N, O or F.",
       "Draw the H-bond as a dashed line from that H to a lone pair on O, N or F.",
+      "Functional groups: –OH hydroxyl, –COOH carboxyl, –CHO aldehyde, C–CO–C ketone, –NH₂ amino, –SH thiol, –COO–C ester.",
       "Oxidation number: each bond's electrons go to the more electronegative atom, C to C is shared evenly. Then valence electrons minus electrons owned."
      ],
      "pages": [
@@ -238,7 +257,16 @@
        "label": "Can do it with no notes",
        "est": 40
       }
-     ]
+     ],
+     "drill": {
+      "1": 3,
+      "2": 3,
+      "3": 2,
+      "4": 2,
+      "5": 3,
+      "6": 4,
+      "full": 5
+     }
     },
     {
      "id": "b-chem-redox",
@@ -283,7 +311,14 @@
        "label": "Can do it with no notes",
        "est": 25
       }
-     ]
+     ],
+     "drill": {
+      "1": 2,
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "full": 3
+     }
     },
     {
      "id": "b-chem-beer",
@@ -316,7 +351,13 @@
        "label": "Can do it with no notes",
        "est": 20
       }
-     ]
+     ],
+     "drill": {
+      "1": 3,
+      "2": 2,
+      "3": 2,
+      "full": 3
+     }
     },
     {
      "id": "b-chem-coord",
@@ -357,7 +398,14 @@
        "label": "Can do it with no notes",
        "est": 15
       }
-     ]
+     ],
+     "drill": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 1,
+      "full": 5
+     }
     }
    ],
    "topics": [
@@ -405,8 +453,16 @@
        "k": "recall",
        "label": "28 flashcards",
        "est": 10
+      },
+      {
+       "k": "quiz",
+       "label": "4 questions right",
+       "est": 4
       }
-     ]
+     ],
+     "drill": {
+      "1": 4
+     }
     },
     {
      "id": "chem-acids",
@@ -448,8 +504,16 @@
        "k": "recall",
        "label": "37 flashcards",
        "est": 13
+      },
+      {
+       "k": "quiz",
+       "label": "4 questions right",
+       "est": 4
       }
-     ]
+     ],
+     "drill": {
+      "1": 4
+     }
     },
     {
      "id": "chem-structure",
@@ -495,8 +559,16 @@
        "k": "recall",
        "label": "9 flashcards",
        "est": 5
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "chem-physical",
@@ -538,8 +610,16 @@
        "k": "recall",
        "label": "45 flashcards",
        "est": 16
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "chem-atomic",
@@ -568,8 +648,16 @@
        "k": "read",
        "label": "Know these pages",
        "est": 8
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "chem-spec1",
@@ -603,8 +691,16 @@
        "k": "recall",
        "label": "44 flashcards",
        "est": 15
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "chem-bonding",
@@ -646,8 +742,16 @@
        "k": "recall",
        "label": "9 flashcards",
        "est": 5
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "chem-buffers",
@@ -685,8 +789,16 @@
        "k": "recall",
        "label": "23 flashcards",
        "est": 8
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "chem-redox",
@@ -720,8 +832,16 @@
        "k": "recall",
        "label": "31 flashcards",
        "est": 11
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "chem-dilution",
@@ -750,8 +870,16 @@
        "k": "read",
        "label": "Know these pages",
        "est": 8
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "chem-equilibria",
@@ -781,8 +909,16 @@
        "k": "recall",
        "label": "40 flashcards",
        "est": 14
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     }
    ],
    "unseen": [
@@ -969,7 +1105,18 @@
        "label": "Can do it with no notes",
        "est": 75
       }
-     ]
+     ],
+     "drill": {
+      "1": 2,
+      "2": 2,
+      "3": 3,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "7": 2,
+      "8": 3,
+      "full": 6
+     }
     },
     {
      "id": "b-gen-operon",
@@ -1023,7 +1170,17 @@
        "label": "Can do it with no notes",
        "est": 60
       }
-     ]
+     ],
+     "drill": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 1,
+      "5": 3,
+      "6": 2,
+      "7": 2,
+      "full": 5
+     }
     },
     {
      "id": "b-gen-transform",
@@ -1040,7 +1197,7 @@
      ],
      "asks": "Colonies on a plate to efficiency, through the dilutions.",
      "method": [
-      "Work out how much DNA actually went on the plate: DNA added × fraction of the mix that was plated.",
+      "Work out how much DNA actually went on the plate: DNA added × any dilution × fraction of the mix that was plated.",
       "Efficiency = colonies ÷ µg of DNA plated.",
       "Frequency is different: transformed cells per mL ÷ total cells per mL.",
       "Cells per mL = colonies × dilution factor ÷ mL plated."
@@ -1066,7 +1223,14 @@
        "label": "Can do it with no notes",
        "est": 30
       }
-     ]
+     ],
+     "drill": {
+      "1": 3,
+      "2": 2,
+      "3": 1,
+      "4": 2,
+      "full": 5
+     }
     },
     {
      "id": "b-gen-pcr",
@@ -1104,7 +1268,13 @@
        "label": "Can do it with no notes",
        "est": 30
       }
-     ]
+     ],
+     "drill": {
+      "1": 3,
+      "2": 2,
+      "3": 2,
+      "full": 4
+     }
     }
    ],
    "topics": [
@@ -1163,8 +1333,16 @@
        "k": "recall",
        "label": "17 flashcards",
        "est": 6
+      },
+      {
+       "k": "quiz",
+       "label": "4 questions right",
+       "est": 4
       }
-     ]
+     ],
+     "drill": {
+      "1": 4
+     }
     },
     {
      "id": "gen-l12",
@@ -1221,8 +1399,16 @@
        "k": "recall",
        "label": "50 flashcards",
        "est": 18
+      },
+      {
+       "k": "quiz",
+       "label": "5 questions right",
+       "est": 5
       }
-     ]
+     ],
+     "drill": {
+      "1": 5
+     }
     },
     {
      "id": "gen-l8",
@@ -1283,8 +1469,16 @@
        "k": "recall",
        "label": "33 flashcards",
        "est": 12
+      },
+      {
+       "k": "quiz",
+       "label": "6 questions right",
+       "est": 6
       }
-     ]
+     ],
+     "drill": {
+      "1": 6
+     }
     },
     {
      "id": "gen-l2",
@@ -1329,8 +1523,16 @@
        "k": "recall",
        "label": "24 flashcards",
        "est": 8
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "gen-l24",
@@ -1378,8 +1580,16 @@
        "k": "recall",
        "label": "30 flashcards",
        "est": 10
+      },
+      {
+       "k": "quiz",
+       "label": "4 questions right",
+       "est": 4
       }
-     ]
+     ],
+     "drill": {
+      "1": 4
+     }
     },
     {
      "id": "gen-l18",
@@ -1423,8 +1633,16 @@
        "k": "recall",
        "label": "14 flashcards",
        "est": 5
+      },
+      {
+       "k": "quiz",
+       "label": "4 questions right",
+       "est": 4
       }
-     ]
+     ],
+     "drill": {
+      "1": 4
+     }
     },
     {
      "id": "gen-l16",
@@ -1468,8 +1686,16 @@
        "k": "recall",
        "label": "18 flashcards",
        "est": 6
+      },
+      {
+       "k": "quiz",
+       "label": "4 questions right",
+       "est": 4
       }
-     ]
+     ],
+     "drill": {
+      "1": 4
+     }
     },
     {
      "id": "gen-l3",
@@ -1518,8 +1744,16 @@
        "k": "recall",
        "label": "22 flashcards",
        "est": 8
+      },
+      {
+       "k": "quiz",
+       "label": "4 questions right",
+       "est": 4
       }
-     ]
+     ],
+     "drill": {
+      "1": 4
+     }
     },
     {
      "id": "gen-l10",
@@ -1572,8 +1806,16 @@
        "k": "recall",
        "label": "23 flashcards",
        "est": 8
+      },
+      {
+       "k": "quiz",
+       "label": "4 questions right",
+       "est": 4
       }
-     ]
+     ],
+     "drill": {
+      "1": 4
+     }
     },
     {
      "id": "gen-l20",
@@ -1613,8 +1855,16 @@
        "k": "recall",
        "label": "12 flashcards",
        "est": 5
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "gen-l1",
@@ -1655,8 +1905,16 @@
        "k": "recall",
        "label": "19 flashcards",
        "est": 7
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     },
     {
      "id": "gen-l6",
@@ -1697,8 +1955,16 @@
        "k": "recall",
        "label": "29 flashcards",
        "est": 10
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "gen-l17",
@@ -1734,8 +2000,16 @@
        "k": "recall",
        "label": "19 flashcards",
        "est": 7
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "gen-l15",
@@ -1772,8 +2046,16 @@
        "k": "recall",
        "label": "27 flashcards",
        "est": 9
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     },
     {
      "id": "gen-l11",
@@ -1814,8 +2096,16 @@
        "k": "recall",
        "label": "29 flashcards",
        "est": 10
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     },
     {
      "id": "gen-l25",
@@ -1842,8 +2132,16 @@
        "k": "read",
        "label": "Know these pages",
        "est": 8
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     }
    ],
    "unseen": [
@@ -1971,7 +2269,18 @@
        "label": "Can do it with no notes",
        "est": 90
       }
-     ]
+     ],
+     "drill": {
+      "1": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 1,
+      "6": 1,
+      "7": 2,
+      "8": 1,
+      "full": 3
+     }
     },
     {
      "id": "b-bio-overall",
@@ -2011,7 +2320,13 @@
        "label": "Can do it with no notes",
        "est": 35
       }
-     ]
+     ],
+     "drill": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "full": 2
+     }
     }
    ],
    "topics": [
@@ -2055,8 +2370,16 @@
        "k": "recall",
        "label": "31 flashcards",
        "est": 11
+      },
+      {
+       "k": "quiz",
+       "label": "4 questions right",
+       "est": 4
       }
-     ]
+     ],
+     "drill": {
+      "1": 4
+     }
     },
     {
      "id": "bio-infect",
@@ -2098,8 +2421,16 @@
        "k": "recall",
        "label": "28 flashcards",
        "est": 10
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "bio-micro",
@@ -2141,8 +2472,16 @@
        "k": "recall",
        "label": "28 flashcards",
        "est": 10
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "bio-amr",
@@ -2176,8 +2515,16 @@
        "k": "recall",
        "label": "30 flashcards",
        "est": 10
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     },
     {
      "id": "bio-cancer",
@@ -2215,8 +2562,16 @@
        "k": "recall",
        "label": "49 flashcards",
        "est": 17
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     },
     {
      "id": "bio-ageing",
@@ -2254,8 +2609,16 @@
        "k": "recall",
        "label": "50 flashcards",
        "est": 18
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     },
     {
      "id": "bio-obesity",
@@ -2293,8 +2656,16 @@
        "k": "recall",
        "label": "37 flashcards",
        "est": 13
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     },
     {
      "id": "bio-lab7",
@@ -2336,8 +2707,16 @@
        "k": "recall",
        "label": "41 flashcards",
        "est": 14
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "bio-lab3",
@@ -2367,8 +2746,16 @@
        "k": "recall",
        "label": "37 flashcards",
        "est": 13
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     },
     {
      "id": "bio-lab4",
@@ -2406,8 +2793,16 @@
        "k": "recall",
        "label": "34 flashcards",
        "est": 12
+      },
+      {
+       "k": "quiz",
+       "label": "3 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 3
+     }
     },
     {
      "id": "bio-lab5",
@@ -2441,8 +2836,16 @@
        "k": "recall",
        "label": "33 flashcards",
        "est": 12
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     },
     {
      "id": "bio-lab6",
@@ -2476,8 +2879,16 @@
        "k": "recall",
        "label": "34 flashcards",
        "est": 12
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     },
     {
      "id": "bio-pm",
@@ -2511,8 +2922,16 @@
        "k": "recall",
        "label": "31 flashcards",
        "est": 11
+      },
+      {
+       "k": "quiz",
+       "label": "2 questions right",
+       "est": 3
       }
-     ]
+     ],
+     "drill": {
+      "1": 2
+     }
     }
    ],
    "unseen": [
