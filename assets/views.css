@@ -801,14 +801,15 @@ body.is-phone .rd-bar { bottom: calc(72px + env(safe-area-inset-bottom)); }
 /* ------------------------------------------------------------------ Jan exam progress tracker
    Panels sit on their own solid surface rather than inheriting a translucent one, so the page
    behind never shows through and the text keeps its contrast in every UI mode. */
-.prep-host { overflow: auto; }
+.prep-host { overflow: auto; background: var(--bg0, #080B16) !important; }
 .prep-host .prep-wrap {
-  --prep-card: var(--bg2, #131933);
+  /* one UI mode has a see-through --bg2, so it is laid over the solid page colour */
+  --prep-card: linear-gradient(var(--bg2, #131933), var(--bg2, #131933)), var(--bg0, #080B16);
   --prep-card-2: var(--bg3, #1A2142);
   --prep-line: var(--background-modifier-border);
   max-width: 920px; margin: 0 auto; padding: 28px 22px 90px;
 }
-.theme-light .prep-host .prep-wrap { --prep-card: #FFFFFF; --prep-card-2: #F4F5FB; }
+.theme-light:not(.ui-nova) .prep-host .prep-wrap { --prep-card: #FFFFFF; --prep-card-2: #F4F5FB; }
 
 .prep-wrap h1 { font-size: 27px; margin: 0; line-height: 1.15; letter-spacing: -.01em; }
 .prep-wrap h2 { font-size: 18px; margin: 0; }
@@ -905,7 +906,7 @@ body.is-phone .rd-bar { bottom: calc(72px + env(safe-area-inset-bottom)); }
 .prep-topic-prog { display: flex; gap: 9px; align-items: center; font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 115px; }
 .prep-focus { margin: 8px 0 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
 .prep-gap { margin: 10px 0 0; font-size: 12.5px; color: #e0a44a; background: rgba(224,164,74,.1); border-radius: 8px; padding: 9px 12px; line-height: 1.55; }
-.theme-light .prep-gap { color: #8a5a12; background: rgba(224,164,74,.16); }
+.theme-light:not(.ui-nova) .prep-gap { color: #8a5a12; background: rgba(224,164,74,.16); }
 .prep-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 8px; margin: 13px 0 0; }
 .prep-step { padding: 9px 12px; border-radius: 10px; font-size: 12.5px; background: var(--prep-card-2); }
 .prep-step > label { display: grid; grid-template-columns: auto 1fr; gap: 9px; align-items: center; cursor: pointer; min-width: 0; color: var(--text-normal); }
@@ -927,18 +928,18 @@ body.is-phone .rd-bar { bottom: calc(72px + env(safe-area-inset-bottom)); }
 
 /* ---- dialogs */
 .prep-modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 60; padding: 20px; }
-.prep-modal-in { background: var(--bg2, #131933); border: 1px solid var(--background-modifier-border); border-radius: 16px; padding: 22px; max-width: 440px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
-.theme-light .prep-modal-in { background: #fff; }
+.prep-modal-in { background: linear-gradient(var(--bg2, #131933), var(--bg2, #131933)), var(--bg0, #080B16); border: 1px solid var(--background-modifier-border); border-radius: 16px; padding: 22px; max-width: 440px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.theme-light:not(.ui-nova) .prep-modal-in { background: #fff; }
 .prep-modal-in h2 { margin: 0 0 7px; font-size: 18px; }
 .prep-modal-in p { margin: 0 0 16px; font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
 .prep-date { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13px; }
 .prep-date input { font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--background-modifier-border); background: var(--bg3, #1A2142); color: var(--text-normal); }
-.theme-light .prep-date input { background: #F4F5FB; }
+.theme-light:not(.ui-nova) .prep-date input { background: #F4F5FB; }
 .prep-modal-act { display: flex; justify-content: flex-end; margin-top: 16px; }
 .prep-modal-act button { font: inherit; padding: 7px 18px; border-radius: 9px; border: none; background: var(--interactive-accent); color: #06281c; font-weight: 600; cursor: pointer; }
 .prep-bufs { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 9px; }
 .prep-buf { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; padding: 10px 11px; border-radius: 10px; border: 1px solid var(--background-modifier-border); background: var(--bg3, #1A2142); color: var(--text-muted); font: inherit; cursor: pointer; }
-.theme-light .prep-buf { background: #F4F5FB; }
+.theme-light:not(.ui-nova) .prep-buf { background: #F4F5FB; }
 .prep-buf b { font-size: 13px; color: var(--text-normal); }
 .prep-buf em { font-style: normal; font-size: 10.5px; }
 .prep-buf.is-on { border-color: var(--interactive-accent); }
@@ -977,3 +978,5 @@ body.is-phone .prep-wrap h1 { font-size: 23px; }
 .prep-tick input { accent-color: var(--interactive-accent); width: 17px; height: 17px; }
 .prep-tick em { font-style: normal; font-size: 11.5px; color: var(--text-muted); }
 .prep-tick.is-done span { text-decoration: line-through; color: var(--text-muted); }
+.prep-try { margin: 12px 0 0; font-size: 13.5px; color: var(--text-normal); }
+.prep-try a { color: var(--interactive-accent); text-decoration: underline; }

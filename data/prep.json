@@ -63,6 +63,10 @@
     {
      "id": "b-chem-buffer",
      "title": "Buffer pH, and pH after adding acid or alkali",
+     "try": {
+      "text": "question 23, 2023-24 paper",
+      "url": "https://assets.uea.ac.uk/f/185899/x/247a89797d/bio-4117y-biological-chemistry-2023-24.pdf"
+     },
      "marks": [
       20,
       10
@@ -114,6 +118,10 @@
     {
      "id": "b-chem-thermo",
      "title": "K, ΔG and ΔH",
+     "try": {
+      "text": "question 22, 2023-24 paper",
+      "url": "https://assets.uea.ac.uk/f/185899/x/247a89797d/bio-4117y-biological-chemistry-2023-24.pdf"
+     },
      "marks": [
       20,
       15
@@ -169,6 +177,10 @@
     {
      "id": "b-chem-lewis",
      "title": "Lewis structures, H-bonds, functional groups, oxidation numbers",
+     "try": {
+      "text": "question 21, 2023-24 paper",
+      "url": "https://assets.uea.ac.uk/f/185899/x/247a89797d/bio-4117y-biological-chemistry-2023-24.pdf"
+     },
      "marks": [
       10,
       14
@@ -231,6 +243,10 @@
     {
      "id": "b-chem-redox",
      "title": "Which way a redox reaction goes, and its cell potential",
+     "try": {
+      "text": "question 24, 2023-24 paper",
+      "url": "https://assets.uea.ac.uk/f/185899/x/247a89797d/bio-4117y-biological-chemistry-2023-24.pdf"
+     },
      "marks": [
       4,
       5
@@ -272,6 +288,7 @@
     {
      "id": "b-chem-beer",
      "title": "Beer-Lambert",
+     "try": null,
      "marks": [
       0,
       6
@@ -304,6 +321,10 @@
     {
      "id": "b-chem-coord",
      "title": "Reaction coordinate diagram",
+     "try": {
+      "text": "question 25, 2023-24 paper",
+      "url": "https://assets.uea.ac.uk/f/185899/x/247a89797d/bio-4117y-biological-chemistry-2023-24.pdf"
+     },
      "marks": [
       6,
       0
@@ -878,6 +899,10 @@
     {
      "id": "b-gen-cross",
      "title": "Crosses, linkage and map distance",
+     "try": {
+      "text": "the corn cross in Section B, 2023-24 paper",
+      "url": "https://assets.uea.ac.uk/f/185899/x/89252b6eda/bio-4018a-molecular-biology-and-genetics-jan-2023-24.pdf"
+     },
      "marks": [
       0,
       25,
@@ -949,6 +974,10 @@
     {
      "id": "b-gen-operon",
      "title": "Operon mutants",
+     "try": {
+      "text": "the trp operon question in Section B, 2023-24 paper",
+      "url": "https://assets.uea.ac.uk/f/185899/x/89252b6eda/bio-4018a-molecular-biology-and-genetics-jan-2023-24.pdf"
+     },
      "marks": [
       0,
       25,
@@ -999,6 +1028,10 @@
     {
      "id": "b-gen-transform",
      "title": "Transformation efficiency",
+     "try": {
+      "text": "the transformation question in Section B, 2022-23 paper",
+      "url": "https://assets.uea.ac.uk/f/185899/x/c171ed6289/bio-4018a-molecular-biology-and-genetics-2022-23.pdf"
+     },
      "marks": [
       25,
       0,
@@ -1038,6 +1071,10 @@
     {
      "id": "b-gen-pcr",
      "title": "PCR amplification and primers",
+     "try": {
+      "text": "the PCR question in Section B, 2022-23 paper",
+      "url": "https://assets.uea.ac.uk/f/185899/x/c171ed6289/bio-4018a-molecular-biology-and-genetics-2022-23.pdf"
+     },
      "marks": [
       25,
       0,
@@ -1874,6 +1911,10 @@
     {
      "id": "b-bio-four",
      "title": "The four-part answer, for every figure",
+     "try": {
+      "text": "the figures in Section B, 2022-23 paper",
+      "url": "https://assets.uea.ac.uk/f/185899/x/b10be20561/bio-4012y-introduction-to-biomedicine-jan-2022-23.pdf"
+     },
      "marks": [
       40,
       32
@@ -1935,6 +1976,10 @@
     {
      "id": "b-bio-overall",
      "title": "Overall conclusion, criticism, design an experiment",
+     "try": {
+      "text": "the last two parts of Section B, 2022-23 paper",
+      "url": "https://assets.uea.ac.uk/f/185899/x/b10be20561/bio-4012y-introduction-to-biomedicine-jan-2022-23.pdf"
+     },
      "marks": [
       10,
       18

@@ -208,6 +208,7 @@ function examPane(ex) {
       <div class="prep-topic-head"><div class="prep-topic-id"><b>${esc(t.title)}</b></div>${yearsRow(ex, t.marks, 'marks')}</div>
       <p class="prep-focus">${esc(t.asks)}</p>
       <ol class="prep-method">${t.method.map(m => `<li>${esc(m)}</li>`).join('')}</ol>
+      ${t.try ? `<p class="prep-try"><b>Practise on:</b> <a href="${esc(t.try.url)}" target="_blank" rel="noopener">${esc(t.try.text)}</a></p>` : ''}
       ${gapRow(t.missing)}${pagesRow(t.pages)}${ticks(t)}</li>`).join('');
   const tp = ex.topics.map(t => `<li class="prep-topic${allDone(t) ? ' is-complete' : ''}" id="prep-${esc(t.id)}">
       <div class="prep-topic-head"><div class="prep-topic-id"><b>${esc(t.title)}</b></div>${yearsRow(ex, t.asked, 'questions')}</div>
@@ -223,8 +224,10 @@ function examPane(ex) {
     <ul class="prep-topics">${past}</ul>
     <p class="prep-provided">UEA publishes no mark schemes with these. ${esc(ex.toget)}</p>
     <h3>Section B: what comes up <em>marks in each paper</em></h3>
+    <p class="prep-provided">Read the method once, cover it, do the question on paper. Tick it when you can do one without looking.</p>
     <ul class="prep-topics">${sb}</ul>
     <h3>Section A: most asked first <em>questions in each paper</em></h3>
+    <p class="prep-provided">Read the pages, do the cards, move on.</p>
     <ul class="prep-topics">${tp}</ul>
     <h3>Never asked in these papers</h3>
     <p class="prep-provided">${ex.unseen.map(esc).join(' · ')}.</p>
@@ -338,7 +341,7 @@ B.prepSync = { snapshot, merge, apply };
 /* ------------------------------------------------------------------ view */
 let loading = null;
 function data() {
-  if (!loading) loading = fetch('data/prep.json?v=20261226b').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { P = j; })
+  if (!loading) loading = fetch('data/prep.json?v=20261227').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { P = j; })
     .catch(e => { loading = null; throw e; });
   return loading;
 }
