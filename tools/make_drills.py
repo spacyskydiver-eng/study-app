@@ -17,6 +17,8 @@ import math
 import os
 import random
 
+from drill_stems import STEMS, WHYS
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = lambda *p: os.path.join(ROOT, 'data', *p)
 R = 8.314
@@ -189,7 +191,7 @@ C['b-chem-coord'] = {
         M('What is at the top of a peak?', 'A transition state', ['An intermediate', 'A product', 'A catalyst'], 'It cannot be isolated. An intermediate, in a dip, can sometimes be.')],
     3: [M('Three steps climb 40, 65 and 30 kJ mol⁻¹. Which limits the rate?', 'The second', ['The first', 'The third', 'All equally'], 'Biggest climb, slowest step.'),
         M('Which step here limits the rate?', '2 → 4 (over peak 3)', ['R → 2 (over peak 1)', '4 → P (over peak 5)', 'They are equal'], 'Climbs: R to 1 is 50, 2 to 3 is 70, 4 to 5 is 35. Measure from the dip before, not from R.', CO)],
-    4: [M('Products sit below reactants. The reaction', 'releases energy overall', ['takes in energy overall', 'is fast', 'has no activation energy'], 'How fast depends on the peaks, not on the products.')],
+    4: [M('Products sit below reactants. The reaction', 'The reaction releases energy overall', ['The reaction takes in energy overall', 'The reaction is fast', 'The reaction has no activation energy'], 'How fast depends on the peaks, not on the products.')],
     'full': {'intro': CO, 'qs': [
         N('(a) How many intermediates?', 2, '', 'Points 2 and 4: <b>2</b>', .1), N('(b) How many transition states?', 3, '', 'Points 1, 3 and 5: <b>3</b>', .1),
         N('(c) What is the activation energy of the limiting step?', 70, 'kJ mol⁻¹', '90 − 20 = <b>70</b>'),
@@ -198,8 +200,8 @@ C['b-chem-coord'] = {
 }
 
 # ---------------------------------------------------------------- genetics, Section B
-T3 = '<p>A triple heterozygote is testcrossed. 1,000 offspring:</p>' + table(['Phenotype', 'Number'], [['A B C', 370], ['a b c', 380], ['A b c', 90], ['a B C', 80], ['A B c', 35], ['a b C', 33], ['A b C', 7], ['a B c', 5]])
-T4 = '<p>A second testcross, genes d, e and f. 1,000 offspring:</p>' + table(['Phenotype', 'Number'], [['D E F', 400], ['d e f', 390], ['d E f', 62], ['D e F', 58], ['D E f', 38], ['d e F', 42], ['d E F', 4], ['D e f', 6]])
+T3 = '<p>One parent has both versions of three genes: A and a, B and b, C and c. The other has only the recessive versions, a b c. These are their 1,000 offspring:</p>' + table(['Phenotype', 'Number'], [['A B C', 370], ['a b c', 380], ['A b c', 90], ['a B C', 80], ['A B c', 35], ['a b C', 33], ['A b C', 7], ['a B c', 5]])
+T4 = '<p>One parent has both versions of three genes: D and d, E and e, F and f. The other has only the recessive versions, d e f. These are their 1,000 offspring:</p>' + table(['Phenotype', 'Number'], [['D E F', 400], ['d e f', 390], ['d E f', 62], ['D e F', 58], ['D E f', 38], ['d e F', 42], ['d E F', 4], ['D e f', 6]])
 C['b-gen-cross'] = {
     1: [M('Pure tall × pure dwarf gives all tall F1. Which allele is dominant?', 'Tall', ['Dwarf', 'Neither', 'It needs the F2'], 'Every F1 is a heterozygote, so what it shows is dominant.'),
         M('Pure red-eyed × pure purple-eyed flies give all red F1. Genotype of the F1?', 'pr⁺ pr', ['pr⁺ pr⁺', 'pr pr', 'Half pr⁺ pr⁺, half pr pr'], 'One allele from each pure parent.')],
@@ -208,8 +210,8 @@ C['b-gen-cross'] = {
     3: [N('Independent genes. Probability an F2 plant is dominant for both?', 9 / 16, '', '¾ × ¾ = <b>9/16</b>', .004),
         N('Of 320 F2 plants, how many should be dominant for gene 1 and recessive for gene 2?', 60, '', '¾ × ¼ = 3/16. 3/16 × 320 = <b>60</b>', .5),
         N('Probability an F2 plant is recessive for both?', 1 / 16, '', '¼ × ¼ = <b>1/16</b>', .002)],
-    4: [M('A testcross gives 420 and 410 of the parental types, 85 and 85 of the mixed types. The genes are', 'linked, on the same chromosome', ['on different chromosomes', 'the same gene', 'both on the X'], 'Unlinked genes would give about 250 of each.'),
-        M('An F2 of 1,000 comes out 562 : 188 : 187 : 63. The genes are', 'assorting independently', ['completely linked', 'linked, 37 cM apart', 'linked, 6 cM apart'], 'That is 9 : 3 : 3 : 1 exactly.')],
+    4: [M('A testcross gives 420, 410, 90, 90. The genes are', 'The genes are linked, on the same chromosome', ['The genes are on different chromosomes', 'They are the same gene', 'Both genes are on the X'], 'Unlinked genes would give about 250 of each.'),
+        M('An F2 of 1,000 comes out 562 : 188 : 187 : 63. The genes are', 'The genes are inherited independently', ['The genes are completely linked', 'The genes are linked, 37 cM apart', 'The genes are linked, 6 cM apart'], 'That is 9 : 3 : 3 : 1 exactly.')],
     5: [N('800 testcross offspring, 52 and 48 are recombinant. Distance in cM?', 12.5, 'cM', '100 ÷ 800 × 100 = <b>12.5 cM</b>', .1),
         N('Classes: 455, 461, 39, 45. Distance in cM?', 8.4, 'cM', 'Total 1,000. Small classes 39 + 45 = 84. <b>8.4 cM</b>', .1)],
     6: [M('Which are the double crossovers?', 'A b C and a B c', ['A B C and a b c', 'A b c and a B C', 'A B c and a b C'], 'Smallest two classes: 7 and 5.', T3),
@@ -228,7 +230,7 @@ C['b-gen-cross'] = {
         N('(f) Now use the three-gene table. Distance between d and f in cM?', 9, 'cM', 'd is in the middle. Singles D E f and d e F, 38 + 42. Plus doubles 10. 90 ÷ 1,000 × 100 = <b>9 cM</b>', .1, T4)]},
 }
 
-OP = table(['Strain', 'No lactose', 'Lactose'], [['Normal', 5, 100], ['1', 100, 100], ['2', 0, 0], ['3', 5, 5]]) + '<p>β-galactosidase activity. No glucose present.</p>'
+OP = table(['Strain', 'No lactose', 'Lactose'], [['Normal', 5, 100], ['1', 100, 100], ['2', 0, 0], ['3', 5, 5]]) + '<p>β-galactosidase made by E. coli with and without lactose. Strains 1 to 3 are mutants. There is no glucose.</p>'
 TRP = table(['Strain', 'No tryptophan', 'Tryptophan'], [['Normal', 100, 5], ['4', 100, 100]]) + '<p>Activity of a tryptophan-making enzyme.</p>'
 ARA = table(['Strain', 'No arabinose', 'Arabinose'], [['Normal', 2, 100], ['5', 2, 2]]) + '<p>Activity of an arabinose-breaking enzyme. Strain 5 has no AraC protein, and shows a low basal level.</p>'
 C['b-gen-operon'] = {
@@ -241,7 +243,7 @@ C['b-gen-operon'] = {
     5: [M('Cells have glucose and lactose. Which is used first?', 'Glucose', ['Lactose', 'Both together', 'Neither'], 'lac stays low while glucose is there.'),
         M('What switches lac on when the glucose runs out?', 'cAMP rises, and CAP with cAMP binds and helps RNA polymerase', ['cAMP falls, and CAP lets go', 'The repressor binds glucose', 'Lactose binds CAP'], 'Lactose must also be there to take the repressor off.'),
         M('Growth stops for a few minutes between the two sugars. Why?', 'The cells are making the enzymes to use lactose', ['The cells are dying', 'The lactose has run out', 'The DNA is replicating'], 'Transcribing and translating the lac genes takes time.')],
-    6: [M('What does tryptophan do to the trp operon?', 'Binds the repressor, which can then bind the operator: off', ['Binds the repressor, which then lets go: on', 'Binds RNA polymerase: on', 'Nothing'], 'The cell stops making what it already has.', TRP),
+    6: [M('What does tryptophan do to the trp operon?', 'Tryptophan binds the repressor, which then sits on the operator, so the genes go off', ['Tryptophan binds the repressor, which then lets go, so the genes go on', 'Tryptophan binds RNA polymerase, so the genes go on', 'Nothing changes'], 'The cell stops making what it already has.', TRP),
         M('What could explain strain 4?', 'The repressor cannot bind the operator', ['The promoter is broken', 'The enzyme gene is deleted', 'The repressor binds without tryptophan'], 'Always on, so the block is never applied.', TRP)],
     7: [M('What does AraC do when arabinose is present?', 'Activates transcription', ['Represses transcription', 'Breaks down arabinose', 'Nothing'], 'One protein, both jobs.', ARA),
         M('Why can strain 5 not be switched on?', 'There is no AraC to activate transcription', ['The repressor is stuck on', 'Arabinose cannot be made', 'Glucose is present'], 'Losing an activator gives always low. Losing a repressor gives always high.', ARA)],
@@ -510,9 +512,16 @@ if set(C) != set(cards):
     raise SystemExit(f'cards without drills {set(cards) - set(C)}, drills without cards {set(C) - set(cards)}')
 
 
+left, whys = dict(STEMS), dict(WHYS)
+
+
 def finish(q, qid):
     q = {k: v for k, v in q.items() if v not in (None, '')}
     q['id'] = qid
+    q['q'] = left.pop(qid, q['q'])
+    q['why'] = whys.pop(qid, q.get('why', ''))
+    if not q['why']:
+        del q['why']
     if q['t'] == 'mcq':
         o = [q.pop('right')] + q.pop('wrong')
         assert len(set(o)) == len(o), qid
@@ -537,6 +546,8 @@ for cid, card in cards.items():
         groups.append({'key': '1', 'points': card['points'], 'qs': [finish(q, f'{cid}.1.{n}') for n, q in enumerate(src, 1)]})
     total += sum(len(x['qs']) for x in groups)
     out[cid] = {'title': card['title'], 'exam': card['exam'], 'steps': bool(card['method']), 'try': card['try'], 'words': card.get('words'), 'groups': groups}
+if left or whys:
+    raise SystemExit(f'wording for questions that do not exist: {list(left) + list(whys)}')
 json.dump(out, open(D('drills.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 # how many each step holds, for the counts on the tracker
 for e in prep['exams']:

@@ -142,7 +142,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "A buffer has 100 mM A⁻ and 100 mM HA. HCl is added to 20 mM. What is the new [A⁻]?",
+      "q": "A buffer contains 100 mM A⁻ (the salt) and 100 mM HA (the acid). You add HCl so that its final concentration is 20 mM. What is the new concentration of A⁻?",
       "value": 80,
       "unit": "mM",
       "why": "H⁺ turns A⁻ into HA: 100 − 20 = <b>80 mM</b>. HA becomes 120 mM.",
@@ -151,7 +151,7 @@
      },
      {
       "t": "num",
-      "q": "A buffer has 60 mM HA and 90 mM A⁻. NaOH is added to 15 mM. What is the new [HA]?",
+      "q": "A buffer contains 60 mM HA (the acid) and 90 mM A⁻ (the salt). You add NaOH so that its final concentration is 15 mM. What is the new concentration of HA?",
       "value": 45,
       "unit": "mM",
       "why": "OH⁻ takes H⁺ from HA: 60 − 15 = <b>45 mM</b>. A⁻ becomes 105 mM.",
@@ -160,7 +160,7 @@
      },
      {
       "t": "mcq",
-      "q": "NaOH is added to a buffer. What happens?",
+      "q": "NaOH is added to a buffer made of HA and A⁻. What happens to the amounts of each?",
       "why": "OH⁻ + HA → H₂O + A⁻. The pKa never changes.",
       "id": "b-chem-buffer.4.3",
       "options": [
@@ -354,7 +354,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "A + B ⇌ C starts with 10 mM A, 10 mM B and no C. At equilibrium [C] = 4 mM. What is [A]?",
+      "q": "For A + B ⇌ C, you start with 10 mM A, 10 mM B and no C. At equilibrium there is 4 mM C. What is the concentration of A at equilibrium?",
       "value": 6,
       "unit": "mM",
       "why": "Each C made uses one A: 10 − 4 = <b>6 mM</b>",
@@ -363,7 +363,7 @@
      },
      {
       "t": "num",
-      "q": "A ⇌ B, K = 4. You start with 100 mM A and no B. What is [B] at equilibrium?",
+      "q": "For A ⇌ B, K = 4. You start with 100 mM A and no B. What is the concentration of B at equilibrium?",
       "value": 80,
       "unit": "mM",
       "why": "B = x, A = 100 − x. x ÷ (100 − x) = 4, so x = 400 − 4x, x = <b>80 mM</b>",
@@ -372,7 +372,7 @@
      },
      {
       "t": "num",
-      "q": "A + B ⇌ C, K = 50 M⁻¹. A and B started equal. At equilibrium [C] = 20 mM. What was the starting [A]?",
+      "q": "For A + B ⇌ C, K = 50 M⁻¹. You start with equal amounts of A and B, and no C. At equilibrium there is 20 mM C. What was the starting concentration of A?",
       "value": 40,
       "unit": "mM",
       "why": "[A]² = [C] ÷ K = 0.020 ÷ 50 = 0.0004, so [A] = 0.020 M = 20 mM at equilibrium. Start = 20 + 20 = <b>40 mM</b>",
@@ -391,7 +391,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "K = 0.02. What does that tell you?",
+      "q": "A reaction has K = 0.02. What does that tell you?",
       "why": "K below 1: ln K is negative, so −RT ln K is positive. K says nothing about speed.",
       "id": "b-chem-thermo.3.1",
       "options": [
@@ -404,7 +404,7 @@
      },
      {
       "t": "mcq",
-      "q": "What is ΔG° when K = 1?",
+      "q": "A reaction has K = 1. What is its ΔG°?",
       "why": "ln 1 = 0.",
       "id": "b-chem-thermo.3.2",
       "options": [
@@ -436,7 +436,7 @@
      },
      {
       "t": "num",
-      "q": "K = 25 at 25 °C. Calculate ΔG° in kJ mol⁻¹.",
+      "q": "A reaction has K = 25 at 25 °C. Calculate ΔG° in kJ mol⁻¹. R = 8.314 J mol⁻¹ K⁻¹.",
       "value": -7.974996615170357,
       "unit": "kJ mol⁻¹",
       "why": "−8.314 × 298 × ln 25 = −8.314 × 298 × 3.219 = −7975 J = <b>−7.97 kJ mol⁻¹</b>",
@@ -445,7 +445,7 @@
      },
      {
       "t": "num",
-      "q": "K = 0.002 at 37 °C. Calculate ΔG° in kJ mol⁻¹.",
+      "q": "A reaction has K = 0.002 at 37 °C. Calculate ΔG° in kJ mol⁻¹. R = 8.314 J mol⁻¹ K⁻¹.",
       "value": 16.01715803638745,
       "unit": "kJ mol⁻¹",
       "why": "−8.314 × 310 × ln 0.002 = −8.314 × 310 × (−6.215) = <b>+16.02 kJ mol⁻¹</b>",
@@ -492,7 +492,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "ΔH = −24 kJ mol⁻¹. The reaction is",
+      "q": "A reaction has ΔH = −24 kJ mol⁻¹. What kind of reaction is it?",
       "why": "Negative ΔH gives out heat.",
       "id": "b-chem-thermo.6.1",
       "options": [
@@ -505,7 +505,7 @@
      },
      {
       "t": "mcq",
-      "q": "A reaction makes its beaker go cold. What is it, and what is the sign of ΔH?",
+      "q": "A reaction makes the beaker it is in go cold. What kind of reaction is it, and what is the sign of ΔH?",
       "why": "It takes heat in from the surroundings.",
       "id": "b-chem-thermo.6.2",
       "options": [
@@ -636,7 +636,7 @@
      },
      {
       "t": "num",
-      "q": "And methanal, CH₂O?",
+      "q": "How many valence electrons in total does methanal, CH₂O, have?",
       "value": 12,
       "why": "C 4 + O 6 + two H = <b>12</b>",
       "tol": 0.1,
@@ -675,7 +675,7 @@
      },
      {
       "t": "num",
-      "q": "How many lone pairs are there in ethanol?",
+      "q": "How many lone pairs are there in ethanol, CH₃CH₂OH?",
       "value": 2,
       "why": "Both on the O: <b>2</b>",
       "tol": 0.1,
@@ -714,7 +714,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which molecule has no H it can donate to a hydrogen bond?",
+      "q": "To give a hydrogen bond, a molecule needs a suitable H. Which of these has none?",
       "why": "Every H is on carbon. Its O can still accept one.",
       "id": "b-chem-lewis.3.2",
       "options": [
@@ -737,7 +737,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "A hydrogen bond between methanol and water runs between",
+      "q": "Methanol (CH₃OH) gives a hydrogen bond to a water molecule. What does the bond run between?",
       "why": "δ+ H to a lone pair, drawn dashed.",
       "id": "b-chem-lewis.4.1",
       "options": [
@@ -750,7 +750,7 @@
      },
      {
       "t": "self",
-      "q": "Draw a hydrogen bond between methylamine and water, with methylamine donating.",
+      "q": "Draw a hydrogen bond between methylamine (CH₃NH₂) and water, using an H that belongs to the methylamine.",
       "why": "CH₃–N(H)–H · · · · :OH₂. Dashed line from an H on the N to a lone pair on water's O. Lone pairs shown (1 on N, 2 on O). δ+ on the H, δ− on the O.",
       "id": "b-chem-lewis.4.2"
      }
@@ -815,7 +815,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "Oxidation number of carbon in CH₄?",
+      "q": "What is the oxidation number of carbon in methane, CH₄?",
       "value": -4,
       "why": "C is more electronegative than H, so it takes all 8: 4 − 8 = <b>−4</b>",
       "tol": 0.1,
@@ -823,7 +823,7 @@
      },
      {
       "t": "num",
-      "q": "Oxidation number of carbon in CO₂?",
+      "q": "What is the oxidation number of carbon in carbon dioxide, CO₂?",
       "value": 4,
       "why": "O takes everything: 4 − 0 = <b>+4</b>",
       "tol": 0.1,
@@ -831,7 +831,7 @@
      },
      {
       "t": "num",
-      "q": "Oxidation number of carbon in CH₂Cl₂?",
+      "q": "What is the oxidation number of carbon in dichloromethane, CH₂Cl₂?",
       "value": 0,
       "why": "It wins 2 H bonds (−2) and loses 2 Cl bonds (+2): <b>0</b>",
       "tol": 0.1,
@@ -839,7 +839,7 @@
      },
      {
       "t": "num",
-      "q": "Oxidation number of nitrogen in NH₃?",
+      "q": "What is the oxidation number of nitrogen in ammonia, NH₃?",
       "value": -3,
       "why": "It wins three N–H bonds: <b>−3</b>",
       "tol": 0.1,
@@ -945,7 +945,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Pyruvate/lactate and NAD⁺/NADH are mixed. Which runs as the reduction?",
+      "q": "Pyruvate, lactate, NAD⁺ and NADH are mixed. Using the table, which half-reaction runs as the reduction (gains the electrons)?",
       "why": "−0.19 is more positive than −0.32.",
       "ctx": "<table><tr><th>Half-reaction</th><th>E°′ (V)</th></tr><tr><td>O₂ + 4H⁺ + 4e⁻ → 2H₂O</td><td>+0.82</td></tr><tr><td>cytochrome c (Fe³⁺) + e⁻ → cytochrome c (Fe²⁺)</td><td>+0.25</td></tr><tr><td>fumarate + 2H⁺ + 2e⁻ → succinate</td><td>+0.03</td></tr><tr><td>oxaloacetate + 2H⁺ + 2e⁻ → malate</td><td>−0.17</td></tr><tr><td>pyruvate + 2H⁺ + 2e⁻ → lactate</td><td>−0.19</td></tr><tr><td>NAD⁺ + H⁺ + 2e⁻ → NADH</td><td>−0.32</td></tr></table>",
       "id": "b-chem-redox.1.1",
@@ -959,7 +959,7 @@
      },
      {
       "t": "mcq",
-      "q": "Cytochrome c and fumarate. Which gets reduced?",
+      "q": "Cytochrome c (Fe³⁺ and Fe²⁺) is mixed with fumarate and succinate. Using the table, which one gains the electrons?",
       "why": "+0.25 beats +0.03.",
       "ctx": "<table><tr><th>Half-reaction</th><th>E°′ (V)</th></tr><tr><td>O₂ + 4H⁺ + 4e⁻ → 2H₂O</td><td>+0.82</td></tr><tr><td>cytochrome c (Fe³⁺) + e⁻ → cytochrome c (Fe²⁺)</td><td>+0.25</td></tr><tr><td>fumarate + 2H⁺ + 2e⁻ → succinate</td><td>+0.03</td></tr><tr><td>oxaloacetate + 2H⁺ + 2e⁻ → malate</td><td>−0.17</td></tr><tr><td>pyruvate + 2H⁺ + 2e⁻ → lactate</td><td>−0.19</td></tr><tr><td>NAD⁺ + H⁺ + 2e⁻ → NADH</td><td>−0.32</td></tr></table>",
       "id": "b-chem-redox.1.2",
@@ -983,7 +983,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Write the NAD⁺ half-reaction as an oxidation.",
+      "q": "NADH is going to give its electrons away. Write the NAD⁺ half-reaction from the table the way round it actually runs.",
       "why": "Reverse the whole thing. Oxidation loses electrons, so they are on the right.",
       "ctx": "<table><tr><th>Half-reaction</th><th>E°′ (V)</th></tr><tr><td>O₂ + 4H⁺ + 4e⁻ → 2H₂O</td><td>+0.82</td></tr><tr><td>cytochrome c (Fe³⁺) + e⁻ → cytochrome c (Fe²⁺)</td><td>+0.25</td></tr><tr><td>fumarate + 2H⁺ + 2e⁻ → succinate</td><td>+0.03</td></tr><tr><td>oxaloacetate + 2H⁺ + 2e⁻ → malate</td><td>−0.17</td></tr><tr><td>pyruvate + 2H⁺ + 2e⁻ → lactate</td><td>−0.19</td></tr><tr><td>NAD⁺ + H⁺ + 2e⁻ → NADH</td><td>−0.32</td></tr></table>",
       "id": "b-chem-redox.2.1",
@@ -1007,7 +1007,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "How many cytochrome c are reduced by one NADH?",
+      "q": "NADH passes its electrons to cytochrome c. Using the table, how many cytochrome c does one NADH reduce?",
       "value": 2,
       "why": "NADH gives 2 electrons, each cytochrome c takes 1: <b>2</b>",
       "tol": 0.1,
@@ -1016,7 +1016,7 @@
      },
      {
       "t": "mcq",
-      "q": "You double the cytochrome c half-reaction to balance electrons. Its E°′ becomes",
+      "q": "To balance the electrons, you multiply the cytochrome c half-reaction by 2. What does its E°′ become?",
       "why": "E° is a potential, not an amount. Never multiply it.",
       "ctx": "<table><tr><th>Half-reaction</th><th>E°′ (V)</th></tr><tr><td>O₂ + 4H⁺ + 4e⁻ → 2H₂O</td><td>+0.82</td></tr><tr><td>cytochrome c (Fe³⁺) + e⁻ → cytochrome c (Fe²⁺)</td><td>+0.25</td></tr><tr><td>fumarate + 2H⁺ + 2e⁻ → succinate</td><td>+0.03</td></tr><tr><td>oxaloacetate + 2H⁺ + 2e⁻ → malate</td><td>−0.17</td></tr><tr><td>pyruvate + 2H⁺ + 2e⁻ → lactate</td><td>−0.19</td></tr><tr><td>NAD⁺ + H⁺ + 2e⁻ → NADH</td><td>−0.32</td></tr></table>",
       "id": "b-chem-redox.3.2",
@@ -1040,7 +1040,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "NADH reduces pyruvate. What is ΔE°′?",
+      "q": "NADH gives its electrons to pyruvate, making NAD⁺ and lactate. Using the table, what is the overall ΔE°′?",
       "value": 0.13,
       "unit": "V",
       "why": "−0.19 − (−0.32) = <b>+0.13 V</b>",
@@ -1050,7 +1050,7 @@
      },
      {
       "t": "num",
-      "q": "NADH reduces O₂. What is ΔE°′?",
+      "q": "NADH gives its electrons to O₂, making NAD⁺ and water. Using the table, what is the overall ΔE°′?",
       "value": 1.14,
       "unit": "V",
       "why": "0.82 − (−0.32) = <b>+1.14 V</b>",
@@ -1060,7 +1060,7 @@
      },
      {
       "t": "num",
-      "q": "Succinate reduces cytochrome c. What is ΔE°′?",
+      "q": "Succinate gives its electrons to cytochrome c, making fumarate. Using the table, what is the overall ΔE°′?",
       "value": 0.22,
       "unit": "V",
       "why": "0.25 − 0.03 = <b>+0.22 V</b>",
@@ -1145,7 +1145,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "A = 0.42, ε = 6,220 M⁻¹ cm⁻¹, l = 1 cm. What is the concentration in µM?",
+      "q": "A solution has an absorbance of 0.42 in a 1 cm cuvette. Its ε is 6,220 M⁻¹ cm⁻¹. What is its concentration in µM?",
       "value": 67.52411575562701,
       "unit": "µM",
       "why": "0.42 ÷ 6,220 = 6.75 × 10⁻⁵ M = <b>67.5 µM</b>",
@@ -1154,7 +1154,7 @@
      },
      {
       "t": "num",
-      "q": "A protein with ε = 43,800 M⁻¹ cm⁻¹ reads 0.55 in a 1 cm cuvette. Concentration in µM?",
+      "q": "A protein solution has an absorbance of 0.55 in a 1 cm cuvette. The protein's ε is 43,800 M⁻¹ cm⁻¹. What is its concentration in µM?",
       "value": 12.557077625570777,
       "unit": "µM",
       "why": "0.55 ÷ 43,800 = <b>12.6 µM</b>",
@@ -1163,7 +1163,7 @@
      },
      {
       "t": "num",
-      "q": "What absorbance does 25 µM of something with ε = 12,000 M⁻¹ cm⁻¹ give in 1 cm?",
+      "q": "A molecule has ε = 12,000 M⁻¹ cm⁻¹. What absorbance would a 25 µM solution of it give in a 1 cm cuvette?",
       "value": 0.3,
       "why": "12,000 × 25 × 10⁻⁶ × 1 = <b>0.30</b>",
       "tol": 0.0045,
@@ -1181,7 +1181,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "A sample reads 0.60 in a 1 cm cuvette. What does it read in a 0.5 cm one?",
+      "q": "A solution has an absorbance of 0.60 in a 1 cm cuvette. What would the same solution read in a 0.5 cm cuvette?",
       "value": 0.3,
       "why": "Half the path, half the absorbance: <b>0.30</b>",
       "tol": 0.0045,
@@ -1189,7 +1189,7 @@
      },
      {
       "t": "num",
-      "q": "A sample reads 0.24 in a 0.2 cm cuvette. What would it read in 1 cm?",
+      "q": "A solution has an absorbance of 0.24 in a 0.2 cm cuvette. What would the same solution read in a 1 cm cuvette?",
       "value": 1.2,
       "why": "Five times the path: 0.24 × 5 = <b>1.2</b>",
       "tol": 0.018,
@@ -1207,7 +1207,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "A sample reads 2.3. What next?",
+      "q": "You need the concentration of a protein solution, but its absorbance reads 2.3. What should you do?",
       "why": "At high absorbance almost no light gets through, so the reading is no longer proportional to concentration.",
       "id": "b-chem-beer.3.1",
       "options": [
@@ -1220,7 +1220,7 @@
      },
      {
       "t": "num",
-      "q": "A sample is diluted 10-fold and reads 0.34. ε = 11,000 M⁻¹ cm⁻¹, l = 1 cm. What was the original concentration in µM?",
+      "q": "A protein solution is diluted 10 times, and the diluted sample has an absorbance of 0.34 in a 1 cm cuvette. ε = 11,000 M⁻¹ cm⁻¹. What was the concentration before it was diluted, in µM?",
       "value": 309.09090909090907,
       "unit": "µM",
       "why": "0.34 ÷ 11,000 = 30.9 µM in the cuvette. × 10 = <b>309 µM</b>",
@@ -1328,7 +1328,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "A diagram has three peaks. How many intermediates are there?",
+      "q": "A reaction coordinate diagram has three peaks between the reactants and the products. How many intermediates are there?",
       "value": 2,
       "why": "The dips between the peaks: <b>2</b>. Reactants and products do not count.",
       "tol": 0.1,
@@ -1336,7 +1336,7 @@
      },
      {
       "t": "mcq",
-      "q": "What is at the top of a peak?",
+      "q": "On a reaction coordinate diagram, what is at the top of a peak?",
       "why": "It cannot be isolated. An intermediate, in a dip, can sometimes be.",
       "id": "b-chem-coord.2.2",
       "options": [
@@ -1359,7 +1359,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Three steps climb 40, 65 and 30 kJ mol⁻¹. Which limits the rate?",
+      "q": "A reaction has three steps. The climbs in energy for them are 40, 65 and 30 kJ mol⁻¹, in that order. Which step limits the overall rate?",
       "why": "Biggest climb, slowest step.",
       "id": "b-chem-coord.3.1",
       "options": [
@@ -1372,7 +1372,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which step here limits the rate?",
+      "q": "In this diagram R is the reactants, P is the products and the numbered points are the peaks and dips. Which step limits the overall rate?",
       "why": "Climbs: R to 1 is 50, 2 to 3 is 70, 4 to 5 is 35. Measure from the dip before, not from R.",
       "ctx": "<svg viewBox=\"0 0 570 240\" role=\"img\" aria-label=\"Reaction coordinate diagram\"><path d=\"M40,170.0 L60,170.0 C98,170.0 97,100.0 135,100.0 C173,100.0 172,142.0 210,142.0 C248,142.0 247,44.000000000000014 285,44.000000000000014 C323,44.000000000000014 322,184.0 360,184.0 C398,184.0 397,135.0 435,135.0 C473,135.0 472,212.0 510,212.0 L530,212.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><g fill=\"currentColor\" font-size=\"13\"><text x=\"60\" y=\"188.0\" text-anchor=\"middle\">R (0)</text><text x=\"135\" y=\"92.0\" text-anchor=\"middle\">1 (50)</text><text x=\"210\" y=\"160.0\" text-anchor=\"middle\">2 (20)</text><text x=\"285\" y=\"36.000000000000014\" text-anchor=\"middle\">3 (90)</text><text x=\"360\" y=\"202.0\" text-anchor=\"middle\">4 (−10)</text><text x=\"435\" y=\"127.0\" text-anchor=\"middle\">5 (25)</text><text x=\"510\" y=\"230.0\" text-anchor=\"middle\">P (−30)</text></g></svg><p>Energies in kJ mol⁻¹ are in brackets.</p>",
       "id": "b-chem-coord.3.2",
@@ -1396,14 +1396,14 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Products sit below reactants. The reaction",
+      "q": "On a reaction coordinate diagram, the products are lower than the reactants. What does that tell you?",
       "why": "How fast depends on the peaks, not on the products.",
       "id": "b-chem-coord.4.1",
       "options": [
-       "has no activation energy",
-       "releases energy overall",
-       "takes in energy overall",
-       "is fast"
+       "The reaction has no activation energy",
+       "The reaction releases energy overall",
+       "The reaction takes in energy overall",
+       "The reaction is fast"
       ],
       "answer": 1
      }
@@ -1487,7 +1487,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Balance: Al + Fe₂O₃ → Al₂O₃ + Fe. The coefficients in order are",
+      "q": "Balance this equation: Al + Fe₂O₃ → Al₂O₃ + Fe. What are the four numbers in front, left to right?",
       "why": "Al 2 = 2, Fe 2 = 2, O 3 = 3.",
       "id": "chem-reactions.1.1",
       "options": [
@@ -1500,7 +1500,7 @@
      },
      {
       "t": "num",
-      "q": "KOH neutralises H₂SO₄. How many KOH per H₂SO₄?",
+      "q": "KOH and H₂SO₄ react completely to give K₂SO₄ and water. How many KOH are needed for each H₂SO₄?",
       "value": 2,
       "why": "2KOH + H₂SO₄ → K₂SO₄ + 2H₂O",
       "tol": 0.1,
@@ -1521,7 +1521,7 @@
      },
      {
       "t": "mcq",
-      "q": "Ethyl acetate + water → ethanoic acid + ethanol is",
+      "q": "Ethyl ethanoate (an ester) reacts with water to give ethanoic acid and ethanol. What type of reaction is this?",
       "why": "Water breaks the ester. The reverse is condensation (esterification).",
       "id": "chem-reactions.1.4",
       "options": [
@@ -1567,7 +1567,7 @@
      },
      {
       "t": "num",
-      "q": "[H₃O⁺] = 2.5 × 10⁻⁴ M. What is the pH?",
+      "q": "A solution has [H₃O⁺] = 2.5 × 10⁻⁴ M. What is its pH?",
       "value": 3.6020599913279625,
       "why": "−log(2.5 × 10⁻⁴) = <b>3.60</b>",
       "tol": 0.02,
@@ -1575,7 +1575,7 @@
      },
      {
       "t": "mcq",
-      "q": "A carboxylic acid drug has pKa 4.5. In the stomach at pH 2 it is mostly",
+      "q": "A drug has a COOH group with a pKa of 4.5. What form is it mostly in inside the stomach, at pH 2?",
       "why": "pH below pKa: protonated. A protonated acid is neutral.",
       "id": "chem-acids.1.3",
       "options": [
@@ -1588,7 +1588,7 @@
      },
      {
       "t": "mcq",
-      "q": "An amine drug has pKa 8.5 for its conjugate acid. At pH 2 it is mostly",
+      "q": "A drug has an amine group. Its protonated form (NH⁺) has a pKa of 8.5. What form is it mostly in inside the stomach, at pH 2?",
       "why": "pH below pKa: protonated. A protonated amine is charged.",
       "id": "chem-acids.1.4",
       "options": [
@@ -1620,7 +1620,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Which cannot hydrogen bond with another molecule of itself?",
+      "q": "Which of these molecules cannot hydrogen bond to another molecule of the same kind?",
       "why": "It has an F, but every H is on carbon, so nothing to donate.",
       "id": "chem-structure.1.1",
       "options": [
@@ -1678,7 +1678,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "For an endergonic change",
+      "q": "What is true of an endergonic change?",
       "why": "ΔG depends on both ΔH and ΔS.",
       "id": "chem-physical.1.1",
       "options": [
@@ -1704,7 +1704,7 @@
      },
      {
       "t": "num",
-      "q": "Above what temperature in °C would that protein unfold (ΔG = 0)?",
+      "q": "A protein folds with ΔH = −200 kJ mol⁻¹ and ΔS = −600 J mol⁻¹ K⁻¹. It starts to unfold at the temperature where ΔG = 0. What is that temperature in °C?",
       "value": 60.33333333333337,
       "unit": "°C",
       "why": "T = ΔH ÷ ΔS = 200 ÷ 0.600 = 333 K = <b>60 °C</b>",
@@ -1789,7 +1789,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "ε of NADH at 340 nm is 6,220 M⁻¹ cm⁻¹. What absorbance does 50 µM give in 1 cm?",
+      "q": "NADH has ε = 6,220 M⁻¹ cm⁻¹ at 340 nm. What absorbance does a 50 µM solution give in a 1 cm cuvette?",
       "value": 0.311,
       "why": "6,220 × 50 × 10⁻⁶ = <b>0.31</b>",
       "tol": 0.006,
@@ -1810,7 +1810,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which has the longest wavelength?",
+      "q": "Which of these has the longest wavelength?",
       "id": "chem-spec1.1.3",
       "options": [
        "Green light",
@@ -1853,7 +1853,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which is least electronegative?",
+      "q": "Which of these elements is least electronegative?",
       "why": "Electronegativity rises across a period and falls down a group.",
       "id": "chem-bonding.1.2",
       "options": [
@@ -1866,7 +1866,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which pair would not form a covalent bond?",
+      "q": "Which pair of atoms would form an ionic bond rather than a covalent one?",
       "why": "Electrons transfer rather than share.",
       "id": "chem-bonding.1.3",
       "options": [
@@ -1898,7 +1898,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "You need a 0.4 M acetate buffer at pH 4.76 (pKa 4.76). What concentration of acetate ion does it have?",
+      "q": "You make an acetate buffer at pH 4.76. The total concentration, acetic acid plus acetate, is 0.4 M. The pKa is 4.76. What is the concentration of acetate?",
       "value": 0.2,
       "unit": "M",
       "why": "pH = pKa, so half and half: <b>0.2 M</b> of each.",
@@ -1907,7 +1907,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which acid makes the best buffer at pH 7.4?",
+      "q": "You want a buffer that works at pH 7.4. Which acid should you choose?",
       "why": "Buffers work within about 1 unit of the pKa.",
       "id": "chem-buffers.1.2",
       "options": [
@@ -1920,7 +1920,7 @@
      },
      {
       "t": "mcq",
-      "q": "You mix equal concentrations of acid and salt to make a pH 5.06 buffer from pKa 4.76. The volume of salt to acid is",
+      "q": "You have acetic acid and sodium acetate solutions of the same concentration. pKa = 4.76. In what ratio of volumes, acetate to acid, do you mix them to get pH 5.06?",
       "why": "5.06 − 4.76 = 0.30, and 10^0.30 = 2.",
       "id": "chem-buffers.1.3",
       "options": [
@@ -1952,7 +1952,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Which is the strongest reductant?",
+      "q": "Using the table, which of these is the strongest reductant (gives its electrons away most easily)?",
       "why": "Most negative E°′, reduced side of the arrow.",
       "ctx": "<table><tr><th>Half-reaction</th><th>E°′ (V)</th></tr><tr><td>O₂ + 4H⁺ + 4e⁻ → 2H₂O</td><td>+0.82</td></tr><tr><td>cytochrome c (Fe³⁺) + e⁻ → cytochrome c (Fe²⁺)</td><td>+0.25</td></tr><tr><td>fumarate + 2H⁺ + 2e⁻ → succinate</td><td>+0.03</td></tr><tr><td>oxaloacetate + 2H⁺ + 2e⁻ → malate</td><td>−0.17</td></tr><tr><td>pyruvate + 2H⁺ + 2e⁻ → lactate</td><td>−0.19</td></tr><tr><td>NAD⁺ + H⁺ + 2e⁻ → NADH</td><td>−0.32</td></tr></table>",
       "id": "chem-redox.1.1",
@@ -1966,7 +1966,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which is the strongest oxidant?",
+      "q": "Using the table, which of these is the strongest oxidant (takes electrons most strongly)?",
       "why": "Most positive E°′, oxidised side.",
       "ctx": "<table><tr><th>Half-reaction</th><th>E°′ (V)</th></tr><tr><td>O₂ + 4H⁺ + 4e⁻ → 2H₂O</td><td>+0.82</td></tr><tr><td>cytochrome c (Fe³⁺) + e⁻ → cytochrome c (Fe²⁺)</td><td>+0.25</td></tr><tr><td>fumarate + 2H⁺ + 2e⁻ → succinate</td><td>+0.03</td></tr><tr><td>oxaloacetate + 2H⁺ + 2e⁻ → malate</td><td>−0.17</td></tr><tr><td>pyruvate + 2H⁺ + 2e⁻ → lactate</td><td>−0.19</td></tr><tr><td>NAD⁺ + H⁺ + 2e⁻ → NADH</td><td>−0.32</td></tr></table>",
       "id": "chem-redox.1.2",
@@ -1980,7 +1980,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which is the weakest reductant?",
+      "q": "Using the table, which of these is the weakest reductant?",
       "why": "It is the reduced form of the strongest oxidant.",
       "ctx": "<table><tr><th>Half-reaction</th><th>E°′ (V)</th></tr><tr><td>O₂ + 4H⁺ + 4e⁻ → 2H₂O</td><td>+0.82</td></tr><tr><td>cytochrome c (Fe³⁺) + e⁻ → cytochrome c (Fe²⁺)</td><td>+0.25</td></tr><tr><td>fumarate + 2H⁺ + 2e⁻ → succinate</td><td>+0.03</td></tr><tr><td>oxaloacetate + 2H⁺ + 2e⁻ → malate</td><td>−0.17</td></tr><tr><td>pyruvate + 2H⁺ + 2e⁻ → lactate</td><td>−0.19</td></tr><tr><td>NAD⁺ + H⁺ + 2e⁻ → NADH</td><td>−0.32</td></tr></table>",
       "id": "chem-redox.1.3",
@@ -2013,7 +2013,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "What volume of 5 M NaCl makes 500 mL of 150 mM? Answer in mL.",
+      "q": "You have a 5 M NaCl stock. What volume of it do you need to make 500 mL of 150 mM NaCl? Answer in mL.",
       "value": 15,
       "unit": "mL",
       "why": "150 × 500 ÷ 5,000 = <b>15 mL</b>",
@@ -2022,7 +2022,7 @@
      },
      {
       "t": "num",
-      "q": "What volume of 10 µM stock makes 2 mL of 50 nM? Answer in µL.",
+      "q": "You have a 10 µM stock. What volume of it do you need to make 2 mL at 50 nM? Answer in µL.",
       "value": 10,
       "unit": "µL",
       "why": "50 nM × 2,000 µL ÷ 10,000 nM = <b>10 µL</b>",
@@ -2031,7 +2031,7 @@
      },
      {
       "t": "num",
-      "q": "2 mL of 0.6 M is made up to 30 mL. New concentration in mM?",
+      "q": "You take 2 mL of a 0.6 M solution and add water until the volume is 30 mL. What is the new concentration in mM?",
       "value": 40,
       "unit": "mM",
       "why": "600 × 2 ÷ 30 = <b>40 mM</b>",
@@ -2059,7 +2059,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Heating shifts an equilibrium towards products. The forward reaction is",
+      "q": "A reaction is at equilibrium. You heat it, and it makes more product. What does that say about the forward reaction?",
       "why": "Heat acts like a reactant. ΔH is positive.",
       "id": "chem-equilibria.1.1",
       "options": [
@@ -2072,7 +2072,7 @@
      },
      {
       "t": "mcq",
-      "q": "N₂ + 3H₂ ⇌ 2NH₃, ΔH negative. Which gives more NH₃?",
+      "q": "N₂ + 3H₂ ⇌ 2NH₃ has a negative ΔH. Which change gives more NH₃ at equilibrium?",
       "why": "Exothermic forward. A catalyst only gets there faster.",
       "id": "chem-equilibria.1.2",
       "options": [
@@ -2144,7 +2144,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Pure tall × pure dwarf gives all tall F1. Which allele is dominant?",
+      "q": "Pure-breeding tall pea plants are crossed with pure-breeding dwarf ones. All the F1 are tall. Which version is dominant?",
       "why": "Every F1 is a heterozygote, so what it shows is dominant.",
       "id": "b-gen-cross.1.1",
       "options": [
@@ -2157,7 +2157,7 @@
      },
      {
       "t": "mcq",
-      "q": "Pure red-eyed × pure purple-eyed flies give all red F1. Genotype of the F1?",
+      "q": "Pure-breeding red-eyed flies (pr⁺ pr⁺) are crossed with pure-breeding purple-eyed flies (pr pr). All the F1 have red eyes. Which versions of the gene does each F1 fly have?",
       "why": "One allele from each pure parent.",
       "id": "b-gen-cross.1.2",
       "options": [
@@ -2180,7 +2180,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "Tall is dominant. Of 480 F2 plants, how many should be dwarf?",
+      "q": "Pure-breeding tall pea plants are crossed with pure-breeding dwarf ones. All the F1 are tall. The F1 are then crossed with each other. There are 480 F2 plants. How many would you expect to be dwarf?",
       "value": 120,
       "why": "¼ × 480 = <b>120</b>",
       "tol": 0.5,
@@ -2188,7 +2188,7 @@
      },
      {
       "t": "num",
-      "q": "Of 640 F2 plants, how many should show the dominant trait?",
+      "q": "Pure-breeding tall pea plants are crossed with pure-breeding dwarf ones. All the F1 are tall. The F1 are then crossed with each other. There are 640 F2 plants. How many would you expect to be tall?",
       "value": 480,
       "why": "¾ × 640 = <b>480</b>",
       "tol": 0.5,
@@ -2206,25 +2206,25 @@
     "qs": [
      {
       "t": "num",
-      "q": "Independent genes. Probability an F2 plant is dominant for both?",
+      "q": "In peas, tall is dominant to dwarf and round seeds are dominant to wrinkled. The two genes are on different chromosomes. A pure tall, round plant is crossed with a pure dwarf, wrinkled one, and the F1 are crossed with each other. What is the probability that an F2 plant is tall with round seeds?",
       "value": 0.5625,
-      "why": "¾ × ¾ = <b>9/16</b>",
+      "why": "Each F1 plant has one dominant and one recessive version of each gene. For one gene, crossing two of those gives ¾ dominant and ¼ recessive, not 50:50. Tall = ¾. Round = ¾. Both together: ¾ × ¾ = <b>9/16</b>.",
       "tol": 0.004,
       "id": "b-gen-cross.3.1"
      },
      {
       "t": "num",
-      "q": "Of 320 F2 plants, how many should be dominant for gene 1 and recessive for gene 2?",
+      "q": "In peas, tall is dominant to dwarf and round seeds are dominant to wrinkled. The two genes are on different chromosomes. A pure tall, round plant is crossed with a pure dwarf, wrinkled one, and the F1 are crossed with each other. There are 320 F2 plants. How many would you expect to be tall with wrinkled seeds?",
       "value": 60,
-      "why": "¾ × ¼ = 3/16. 3/16 × 320 = <b>60</b>",
+      "why": "Tall is dominant, so ¾. Wrinkled is recessive, so ¼. ¾ × ¼ = 3/16. 3/16 × 320 = <b>60</b>.",
       "tol": 0.5,
       "id": "b-gen-cross.3.2"
      },
      {
       "t": "num",
-      "q": "Probability an F2 plant is recessive for both?",
+      "q": "In peas, tall is dominant to dwarf and round seeds are dominant to wrinkled. The two genes are on different chromosomes. A pure tall, round plant is crossed with a pure dwarf, wrinkled one, and the F1 are crossed with each other. What is the probability that an F2 plant is dwarf with wrinkled seeds?",
       "value": 0.0625,
-      "why": "¼ × ¼ = <b>1/16</b>",
+      "why": "Dwarf is recessive, so ¼. Wrinkled is recessive, so ¼. ¼ × ¼ = <b>1/16</b>.",
       "tol": 0.002,
       "id": "b-gen-cross.3.3"
      }
@@ -2240,27 +2240,27 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "A testcross gives 420 and 410 of the parental types, 85 and 85 of the mixed types. The genes are",
-      "why": "Unlinked genes would give about 250 of each.",
+      "q": "A fly with two versions of two genes is testcrossed (its partner has only recessive versions). Of 1,010 offspring, 420 look like one original parent, 410 look like the other, and the two new mixes number 90 each. If the genes were independent, all four groups would be about equal. What does this tell you?",
+      "why": "Independent genes would give about 250 in each group. The parent types are far more common than that, so the two genes are being inherited together.",
       "id": "b-gen-cross.4.1",
       "options": [
-       "on different chromosomes",
-       "the same gene",
-       "linked, on the same chromosome",
-       "both on the X"
+       "The genes are on different chromosomes",
+       "They are the same gene",
+       "The genes are linked, on the same chromosome",
+       "Both genes are on the X"
       ],
       "answer": 2
      },
      {
       "t": "mcq",
-      "q": "An F2 of 1,000 comes out 562 : 188 : 187 : 63. The genes are",
+      "q": "Two pure parents that differ in two genes are crossed, and the F1 are crossed with each other. The 1,000 F2 are: 562 dominant for both, 188 and 187 dominant for only one, and 63 recessive for both. What does this tell you?",
       "why": "That is 9 : 3 : 3 : 1 exactly.",
       "id": "b-gen-cross.4.2",
       "options": [
-       "linked, 6 cM apart",
-       "linked, 37 cM apart",
-       "assorting independently",
-       "completely linked"
+       "The genes are linked, 6 cM apart",
+       "The genes are linked, 37 cM apart",
+       "The genes are inherited independently",
+       "The genes are completely linked"
       ],
       "answer": 2
      }
@@ -2276,7 +2276,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "800 testcross offspring, 52 and 48 are recombinant. Distance in cM?",
+      "q": "A testcross for two linked genes gives 800 offspring. The two recombinant groups (new mixes) contain 52 and 48. How far apart are the genes, in cM?",
       "value": 12.5,
       "unit": "cM",
       "why": "100 ÷ 800 × 100 = <b>12.5 cM</b>",
@@ -2285,7 +2285,7 @@
      },
      {
       "t": "num",
-      "q": "Classes: 455, 461, 39, 45. Distance in cM?",
+      "q": "A testcross for two linked genes gives four groups of offspring: 455, 461, 39 and 45. How far apart are the genes, in cM?",
       "value": 8.4,
       "unit": "cM",
       "why": "Total 1,000. Small classes 39 + 45 = 84. <b>8.4 cM</b>",
@@ -2304,9 +2304,9 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Which are the double crossovers?",
+      "q": "Which two groups in this table are the double crossovers?",
       "why": "Smallest two classes: 7 and 5.",
-      "ctx": "<p>A triple heterozygote is testcrossed. 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>A B C</td><td>370</td></tr><tr><td>a b c</td><td>380</td></tr><tr><td>A b c</td><td>90</td></tr><tr><td>a B C</td><td>80</td></tr><tr><td>A B c</td><td>35</td></tr><tr><td>a b C</td><td>33</td></tr><tr><td>A b C</td><td>7</td></tr><tr><td>a B c</td><td>5</td></tr></table>",
+      "ctx": "<p>One parent has both versions of three genes: A and a, B and b, C and c. The other has only the recessive versions, a b c. These are their 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>A B C</td><td>370</td></tr><tr><td>a b c</td><td>380</td></tr><tr><td>A b c</td><td>90</td></tr><tr><td>a B C</td><td>80</td></tr><tr><td>A B c</td><td>35</td></tr><tr><td>a b C</td><td>33</td></tr><tr><td>A b C</td><td>7</td></tr><tr><td>a B c</td><td>5</td></tr></table>",
       "id": "b-gen-cross.6.1",
       "options": [
        "A b C and a B c",
@@ -2318,9 +2318,9 @@
      },
      {
       "t": "mcq",
-      "q": "Which are the parental types?",
+      "q": "Which two groups in this table are the parental types?",
       "why": "Biggest two classes.",
-      "ctx": "<p>A second testcross, genes d, e and f. 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>D E F</td><td>400</td></tr><tr><td>d e f</td><td>390</td></tr><tr><td>d E f</td><td>62</td></tr><tr><td>D e F</td><td>58</td></tr><tr><td>D E f</td><td>38</td></tr><tr><td>d e F</td><td>42</td></tr><tr><td>d E F</td><td>4</td></tr><tr><td>D e f</td><td>6</td></tr></table>",
+      "ctx": "<p>One parent has both versions of three genes: D and d, E and e, F and f. The other has only the recessive versions, d e f. These are their 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>D E F</td><td>400</td></tr><tr><td>d e f</td><td>390</td></tr><tr><td>d E f</td><td>62</td></tr><tr><td>D e F</td><td>58</td></tr><tr><td>D E f</td><td>38</td></tr><tr><td>d e F</td><td>42</td></tr><tr><td>d E F</td><td>4</td></tr><tr><td>D e f</td><td>6</td></tr></table>",
       "id": "b-gen-cross.6.2",
       "options": [
        "d E f and D e F",
@@ -2342,9 +2342,9 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Which gene is in the middle?",
+      "q": "Use the table to find which of the three genes is in the middle.",
       "why": "Parental A B C against double crossover A b C: only b has swapped.",
-      "ctx": "<p>A triple heterozygote is testcrossed. 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>A B C</td><td>370</td></tr><tr><td>a b c</td><td>380</td></tr><tr><td>A b c</td><td>90</td></tr><tr><td>a B C</td><td>80</td></tr><tr><td>A B c</td><td>35</td></tr><tr><td>a b C</td><td>33</td></tr><tr><td>A b C</td><td>7</td></tr><tr><td>a B c</td><td>5</td></tr></table>",
+      "ctx": "<p>One parent has both versions of three genes: A and a, B and b, C and c. The other has only the recessive versions, a b c. These are their 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>A B C</td><td>370</td></tr><tr><td>a b c</td><td>380</td></tr><tr><td>A b c</td><td>90</td></tr><tr><td>a B C</td><td>80</td></tr><tr><td>A B c</td><td>35</td></tr><tr><td>a b C</td><td>33</td></tr><tr><td>A b C</td><td>7</td></tr><tr><td>a B c</td><td>5</td></tr></table>",
       "id": "b-gen-cross.7.1",
       "options": [
        "c",
@@ -2356,9 +2356,9 @@
      },
      {
       "t": "mcq",
-      "q": "Which gene is in the middle?",
+      "q": "Use the table to find which of the three genes is in the middle. The order the letters are written in is not a clue.",
       "why": "Parental D E F against double crossover d E F: only d has swapped. The order written in the table means nothing.",
-      "ctx": "<p>A second testcross, genes d, e and f. 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>D E F</td><td>400</td></tr><tr><td>d e f</td><td>390</td></tr><tr><td>d E f</td><td>62</td></tr><tr><td>D e F</td><td>58</td></tr><tr><td>D E f</td><td>38</td></tr><tr><td>d e F</td><td>42</td></tr><tr><td>d E F</td><td>4</td></tr><tr><td>D e f</td><td>6</td></tr></table>",
+      "ctx": "<p>One parent has both versions of three genes: D and d, E and e, F and f. The other has only the recessive versions, d e f. These are their 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>D E F</td><td>400</td></tr><tr><td>d e f</td><td>390</td></tr><tr><td>d E f</td><td>62</td></tr><tr><td>D e F</td><td>58</td></tr><tr><td>D E f</td><td>38</td></tr><tr><td>d e F</td><td>42</td></tr><tr><td>d E F</td><td>4</td></tr><tr><td>D e f</td><td>6</td></tr></table>",
       "id": "b-gen-cross.7.2",
       "options": [
        "e",
@@ -2380,32 +2380,32 @@
     "qs": [
      {
       "t": "num",
-      "q": "Distance between a and b in cM?",
+      "q": "Gene b is in the middle, so the order is a – b – c. How far apart are a and b, in cM?",
       "value": 18.2,
       "unit": "cM",
       "why": "Singles between a and b: A b c and a B C, 90 + 80. Plus doubles 7 + 5. 182 ÷ 1,000 × 100 = <b>18.2 cM</b>",
       "tol": 0.1,
-      "ctx": "<p>A triple heterozygote is testcrossed. 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>A B C</td><td>370</td></tr><tr><td>a b c</td><td>380</td></tr><tr><td>A b c</td><td>90</td></tr><tr><td>a B C</td><td>80</td></tr><tr><td>A B c</td><td>35</td></tr><tr><td>a b C</td><td>33</td></tr><tr><td>A b C</td><td>7</td></tr><tr><td>a B c</td><td>5</td></tr></table>",
+      "ctx": "<p>One parent has both versions of three genes: A and a, B and b, C and c. The other has only the recessive versions, a b c. These are their 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>A B C</td><td>370</td></tr><tr><td>a b c</td><td>380</td></tr><tr><td>A b c</td><td>90</td></tr><tr><td>a B C</td><td>80</td></tr><tr><td>A B c</td><td>35</td></tr><tr><td>a b C</td><td>33</td></tr><tr><td>A b C</td><td>7</td></tr><tr><td>a B c</td><td>5</td></tr></table>",
       "id": "b-gen-cross.8.1"
      },
      {
       "t": "num",
-      "q": "Distance between b and c in cM?",
+      "q": "Gene b is in the middle, so the order is a – b – c. How far apart are b and c, in cM?",
       "value": 8.0,
       "unit": "cM",
       "why": "Singles A B c and a b C, 35 + 33. Plus 12. 80 ÷ 1,000 × 100 = <b>8.0 cM</b>",
       "tol": 0.1,
-      "ctx": "<p>A triple heterozygote is testcrossed. 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>A B C</td><td>370</td></tr><tr><td>a b c</td><td>380</td></tr><tr><td>A b c</td><td>90</td></tr><tr><td>a B C</td><td>80</td></tr><tr><td>A B c</td><td>35</td></tr><tr><td>a b C</td><td>33</td></tr><tr><td>A b C</td><td>7</td></tr><tr><td>a B c</td><td>5</td></tr></table>",
+      "ctx": "<p>One parent has both versions of three genes: A and a, B and b, C and c. The other has only the recessive versions, a b c. These are their 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>A B C</td><td>370</td></tr><tr><td>a b c</td><td>380</td></tr><tr><td>A b c</td><td>90</td></tr><tr><td>a B C</td><td>80</td></tr><tr><td>A B c</td><td>35</td></tr><tr><td>a b C</td><td>33</td></tr><tr><td>A b C</td><td>7</td></tr><tr><td>a B c</td><td>5</td></tr></table>",
       "id": "b-gen-cross.8.2"
      },
      {
       "t": "num",
-      "q": "Order is e – d – f. Distance between e and d in cM?",
+      "q": "Gene d is in the middle, so the order is e – d – f. How far apart are e and d, in cM?",
       "value": 13,
       "unit": "cM",
       "why": "Singles d E f and D e F, 62 + 58. Plus doubles 4 + 6. 130 ÷ 1,000 × 100 = <b>13 cM</b>",
       "tol": 0.1,
-      "ctx": "<p>A second testcross, genes d, e and f. 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>D E F</td><td>400</td></tr><tr><td>d e f</td><td>390</td></tr><tr><td>d E f</td><td>62</td></tr><tr><td>D e F</td><td>58</td></tr><tr><td>D E f</td><td>38</td></tr><tr><td>d e F</td><td>42</td></tr><tr><td>d E F</td><td>4</td></tr><tr><td>D e f</td><td>6</td></tr></table>",
+      "ctx": "<p>One parent has both versions of three genes: D and d, E and e, F and f. The other has only the recessive versions, d e f. These are their 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>D E F</td><td>400</td></tr><tr><td>d e f</td><td>390</td></tr><tr><td>d E f</td><td>62</td></tr><tr><td>D e F</td><td>58</td></tr><tr><td>D E f</td><td>38</td></tr><tr><td>d e F</td><td>42</td></tr><tr><td>d E F</td><td>4</td></tr><tr><td>D e f</td><td>6</td></tr></table>",
       "id": "b-gen-cross.8.3"
      }
     ]
@@ -2434,7 +2434,7 @@
      },
      {
       "t": "num",
-      "q": "(b) F1 × F1. Probability an F2 fly is grey?",
+      "q": "(b) The F1 are crossed with each other. What is the probability that an F2 fly is grey?",
       "value": 0.75,
       "why": "<b>¾</b>",
       "tol": 0.004,
@@ -2442,7 +2442,7 @@
      },
      {
       "t": "num",
-      "q": "(c) Assuming independent assortment, probability of grey and short?",
+      "q": "(c) Assume the two genes are independent. What is the probability that an F2 fly is grey with short wings?",
       "value": 0.1875,
       "why": "¾ × ¼ = <b>3/16</b>",
       "tol": 0.003,
@@ -2450,7 +2450,7 @@
      },
      {
       "t": "mcq",
-      "q": "(d) F1 females are testcrossed to black, short males. Offspring: 412 grey long, 408 black short, 88 grey short, 92 black long. What does this show?",
+      "q": "(d) In a separate cross, F1 females are testcrossed to black, short-winged males. The 1,000 offspring are 412 grey long, 408 black short, 88 grey short and 92 black long. What does this show about the two genes?",
       "why": "Far more parental types than the 250 each expected.",
       "id": "b-gen-cross.full.4",
       "options": [
@@ -2463,7 +2463,7 @@
      },
      {
       "t": "num",
-      "q": "(e) Distance between the genes in cM?",
+      "q": "(e) Using the numbers in (d), how far apart are the two genes, in cM?",
       "value": 18,
       "unit": "cM",
       "why": "(88 + 92) ÷ 1,000 × 100 = <b>18 cM</b>",
@@ -2472,12 +2472,12 @@
      },
      {
       "t": "num",
-      "q": "(f) Now use the three-gene table. Distance between d and f in cM?",
+      "q": "(f) This is a different cross, with three genes, and d is in the middle. How far apart are d and f, in cM?",
       "value": 9,
       "unit": "cM",
       "why": "d is in the middle. Singles D E f and d e F, 38 + 42. Plus doubles 10. 90 ÷ 1,000 × 100 = <b>9 cM</b>",
       "tol": 0.1,
-      "ctx": "<p>A second testcross, genes d, e and f. 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>D E F</td><td>400</td></tr><tr><td>d e f</td><td>390</td></tr><tr><td>d E f</td><td>62</td></tr><tr><td>D e F</td><td>58</td></tr><tr><td>D E f</td><td>38</td></tr><tr><td>d e F</td><td>42</td></tr><tr><td>d E F</td><td>4</td></tr><tr><td>D e f</td><td>6</td></tr></table>",
+      "ctx": "<p>One parent has both versions of three genes: D and d, E and e, F and f. The other has only the recessive versions, d e f. These are their 1,000 offspring:</p><table><tr><th>Phenotype</th><th>Number</th></tr><tr><td>D E F</td><td>400</td></tr><tr><td>d e f</td><td>390</td></tr><tr><td>d E f</td><td>62</td></tr><tr><td>D e F</td><td>58</td></tr><tr><td>D E f</td><td>38</td></tr><tr><td>d e F</td><td>42</td></tr><tr><td>d E F</td><td>4</td></tr><tr><td>D e f</td><td>6</td></tr></table>",
       "id": "b-gen-cross.full.6"
      }
     ]
@@ -2531,7 +2531,7 @@
       "t": "mcq",
       "q": "What does the normal strain show?",
       "why": "5 goes to 100. The 5 is leaky basal expression.",
-      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase activity. No glucose present.</p>",
+      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase made by E. coli with and without lactose. Strains 1 to 3 are mutants. There is no glucose.</p>",
       "id": "b-gen-operon.1.1",
       "options": [
        "Lactose switches it off",
@@ -2555,7 +2555,7 @@
       "t": "mcq",
       "q": "Which mutation could explain strain 1?",
       "why": "With nothing on the operator, RNA polymerase is never blocked.",
-      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase activity. No glucose present.</p>",
+      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase made by E. coli with and without lactose. Strains 1 to 3 are mutants. There is no glucose.</p>",
       "id": "b-gen-operon.2.1",
       "options": [
        "A repressor that cannot bind lactose",
@@ -2569,7 +2569,7 @@
       "t": "self",
       "q": "Give two possible explanations for strain 1, one very short sentence each.",
       "why": "1. The repressor (lacI) is mutated and cannot bind the operator.<br>2. The operator is mutated (Oᶜ) and cannot be bound by the repressor.",
-      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase activity. No glucose present.</p>",
+      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase made by E. coli with and without lactose. Strains 1 to 3 are mutants. There is no glucose.</p>",
       "id": "b-gen-operon.2.2"
      }
     ]
@@ -2586,7 +2586,7 @@
       "t": "mcq",
       "q": "Which mutation could explain strain 2?",
       "why": "Not even the basal 5 is made.",
-      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase activity. No glucose present.</p>",
+      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase made by E. coli with and without lactose. Strains 1 to 3 are mutants. There is no glucose.</p>",
       "id": "b-gen-operon.3.1",
       "options": [
        "A repressor that cannot bind lactose",
@@ -2600,7 +2600,7 @@
       "t": "self",
       "q": "Give two possible explanations for strain 2.",
       "why": "1. The promoter is mutated, so RNA polymerase cannot bind and there is no transcription.<br>2. lacZ itself is mutated, so no working β-galactosidase is made.",
-      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase activity. No glucose present.</p>",
+      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase made by E. coli with and without lactose. Strains 1 to 3 are mutants. There is no glucose.</p>",
       "id": "b-gen-operon.3.2"
      }
     ]
@@ -2617,7 +2617,7 @@
       "t": "mcq",
       "q": "Which mutation could explain strain 3?",
       "why": "The repressor (Iˢ) never lets go. Basal expression is still there, so the gene works.",
-      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase activity. No glucose present.</p>",
+      "ctx": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase made by E. coli with and without lactose. Strains 1 to 3 are mutants. There is no glucose.</p>",
       "id": "b-gen-operon.4.1",
       "options": [
        "A repressor that cannot bind the operator",
@@ -2639,7 +2639,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Cells have glucose and lactose. Which is used first?",
+      "q": "You measure β-galactosidase in E. coli growing on two sugars. They are given glucose and lactose together. Which sugar do they use first?",
       "why": "lac stays low while glucose is there.",
       "id": "b-gen-operon.5.1",
       "options": [
@@ -2652,7 +2652,7 @@
      },
      {
       "t": "mcq",
-      "q": "What switches lac on when the glucose runs out?",
+      "q": "E. coli has been growing on glucose, with lactose also there. The glucose runs out. What switches the lac operon on fully?",
       "why": "Lactose must also be there to take the repressor off.",
       "id": "b-gen-operon.5.2",
       "options": [
@@ -2665,7 +2665,7 @@
      },
      {
       "t": "mcq",
-      "q": "Growth stops for a few minutes between the two sugars. Why?",
+      "q": "E. coli is given glucose and lactose together. When the glucose runs out, growth stops for a few minutes and then starts again on lactose. Why is there a pause?",
       "why": "Transcribing and translating the lac genes takes time.",
       "id": "b-gen-operon.5.3",
       "options": [
@@ -2688,21 +2688,21 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "What does tryptophan do to the trp operon?",
+      "q": "The trp operon makes the enzymes that build tryptophan. What happens when there is already plenty of tryptophan in the cell?",
       "why": "The cell stops making what it already has.",
       "ctx": "<table><tr><th>Strain</th><th>No tryptophan</th><th>Tryptophan</th></tr><tr><td>Normal</td><td>100</td><td>5</td></tr><tr><td>4</td><td>100</td><td>100</td></tr></table><p>Activity of a tryptophan-making enzyme.</p>",
       "id": "b-gen-operon.6.1",
       "options": [
-       "Binds the repressor, which then lets go: on",
-       "Binds RNA polymerase: on",
-       "Nothing",
-       "Binds the repressor, which can then bind the operator: off"
+       "Tryptophan binds the repressor, which then lets go, so the genes go on",
+       "Tryptophan binds RNA polymerase, so the genes go on",
+       "Nothing changes",
+       "Tryptophan binds the repressor, which then sits on the operator, so the genes go off"
       ],
       "answer": 3
      },
      {
       "t": "mcq",
-      "q": "What could explain strain 4?",
+      "q": "Strain 4 is a mutant in the trp operon. What could explain its row in the table?",
       "why": "Always on, so the block is never applied.",
       "ctx": "<table><tr><th>Strain</th><th>No tryptophan</th><th>Tryptophan</th></tr><tr><td>Normal</td><td>100</td><td>5</td></tr><tr><td>4</td><td>100</td><td>100</td></tr></table><p>Activity of a tryptophan-making enzyme.</p>",
       "id": "b-gen-operon.6.2",
@@ -2726,7 +2726,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "What does AraC do when arabinose is present?",
+      "q": "AraC is the protein that controls the ara operon. What does it do when arabinose is present?",
       "why": "One protein, both jobs.",
       "ctx": "<table><tr><th>Strain</th><th>No arabinose</th><th>Arabinose</th></tr><tr><td>Normal</td><td>2</td><td>100</td></tr><tr><td>5</td><td>2</td><td>2</td></tr></table><p>Activity of an arabinose-breaking enzyme. Strain 5 has no AraC protein, and shows a low basal level.</p>",
       "id": "b-gen-operon.7.1",
@@ -2740,7 +2740,7 @@
      },
      {
       "t": "mcq",
-      "q": "Why can strain 5 not be switched on?",
+      "q": "Strain 5 makes no AraC, the protein that controls the ara operon. Why does arabinose not switch the genes on?",
       "why": "Losing an activator gives always low. Losing a repressor gives always high.",
       "ctx": "<table><tr><th>Strain</th><th>No arabinose</th><th>Arabinose</th></tr><tr><td>Normal</td><td>2</td><td>100</td></tr><tr><td>5</td><td>2</td><td>2</td></tr></table><p>Activity of an arabinose-breaking enzyme. Strain 5 has no AraC protein, and shows a low basal level.</p>",
       "id": "b-gen-operon.7.2",
@@ -2761,29 +2761,29 @@
      "how": "This is how the exam asks it. Do the parts in order. Each part uses one or two of the steps, and later parts often need an earlier answer.",
      "eg": ""
     },
-    "intro": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase activity. No glucose present.</p>",
+    "intro": "<table><tr><th>Strain</th><th>No lactose</th><th>Lactose</th></tr><tr><td>Normal</td><td>5</td><td>100</td></tr><tr><td>1</td><td>100</td><td>100</td></tr><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>3</td><td>5</td><td>5</td></tr></table><p>β-galactosidase made by E. coli with and without lactose. Strains 1 to 3 are mutants. There is no glucose.</p>",
     "qs": [
      {
       "t": "self",
-      "q": "(a) Strain 1: two possible explanations, very short sentences.",
+      "q": "(a) Give two possible explanations for strain 1, in very short sentences.",
       "why": "The repressor cannot bind the operator. / The operator is mutated so the repressor cannot bind it.",
       "id": "b-gen-operon.full.1"
      },
      {
       "t": "self",
-      "q": "(b) Strain 2: two possible explanations.",
+      "q": "(b) Give two possible explanations for strain 2, in very short sentences.",
       "why": "The promoter cannot bind RNA polymerase. / lacZ is mutated so the enzyme does not work.",
       "id": "b-gen-operon.full.2"
      },
      {
       "t": "self",
-      "q": "(c) Strain 3: one possible explanation.",
+      "q": "(c) Give one possible explanation for strain 3, in one short sentence.",
       "why": "The repressor cannot bind lactose, so it never leaves the operator.",
       "id": "b-gen-operon.full.3"
      },
      {
       "t": "mcq",
-      "q": "(d) Normal cells get lactose plus one other sugar. Activity stays near 5 for 30 minutes, then climbs to 100. What is the other sugar?",
+      "q": "(d) Normal cells are given lactose and one other sugar at the same time. β-galactosidase stays near 5 for 30 minutes, then climbs to 100. What is the other sugar?",
       "why": "It keeps lac off until it is used up.",
       "id": "b-gen-operon.full.4",
       "options": [
@@ -2796,7 +2796,7 @@
      },
      {
       "t": "self",
-      "q": "(e) What happens at 30 minutes?",
+      "q": "(e) In (d), what happens inside the cells at 30 minutes?",
       "why": "The glucose runs out, so cAMP rises and CAP–cAMP activates transcription of the lac operon.",
       "id": "b-gen-operon.full.5"
      }
@@ -2841,7 +2841,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "50 ng of plasmid goes into cells, final volume 1 mL. You plate 100 µL. How much DNA is on the plate, in ng?",
+      "q": "You add 50 ng of plasmid DNA to bacteria. The final volume is 1 mL. You spread 100 µL of it on a plate. How much of the DNA is on the plate, in ng?",
       "value": 5,
       "unit": "ng",
       "why": "100 µL is 1/10 of 1 mL. 50 × 1/10 = <b>5 ng</b>",
@@ -2850,7 +2850,7 @@
      },
      {
       "t": "num",
-      "q": "20 ng in 1 mL, diluted 1 in 10, then 100 µL plated. DNA on the plate in ng?",
+      "q": "You add 20 ng of plasmid DNA to bacteria. The final volume is 1 mL. You dilute it 1 in 10, then spread 100 µL of the diluted mix on a plate. How much of the DNA is on the plate, in ng?",
       "value": 0.2,
       "unit": "ng",
       "why": "20 × 1/10 × 1/10 = <b>0.2 ng</b>",
@@ -2878,7 +2878,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "150 colonies from 0.005 µg of DNA. Efficiency in colonies per µg?",
+      "q": "After a transformation, a plate with 0.005 µg of plasmid DNA on it grows 150 colonies. What is the transformation efficiency, in colonies per µg?",
       "value": 30000,
       "unit": "per µg",
       "why": "150 ÷ 0.005 = <b>30,000</b> (3.0 × 10⁴)",
@@ -2887,7 +2887,7 @@
      },
      {
       "t": "num",
-      "q": "84 colonies from 0.2 ng of DNA. Efficiency in colonies per µg?",
+      "q": "After a transformation, a plate with 0.2 ng of plasmid DNA on it grows 84 colonies. What is the transformation efficiency, in colonies per µg?",
       "value": 420000,
       "unit": "per µg",
       "why": "0.2 ng = 0.0002 µg. 84 ÷ 0.0002 = <b>4.2 × 10⁵</b>",
@@ -2906,7 +2906,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "4 × 10³ transformed cells per mL out of 2 × 10⁸ cells per mL. Frequency?",
+      "q": "After a transformation there are 4 × 10³ transformed cells per mL, out of 2 × 10⁸ living cells per mL in total. What is the frequency of transformation?",
       "value": 2e-05,
       "why": "4 × 10³ ÷ 2 × 10⁸ = <b>2 × 10⁻⁵</b>",
       "tol": 3.0000000000000004e-07,
@@ -2924,7 +2924,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "64 colonies on the 10⁻⁵ plate, 0.1 mL plated. Cells per mL in the original?",
+      "q": "A bacterial culture is diluted to 10⁻⁵ and 0.1 mL is spread on a plate. 64 colonies grow. How many cells per mL were in the original culture?",
       "value": 64000000.0,
       "unit": "per mL",
       "why": "64 × 10⁵ ÷ 0.1 = <b>6.4 × 10⁷</b>",
@@ -2933,7 +2933,7 @@
      },
      {
       "t": "num",
-      "q": "38 colonies on the 10⁻⁶ plate, 0.1 mL plated. Cells per mL in the original?",
+      "q": "A bacterial culture is diluted to 10⁻⁶ and 0.1 mL is spread on a plate. 38 colonies grow. How many cells per mL were in the original culture?",
       "value": 380000000.0,
       "unit": "per mL",
       "why": "38 × 10⁶ × 10 = <b>3.8 × 10⁸</b>",
@@ -2971,7 +2971,7 @@
      },
      {
       "t": "num",
-      "q": "(c) Transformed cells per mL in the undiluted mix?",
+      "q": "(c) How many transformed cells per mL were in the mix before it was diluted?",
       "value": 12000,
       "unit": "per mL",
       "why": "120 × 10 ÷ 0.1 = <b>1.2 × 10⁴</b>",
@@ -2980,7 +2980,7 @@
      },
      {
       "t": "num",
-      "q": "(d) Total cells per mL?",
+      "q": "(d) The plain agar plate shows every living cell. How many living cells per mL were there in total?",
       "value": 400000000.0,
       "unit": "per mL",
       "why": "40 × 10⁶ ÷ 0.1 = <b>4 × 10⁸</b>",
@@ -2989,7 +2989,7 @@
      },
      {
       "t": "num",
-      "q": "(e) Frequency of transformation?",
+      "q": "(e) Using (c) and (d), what is the frequency of transformation?",
       "value": 3e-05,
       "why": "1.2 × 10⁴ ÷ 4 × 10⁸ = <b>3 × 10⁻⁵</b>",
       "tol": 4.5e-07,
@@ -3036,7 +3036,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "5 copies of a template, 10 cycles. How many copies?",
+      "q": "A PCR starts with 5 copies of the template and runs for 10 cycles. If every cycle doubles the DNA, how many copies are there at the end?",
       "value": 5120,
       "why": "5 × 2¹⁰ = 5 × 1,024 = <b>5,120</b>",
       "tol": 1,
@@ -3044,7 +3044,7 @@
      },
      {
       "t": "num",
-      "q": "What fold amplification do 25 perfect cycles give?",
+      "q": "A PCR runs for 25 cycles and every cycle doubles the DNA. How many times more DNA is there at the end (the fold amplification)?",
       "value": 33554432,
       "unit": "-fold",
       "why": "2²⁵ = 33,554,432 = <b>3.36 × 10<sup>7</sup></b>",
@@ -3053,7 +3053,7 @@
      },
      {
       "t": "num",
-      "q": "How many cycles give at least 1,000-fold amplification?",
+      "q": "Every PCR cycle doubles the DNA. What is the smallest number of cycles that gives at least 1,000 times more DNA?",
       "value": 10,
       "unit": "cycles",
       "why": "2⁹ = 512, 2¹⁰ = 1,024: <b>10</b>",
@@ -3072,7 +3072,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Top strand: 5′-ATGCGTAC........TTCAGGCA-3′. What is the reverse primer, 5′ to 3′?",
+      "q": "You want to copy this whole piece of DNA by PCR. Its top strand is 5′-ATGCGTAC........TTCAGGCA-3′. Which reverse primer do you need, written 5′ to 3′?",
       "why": "Take the last bases, TTCAGGCA. Complement and reverse: <b>TGCCTGAA</b>",
       "id": "b-gen-pcr.2.1",
       "options": [
@@ -3085,7 +3085,7 @@
      },
      {
       "t": "mcq",
-      "q": "Top strand: 5′-ATGCGTAC........TTCAGGCA-3′. What is the forward primer, 5′ to 3′?",
+      "q": "You want to copy this whole piece of DNA by PCR. Its top strand is 5′-ATGCGTAC........TTCAGGCA-3′. Which forward primer do you need, written 5′ to 3′?",
       "why": "It is the same as the start of the top strand, because it binds the bottom one.",
       "id": "b-gen-pcr.2.2",
       "options": [
@@ -3108,7 +3108,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "Tm of 5′-ATGCGTACCTGA-3′?",
+      "q": "Estimate the melting temperature (Tm) of this primer: 5′-ATGCGTACCTGA-3′.",
       "value": 36,
       "unit": "°C",
       "why": "6 G or C, 6 A or T. 4 × 6 + 2 × 6 = <b>36 °C</b>",
@@ -3117,7 +3117,7 @@
      },
      {
       "t": "num",
-      "q": "Tm of 5′-GGCATTCGACCTTAGC-3′?",
+      "q": "Estimate the melting temperature (Tm) of this primer: 5′-GGCATTCGACCTTAGC-3′.",
       "value": 50,
       "unit": "°C",
       "why": "9 G or C, 7 A or T. 4 × 9 + 2 × 7 = <b>50 °C</b>",
@@ -3150,7 +3150,7 @@
      },
      {
       "t": "num",
-      "q": "(b) Tm of the forward primer?",
+      "q": "(b) Estimate the Tm of the forward primer you chose.",
       "value": 30,
       "unit": "°C",
       "why": "5 G or C, 5 A or T. 4 × 5 + 2 × 5 = <b>30 °C</b>",
@@ -3159,7 +3159,7 @@
      },
      {
       "t": "num",
-      "q": "(c) Tm of the reverse primer?",
+      "q": "(c) Estimate the Tm of the reverse primer you chose.",
       "value": 30,
       "unit": "°C",
       "why": "5 G or C, 5 A or T. 4 × 5 + 2 × 5 = <b>30 °C</b>",
@@ -3168,7 +3168,7 @@
      },
      {
       "t": "num",
-      "q": "(d) You start with 200 copies and run 20 cycles. How many copies?",
+      "q": "(d) You start with 200 copies and run 20 cycles, each doubling the DNA. How many copies do you end up with?",
       "value": 209715200,
       "why": "200 × 2²⁰ = 200 × 1,048,576 = <b>2.10 × 10<sup>8</sup></b>",
       "tol": 3145728.0,
@@ -3196,7 +3196,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "What peptide does 5′-GCAUGGCUUUUAAAGGCUGA-3′ code for?",
+      "q": "This is an mRNA: 5′-GCAUGGCUUUUAAAGGCUGA-3′. Translation starts at the first AUG. What peptide does it make? (GCU Ala, UUU Phe, AAA Lys, GGC Gly, UGG Trp, CUU Leu, UUA Leu, AAG Lys, GCA Ala)",
       "why": "Find AUG first: AUG GCU UUU AAA GGC UGA. Met Ala Phe Lys Gly, stop.",
       "id": "gen-l5.1.1",
       "options": [
@@ -3209,7 +3209,7 @@
      },
      {
       "t": "mcq",
-      "q": "The anticodon that pairs with the start codon, 5′ to 3′?",
+      "q": "The start codon is 5′-AUG-3′. Which tRNA anticodon pairs with it, written 5′ to 3′?",
       "why": "Antiparallel to 5′-AUG-3′. Written 3′ to 5′ it is UAC.",
       "id": "gen-l5.1.2",
       "options": [
@@ -3234,7 +3234,7 @@
      },
      {
       "t": "mcq",
-      "q": "Two bases are inserted early in a coding sequence. The result is",
+      "q": "A mutation inserts two extra bases near the start of a gene's coding sequence. What is the effect on the protein?",
       "why": "Only multiples of three keep the frame.",
       "id": "gen-l5.1.4",
       "options": [
@@ -3268,7 +3268,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "A pig has 2n = 38. How many chromosomes in a body cell of a trisomic pig?",
+      "q": "A normal pig body cell has 38 chromosomes (2n = 38). How many are in a body cell of a pig with trisomy?",
       "value": 39,
       "why": "38 + 1 = <b>39</b>",
       "tol": 0.1,
@@ -3276,7 +3276,7 @@
      },
      {
       "t": "num",
-      "q": "Humans: 2n = 46. A body cell of a person with monosomy?",
+      "q": "A normal human body cell has 46 chromosomes (2n = 46). How many are in a body cell of a person with monosomy?",
       "value": 45,
       "why": "46 − 1 = <b>45</b>",
       "tol": 0.1,
@@ -3284,7 +3284,7 @@
      },
      {
       "t": "mcq",
-      "q": "Main reason the human genome is so much bigger than E. coli's?",
+      "q": "The human genome has about 700 times more DNA than E. coli's. What is the main reason?",
       "why": "About 700 times the DNA for only about 5 times the genes.",
       "id": "gen-l12.1.3",
       "options": [
@@ -3297,7 +3297,7 @@
      },
      {
       "t": "mcq",
-      "q": "A male tortoiseshell cat is usually",
+      "q": "Male tortoiseshell cats are rare. Which sex chromosomes do they usually have?",
       "why": "Two X chromosomes to carry both colours, and a Y to be male.",
       "id": "gen-l12.1.4",
       "options": [
@@ -3310,7 +3310,7 @@
      },
      {
       "t": "mcq",
-      "q": "XXY is male in humans. In Drosophila it is",
+      "q": "A human with XXY chromosomes is male. What sex is a Drosophila fly with XXY?",
       "why": "Flies go by the number of X chromosomes, humans by the Y.",
       "id": "gen-l12.1.5",
       "options": [
@@ -3345,7 +3345,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "A circular plasmid has three sites for an enzyme. How many fragments?",
+      "q": "A circular plasmid has three places where a restriction enzyme cuts. How many pieces do you get if it cuts them all?",
       "value": 3,
       "why": "Circular: n cuts, n pieces. Linear would be 4.",
       "tol": 0.1,
@@ -3353,7 +3353,7 @@
      },
      {
       "t": "num",
-      "q": "How often on average does a 6 bp cutter cut? One site every how many bp?",
+      "q": "A restriction enzyme recognises a 6 bp sequence. In random DNA, it cuts once every how many bp on average?",
       "value": 4096,
       "unit": "bp",
       "why": "4⁶ = <b>4,096</b>",
@@ -3362,7 +3362,7 @@
      },
      {
       "t": "mcq",
-      "q": "BamHI cuts G^GATCC. Which leaves a compatible end?",
+      "q": "BamHI cuts G^GATCC (^ shows where). Which other enzyme leaves an end that can be joined to a BamHI end?",
       "why": "Both leave 5′-GATC overhangs.",
       "id": "gen-l8.1.3",
       "options": [
@@ -3375,7 +3375,7 @@
      },
      {
       "t": "mcq",
-      "q": "What does DNA ligase make?",
+      "q": "What kind of bond does DNA ligase make when it joins two pieces of DNA?",
       "id": "gen-l8.1.4",
       "options": [
        "Peptide bonds",
@@ -3387,7 +3387,7 @@
      },
      {
       "t": "mcq",
-      "q": "First step in screening a library by colony hybridisation?",
+      "q": "You have plates of bacterial colonies, each holding a different piece of DNA, and want the one with your gene. What is the first step of colony hybridisation?",
       "why": "Then lyse, fix the DNA, probe, and go back to the matching colony on the plate.",
       "id": "gen-l8.1.5",
       "options": [
@@ -3445,7 +3445,7 @@
      },
      {
       "t": "mcq",
-      "q": "A pair is held by three hydrogen bonds and the left base is a purine. The right base is",
+      "q": "In a DNA base pair joined by three hydrogen bonds, the base on the left has two rings (a purine). What is the base on the right?",
       "why": "Three bonds: G–C. Purine on the left is G.",
       "id": "gen-l2.1.2",
       "options": [
@@ -3489,7 +3489,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "A carrier mother and an unaffected father. X-linked recessive. Probability that a given son is affected?",
+      "q": "A disorder is X-linked recessive. The mother is a carrier and the father is unaffected. What is the probability that a son of theirs is affected?",
       "value": 0.5,
       "why": "He gets his only X from her: <b>½</b>",
       "tol": 0.004,
@@ -3497,7 +3497,7 @@
      },
      {
       "t": "mcq",
-      "q": "A father has an X-linked dominant disorder, the mother does not. Who is affected?",
+      "q": "A disorder is X-linked dominant. The father has it and the mother does not. Which of their children are affected?",
       "why": "His X goes to every daughter and no son.",
       "id": "gen-l24.1.2",
       "options": [
@@ -3510,7 +3510,7 @@
      },
      {
       "t": "mcq",
-      "q": "Haemophilia A is",
+      "q": "How is haemophilia A inherited?",
       "id": "gen-l24.1.3",
       "options": [
        "X-linked dominant",
@@ -3522,7 +3522,7 @@
      },
      {
       "t": "mcq",
-      "q": "Cystic fibrosis is",
+      "q": "How is cystic fibrosis inherited?",
       "why": "Two faulty CFTR alleles.",
       "id": "gen-l24.1.4",
       "options": [
@@ -3555,7 +3555,7 @@
     "qs": [
      {
       "t": "num",
-      "q": "F2 of a dihybrid cross, 1,600 plants. How many recessive for both?",
+      "q": "In peas, tall is dominant to dwarf and round seeds are dominant to wrinkled. The two genes are on different chromosomes. A pure tall, round plant is crossed with a pure dwarf, wrinkled one, and the F1 are crossed with each other. There are 1,600 F2 plants. How many would you expect to be dwarf with wrinkled seeds?",
       "value": 100,
       "why": "1/16 × 1,600 = <b>100</b>",
       "tol": 0.5,
@@ -3563,25 +3563,25 @@
      },
      {
       "t": "num",
-      "q": "AaBb × AaBb. Probability of AaBb?",
+      "q": "Two plants that are both AaBb are crossed. The two genes are independent. What is the probability that an offspring has the genotype AaBb?",
       "value": 0.25,
-      "why": "½ × ½ = <b>¼</b>",
+      "why": "For one gene, Aa × Aa gives ¼ AA, ½ Aa, ¼ aa. So Aa is ½ and Bb is ½. ½ × ½ = <b>¼</b>.",
       "tol": 0.003,
       "id": "gen-l18.1.2"
      },
      {
       "t": "num",
-      "q": "AaBbCc × AaBbCc. Probability of AaBbCc?",
+      "q": "Two plants that are both AaBbCc are crossed. All three genes are independent. What is the probability that an offspring has the genotype AaBbCc?",
       "value": 0.125,
-      "why": "½ × ½ × ½ = <b>1/8</b>",
+      "why": "Each gene has a ½ chance of being heterozygous. ½ × ½ × ½ = <b>1/8</b>.",
       "tol": 0.002,
       "id": "gen-l18.1.3"
      },
      {
       "t": "num",
-      "q": "AaBb × AaBb. Probability of aaBB?",
+      "q": "Two plants that are both AaBb are crossed. The two genes are independent. What is the probability that an offspring has the genotype aaBB?",
       "value": 0.0625,
-      "why": "¼ × ¼ = <b>1/16</b>",
+      "why": "aa is ¼ and BB is ¼. ¼ × ¼ = <b>1/16</b>.",
       "tol": 0.002,
       "id": "gen-l18.1.4"
      }
@@ -3607,14 +3607,15 @@
     "qs": [
      {
       "t": "num",
-      "q": "A diploid animal has 2n = 24. How many chromosomes per gamete?",
+      "q": "An animal's body cells have 24 chromosomes (2n = 24). How many are in each of its eggs or sperm?",
       "value": 12,
       "tol": 0.1,
-      "id": "gen-l16.1.1"
+      "id": "gen-l16.1.1",
+      "why": "Eggs and sperm have half: 24 ÷ 2 = <b>12</b>."
      },
      {
       "t": "num",
-      "q": "And in each daughter cell after mitosis?",
+      "q": "An animal's body cells have 24 chromosomes (2n = 24). One of them divides by mitosis. How many chromosomes does each new cell have?",
       "value": 24,
       "why": "Mitosis keeps the number: <b>24</b>",
       "tol": 0.1,
@@ -3622,7 +3623,7 @@
      },
      {
       "t": "num",
-      "q": "Seven pairs of chromosomes. How many combinations from independent assortment alone?",
+      "q": "An organism has seven pairs of chromosomes. Ignoring crossing over, how many different combinations of chromosomes can its gametes have?",
       "value": 128,
       "why": "2⁷ = <b>128</b>",
       "tol": 0.5,
@@ -3630,7 +3631,7 @@
      },
      {
       "t": "mcq",
-      "q": "Correct order in meiosis?",
+      "q": "Which is the correct order of these three events in meiosis?",
       "why": "Prophase I, anaphase I, anaphase II.",
       "id": "gen-l16.1.4",
       "options": [
@@ -3676,7 +3677,7 @@
      },
      {
       "t": "mcq",
-      "q": "What does ligase do in replication?",
+      "q": "What does DNA ligase do during DNA replication?",
       "id": "gen-l3.1.2",
       "options": [
        "Removes primers",
@@ -3696,7 +3697,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which protein keeps the separated strands apart?",
+      "q": "During DNA replication, which protein coats the single strands and keeps them apart?",
       "why": "Single-strand binding protein.",
       "id": "gen-l3.1.4",
       "options": [
@@ -3729,7 +3730,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Order of one PCR cycle?",
+      "q": "What is the order of the three steps in one PCR cycle, with their temperatures?",
       "id": "gen-l10.1.1",
       "options": [
        "Denature 55 °C, anneal 72 °C, extend 95 °C",
@@ -3754,7 +3755,7 @@
      },
      {
       "t": "num",
-      "q": "One molecule, 8 cycles. Maximum number of copies?",
+      "q": "A PCR starts with one DNA molecule and runs for 8 cycles. What is the most copies you could have at the end?",
       "value": 256,
       "why": "2⁸ = <b>256</b>",
       "tol": 0.5,
@@ -3794,7 +3795,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "The most recombination you can observe between two genes?",
+      "q": "What is the highest recombination frequency you can ever observe between two genes?",
       "why": "Beyond that they look unlinked.",
       "id": "gen-l20.1.1",
       "options": [
@@ -3807,7 +3808,7 @@
      },
      {
       "t": "mcq",
-      "q": "Two genes on different chromosomes are",
+      "q": "What do you call two genes that are on different chromosomes?",
       "id": "gen-l20.1.2",
       "options": [
        "partly linked",
@@ -3819,7 +3820,7 @@
      },
      {
       "t": "mcq",
-      "q": "Two genes on the same chromosome always show under 50 % recombination.",
+      "q": "True or false: two genes on the same chromosome always show less than 50 % recombination.",
       "why": "Same chromosome does not guarantee they look linked.",
       "id": "gen-l20.1.3",
       "options": [
@@ -3850,7 +3851,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "In Griffith's experiment, what did the harmless strain take up?",
+      "q": "Griffith mixed harmless bacteria with heat-killed deadly ones, and the harmless ones became deadly. What had they taken up?",
       "id": "gen-l1.1.1",
       "options": [
        "DNA from the heat-killed strain",
@@ -3862,7 +3863,7 @@
      },
      {
       "t": "mcq",
-      "q": "Avery treated the extract with enzymes. Which stopped transformation?",
+      "q": "Avery took an extract of deadly bacteria that could transform harmless ones, and treated it with different enzymes. Which enzyme stopped it working?",
       "why": "So the transforming material is DNA.",
       "id": "gen-l1.1.2",
       "options": [
@@ -3906,7 +3907,7 @@
      },
      {
       "t": "mcq",
-      "q": "What is at the 3′ end?",
+      "q": "What is at the 3′ end of mature eukaryotic mRNA?",
       "id": "gen-l6.1.2",
       "options": [
        "An intron",
@@ -3918,7 +3919,7 @@
      },
      {
       "t": "mcq",
-      "q": "What happens first?",
+      "q": "A eukaryotic gene is being transcribed. Which of these happens to the RNA first?",
       "why": "The cap goes on while transcription is still running.",
       "id": "gen-l6.1.3",
       "options": [
@@ -3950,15 +3951,15 @@
     "qs": [
      {
       "t": "num",
-      "q": "60 white F2 plants appear, white is recessive. About how many F2 are heterozygous?",
+      "q": "In peas, purple flowers are dominant to white. Two plants that each carry one of each version (Pp) are crossed, and 60 of the offspring have white flowers. About how many offspring would you expect to be Pp?",
       "value": 120,
-      "why": "White is ¼, heterozygotes are ½, so twice as many: <b>120</b>",
+      "why": "Pp × Pp gives ¼ white (pp) and ½ Pp. ½ is twice ¼, so twice as many: <b>120</b>.",
       "tol": 0.5,
       "id": "gen-l17.1.1"
      },
      {
       "t": "mcq",
-      "q": "Pure tall (dominant) × dwarf. What proportion of the F1 is dwarf?",
+      "q": "Pure-breeding tall pea plants are crossed with dwarf ones. Tall is dominant. What proportion of the F1 is dwarf?",
       "why": "All are Tt.",
       "id": "gen-l17.1.2",
       "options": [
@@ -3971,7 +3972,7 @@
      },
      {
       "t": "num",
-      "q": "Rr × Rr, round is dominant. Of 200 seeds, how many round?",
+      "q": "In peas, round seeds (R) are dominant to wrinkled (r). Two Rr plants are crossed and give 200 seeds. How many would you expect to be round?",
       "value": 150,
       "why": "¾ × 200 = <b>150</b>",
       "tol": 0.5,
@@ -3997,7 +3998,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Two neighbouring thymines are joined covalently. The cause is",
+      "q": "Two thymines next to each other on the same DNA strand have become joined by covalent bonds. What caused this?",
       "why": "A pyrimidine dimer.",
       "id": "gen-l15.1.1",
       "options": [
@@ -4010,7 +4011,7 @@
      },
      {
       "t": "mcq",
-      "q": "Polymerase slips forward on the template. The new strand has",
+      "q": "While copying DNA, the polymerase slips forward along the template strand. What is wrong with the new strand?",
       "why": "It skips template bases. Slipping back would give an insertion.",
       "id": "gen-l15.1.2",
       "options": [
@@ -4041,7 +4042,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Which method reads a pulse of light as each nucleotide is added?",
+      "q": "Which sequencing method detects a pulse of light each time a nucleotide is added?",
       "why": "Pyrophosphate released → ATP → luciferase → light.",
       "id": "gen-l11.1.1",
       "options": [
@@ -4084,7 +4085,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "How does CRISPR find its target?",
+      "q": "How does the CRISPR system find the right place in the DNA?",
       "why": "Next to a PAM sequence.",
       "id": "gen-l25.1.1",
       "options": [
@@ -4097,7 +4098,7 @@
      },
      {
       "t": "mcq",
-      "q": "What does Cas9 do?",
+      "q": "In the CRISPR system, what does the Cas9 protein do?",
       "why": "The cell then repairs the cut.",
       "id": "gen-l25.1.2",
       "options": [
@@ -4276,7 +4277,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Figure A shows more LGR5. More what?",
+      "q": "Figure A shows that TMX-high cells have 12 times more LGR5. What exactly was measured?",
       "why": "RT-PCR starts from RNA. Protein would need a western, staining or FACS.",
       "ctx": "<p><b>Made-up study.</b> Hypothesis: a surface protein called TMX marks stem cells in the human colon.</p><p><b>Figure A.</b> Colon cells were sorted into TMX-high and TMX-low by FACS. mRNA was measured by qRT-PCR.</p><table><tr><th>Gene</th><th>TMX-low</th><th>TMX-high</th></tr><tr><td>LGR5 (stem cell)</td><td>1</td><td>12</td></tr><tr><td>KRT20 (differentiated)</td><td>1</td><td>0.1</td></tr></table>",
       "id": "b-bio-four.5.1",
@@ -4300,7 +4301,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Where in the gut are the stem cells?",
+      "q": "You are describing a stained section of gut lining. Where are the stem cells normally found?",
       "why": "New cells move up from there and are shed at the top.",
       "id": "b-bio-four.6.1",
       "options": [
@@ -4335,7 +4336,7 @@
      },
      {
       "t": "mcq",
-      "q": "With the control antibody 0.5 % of cells fall in the positive gate. With the TMX antibody it is 6 %. Real TMX-positive cells are about",
+      "q": "Cells are tested by FACS for a protein called TMX. With the control antibody, 0.5 % of cells fall in the positive gate. With the TMX antibody, 6 % do. About how many cells really have TMX?",
       "why": "Take off the background.",
       "id": "b-bio-four.7.2",
       "options": [
@@ -4562,7 +4563,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which is totipotent?",
+      "q": "Which of these cells is totipotent?",
       "why": "It can make the placenta too. ES cells and iPSCs are pluripotent.",
       "id": "bio-stem.1.2",
       "options": [
@@ -4588,7 +4589,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which tissue renews fastest?",
+      "q": "Which of these tissues renews itself fastest?",
       "why": "Every few days.",
       "id": "bio-stem.1.4",
       "options": [
@@ -4633,7 +4634,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which has no licensed vaccine?",
+      "q": "Which of these infectious diseases has no licensed vaccine?",
       "id": "bio-infect.1.2",
       "options": [
        "Measles",
@@ -4645,7 +4646,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which is non-communicable?",
+      "q": "Which of these diseases is non-communicable (you cannot catch it from someone)?",
       "id": "bio-infect.1.3",
       "options": [
        "Malaria",
@@ -4688,7 +4689,7 @@
      },
      {
       "t": "mcq",
-      "q": "Germ-free mice",
+      "q": "Germ-free mice are raised with no bacteria at all. Compared with normal mice, they",
       "why": "They are also leaner, and need more food to keep their weight.",
       "id": "bio-micro.1.2",
       "options": [
@@ -4731,7 +4732,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Most natural antibiotics come from",
+      "q": "Where do most natural antibiotics come from?",
       "id": "bio-amr.1.1",
       "options": [
        "viruses",
@@ -4788,7 +4789,7 @@
      },
      {
       "t": "mcq",
-      "q": "Which statement about modern treatment is false?",
+      "q": "Which statement about 21st-century cancer treatment is false?",
       "id": "bio-cancer.1.2",
       "options": [
        "Tumours can become resistant",
@@ -4861,7 +4862,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "A BMI of 27 is",
+      "q": "Someone has a BMI of 27. Which group are they in?",
       "why": "25 to 30. Obese starts at 30.",
       "id": "bio-obesity.1.1",
       "options": [
@@ -4919,7 +4920,7 @@
      },
      {
       "t": "mcq",
-      "q": "You want to identify an unknown protein that binds yours. Best order?",
+      "q": "Your protein sticks to another protein, and you want to find out what that other protein is. Which order of steps works?",
       "id": "bio-lab7.1.2",
       "options": [
        "Immunoprecipitate, run a gel, cut out the band, mass spectrometry",
@@ -4931,7 +4932,7 @@
      },
      {
       "t": "mcq",
-      "q": "What does a western blot add to a gel?",
+      "q": "You have separated proteins by size on a gel. What does going on to do a western blot tell you?",
       "id": "bio-lab7.1.3",
       "options": [
        "It shows the sequence",
@@ -4960,7 +4961,7 @@
     "qs": [
      {
       "t": "mcq",
-      "q": "Order for immunofluorescence on a tissue section?",
+      "q": "You want to see where a protein is in a tissue section, using immunofluorescence. What is the right order of steps?",
       "why": "Wash after each antibody.",
       "id": "bio-lab3.1.1",
       "options": [
@@ -4973,7 +4974,7 @@
      },
      {
       "t": "mcq",
-      "q": "Why use a labelled secondary antibody?",
+      "q": "In immunofluorescence, why is a second antibody with a glowing label used?",
       "id": "bio-lab3.1.2",
       "options": [
        "It binds the DNA",
@@ -5029,7 +5030,7 @@
      },
      {
       "t": "mcq",
-      "q": "What does forward scatter tell you?",
+      "q": "In flow cytometry, what does forward scatter tell you about a cell?",
       "why": "Side scatter gives granularity.",
       "id": "bio-lab4.1.3",
       "options": [
@@ -5116,7 +5117,7 @@
      },
      {
       "t": "mcq",
-      "q": "Getting genes in with a virus is called",
+      "q": "What is it called when a virus is used to get a gene into cells?",
       "why": "Transfection is without a virus.",
       "id": "bio-lab6.1.2",
       "options": [

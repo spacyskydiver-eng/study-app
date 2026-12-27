@@ -354,7 +354,7 @@ B.prepTicks = { is: isDone, set: setDone, open: id => { openAt = id; } };
 /* ------------------------------------------------------------------ view */
 let loading = null;
 function data() {
-  if (!loading) loading = fetch('data/prep.json?v=20261227e').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { P = j; })
+  if (!loading) loading = fetch('data/prep.json?v=20261227f').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { P = j; })
     .catch(e => { loading = null; throw e; });
   return loading;
 }
