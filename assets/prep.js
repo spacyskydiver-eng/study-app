@@ -351,17 +351,33 @@ B.prepSync = { snapshot, merge, apply };
 let openAt = null;
 B.prepTicks = { is: isDone, set: setDone, open: id => { openAt = id; } };
 
+/* A tab left open keeps running the version it loaded. When the tracker or a practice page is opened,
+   look at what the site serves now and reload once if it is newer. At most every 20 seconds, and
+   never twice for the same version, so it cannot loop. */
+const MINE = (document.querySelector('script[src*="assets/prep.js"]') || {}).src || '';
+let looked = 0;
+B.prepFresh = () => {
+  if (Date.now() - looked < 20000 || !MINE) return;
+  looked = Date.now();
+  fetch('./?fresh=' + looked, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
+    const now = (t.match(/assets\/prep\.js\?v=(\w+)/) || [])[1], mine = (MINE.match(/v=(\w+)/) || [])[1];
+    if (!now || now === mine) return;
+    try { if (sessionStorage.getItem('bv:fresh') === now) return; sessionStorage.setItem('bv:fresh', now); } catch (e) { return; }
+    location.reload();
+  }).catch(() => {});
+};
+
 /* ------------------------------------------------------------------ view */
 let loading = null;
 function data() {
-  if (!loading) loading = fetch('data/prep.json?v=20261227f').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { P = j; })
+  if (!loading) loading = fetch('data/prep.json?v=20261227g').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { P = j; })
     .catch(e => { loading = null; throw e; });
   return loading;
 }
 B.registerView('prep', {
   title: () => 'Jan exam progress tracker', icon: 'target', cls: 'prep-host',
   show(view) {
-    root = view;
+    root = view; B.prepFresh();
     view.innerHTML = '<div class="fc-loading"><span class="books-spinner"></span> Loading the tracker…</div>';
     data().then(() => { render(); if (openAt) { goCard(openAt); openAt = null; } }).catch(() => { view.innerHTML = '<div class="pane-empty">Could not load the tracker.</div>'; });
     view.addEventListener('click', onClick);

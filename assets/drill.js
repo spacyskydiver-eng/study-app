@@ -6,7 +6,7 @@
 'use strict';
 const B = window.BV, { esc } = B;
 let D = null;
-const load = () => D ? Promise.resolve(D) : fetch('data/drills.json?v=20261227f').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => (D = j));
+const load = () => D ? Promise.resolve(D) : fetch('data/drills.json?v=20261227g').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => (D = j));
 
 const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
 /* Reads 0.13, −7.97, 9/16, ¾, 5,120, 3.2e-8, 3.2 × 10^-8, 10⁻⁵ */
@@ -82,6 +82,7 @@ B.registerView('drill', {
   show(view, id) {
     const [, card, key] = id.split('/');
     let c = null;
+    B.prepFresh();
     view.innerHTML = '<div class="fc-loading"><span class="books-spinner"></span> Loading questions…</div>';
     load().then(() => { c = D[card]; draw(view, card, key); B.refreshTabs(); }).catch(() => { view.innerHTML = '<div class="pane-empty">Could not load the questions.</div>'; });
     const click = e => {
