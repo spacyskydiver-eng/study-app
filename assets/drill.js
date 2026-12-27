@@ -34,9 +34,9 @@ function pickGroup(c, key) { return c.groups.find(g => g.key === key) || c.group
 
 function question(q, n) {
   let body;
-  if (q.t === 'mcq') body = `<div class="dr-opts">${q.options.map((o, i) => `<button class="dr-opt" data-opt="${i}">${esc(o)}</button>`).join('')}</div>`;
-  else if (q.t === 'num') body = `<div class="dr-num"><input type="text" autocomplete="off" aria-label="Answer to question ${n}"><span>${esc(q.unit || '')}</span><button class="dr-btn" data-check>Check</button></div>`;
-  else body = `<textarea rows="3" aria-label="Answer to question ${n}" placeholder="Write it here or on paper"></textarea><button class="dr-btn" data-show>Compare with the answer</button>`;
+  if (q.t === 'mcq') body = `<div class="dr-opts">${q.options.map((o, i) => `<button class="dr-opt" data-dropt="${i}">${esc(o)}</button>`).join('')}</div>`;
+  else if (q.t === 'num') body = `<div class="dr-num"><input type="text" autocomplete="off" aria-label="Answer to question ${n}"><span>${esc(q.unit || '')}</span><button class="dr-btn" data-drcheck>Check</button></div>`;
+  else body = `<textarea rows="3" aria-label="Answer to question ${n}" placeholder="Write it here or on paper"></textarea><button class="dr-btn" data-drshow>Compare with the answer</button>`;
   return `<li class="dr-q${right(q) ? ' is-right' : ''}" data-q="${esc(q.id)}">
     <p class="dr-stem"><b>${n}</b><span>${esc(q.q)}</span><em class="dr-was">${right(q) ? 'got it before' : ''}</em></p>
     ${q.ctx ? `<div class="dr-ctx">${q.ctx}</div>` : ''}${body}<div class="dr-out" aria-live="polite"></div></li>`;
@@ -86,33 +86,33 @@ B.registerView('drill', {
       if (back) { B.prepTicks.open(back.dataset.back); return; }
       const li = e.target.closest('[data-q]'); if (!li || !c) return;
       const q = c.groups.flatMap(g => g.qs).find(x => x.id === li.dataset.q), out = li.querySelector('.dr-out');
-      const opt = e.target.closest('[data-opt]');
+      const opt = e.target.closest('[data-dropt]');
       if (opt) {
-        const ok = +opt.dataset.opt === q.answer;
+        const ok = +opt.dataset.dropt === q.answer;
         opt.classList.add(ok ? 'is-yes' : 'is-no');
         if (ok) li.querySelectorAll('.dr-opt').forEach(b => { b.disabled = true; }); else opt.disabled = true;
         out.innerHTML = ok ? '<b class="dr-yes">Right.</b>' + why(q) : '<b class="dr-no">No.</b> Try another.';
         done(li, q, ok, c, card);
-      } else if (e.target.closest('[data-check]')) {
+      } else if (e.target.closest('[data-drcheck]')) {
         const raw = li.querySelector('input').value, v = num(raw);
         if (!raw.trim()) return;
         if (isNaN(v)) { out.innerHTML = 'Type a number, for example 4.76, 9/16 or 3.2e-8.'; return; }
         const ok = Math.abs(v - q.value) <= q.tol + 1e-12 * Math.abs(q.value);
         const sign = !ok && q.value && Math.abs(v + q.value) <= q.tol;
         out.innerHTML = ok ? '<b class="dr-yes">Right.</b>' + why(q)
-          : `<b class="dr-no">No.</b> ${sign ? 'Right size, wrong sign.' : 'Have another go.'} <button class="dr-link" data-work>Show the working</button>`;
+          : `<b class="dr-no">No.</b> ${sign ? 'Right size, wrong sign.' : 'Have another go.'} <button class="dr-link" data-drwork>Show the working</button>`;
         done(li, q, ok, c, card);
-      } else if (e.target.closest('[data-work]')) {
+      } else if (e.target.closest('[data-drwork]')) {
         out.innerHTML = (q.why ? `<p class="dr-why">${q.why}</p>` : `<p class="dr-why"><b>${q.value}</b></p>`);
-      } else if (e.target.closest('[data-show]')) {
-        out.innerHTML = `<p class="dr-why">${q.why}</p><p class="dr-self">Did yours say the same? <button class="dr-btn" data-got="1">Yes</button> <button class="dr-btn is-quiet" data-got="0">Not yet</button></p>`;
-      } else if (e.target.closest('[data-got]')) {
-        const ok = e.target.closest('[data-got]').dataset.got === '1';
+      } else if (e.target.closest('[data-drshow]')) {
+        out.innerHTML = `<p class="dr-why">${q.why}</p><p class="dr-self">Did yours say the same? <button class="dr-btn" data-drgot="1">Yes</button> <button class="dr-btn is-quiet" data-drgot="0">Not yet</button></p>`;
+      } else if (e.target.closest('[data-drgot]')) {
+        const ok = e.target.closest('[data-drgot]').dataset.drgot === '1';
         out.querySelector('.dr-self').innerHTML = ok ? '<b class="dr-yes">Got it.</b>' : '<b class="dr-no">Come back to this one.</b>';
         done(li, q, ok, c, card);
       }
     };
-    const keydown = e => { if (e.key === 'Enter' && e.target.matches('.dr-num input')) { e.preventDefault(); e.target.closest('.dr-num').querySelector('[data-check]').click(); } };
+    const keydown = e => { if (e.key === 'Enter' && e.target.matches('.dr-num input')) { e.preventDefault(); e.target.closest('.dr-num').querySelector('[data-drcheck]').click(); } };
     view.addEventListener('click', click); view.addEventListener('keydown', keydown);
     return () => { view.removeEventListener('click', click); view.removeEventListener('keydown', keydown); };
   },

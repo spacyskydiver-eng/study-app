@@ -92,7 +92,7 @@ const isDone = id => !!doneMap()[id];
 const checkBtn = (id, label) => `<button class="nv-check${isDone(id) ? ' is-on' : ''}" data-check="${esc(id)}" role="checkbox" aria-checked="${isDone(id)}" title="${isDone(id) ? 'Gone through. Click to untick' : 'Tick when you have gone through it'}">${icon('check')}${label ? `<span>${esc(label)}</span>` : ''}</button>`;
 function paintChecks(root = document) {
   const d = doneMap();
-  root.querySelectorAll('[data-check]').forEach(b => { const on = !!d[b.dataset.check]; b.classList.toggle('is-on', on); b.setAttribute('aria-checked', on); b.title = on ? 'Gone through. Click to untick' : 'Tick when you have gone through it'; });
+  root.querySelectorAll('.nv-check[data-check]').forEach(b => { const on = !!d[b.dataset.check]; b.classList.toggle('is-on', on); b.setAttribute('aria-checked', on); b.title = on ? 'Gone through. Click to untick' : 'Tick when you have gone through it'; });
   root.querySelectorAll('[data-done-count]').forEach(el => { const ids = el.dataset.doneCount.split('|').filter(Boolean); const n = ids.filter(i => d[i]).length; el.textContent = ids.length ? `${n}/${ids.length}` : ''; el.classList.toggle('is-all', ids.length > 0 && n === ids.length); });
 }
 /* A tick the server hasn't confirmed waits in novaDonePending, so one made offline is sent later and
@@ -132,7 +132,7 @@ async function loadDone() {
 }
 window.addEventListener('online', () => { doneLoaded = false; loadDone(); });
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-check]'); if (!b || !B.isNova()) return;
+  const b = e.target.closest('.nv-check[data-check]'); if (!b || !B.isNova()) return;
   e.preventDefault(); e.stopPropagation();
   setDone(b.dataset.check, !isDone(b.dataset.check));
 }, true);
