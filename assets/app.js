@@ -1498,8 +1498,8 @@ window.BV = {
   },
 };
 
-/* ------------------------------------------------------------------ hourly PIN
-   The worker gives each PIN entry one hour and sets site_exp to when it ends. When that time
+/* ------------------------------------------------------------------ two-hour PIN
+   The worker gives each PIN entry two hours and sets site_exp to when it ends. When that time
    passes the page asks the server, and reloads into the PIN screen if the server says so. With no
    answer the phone is offline and this is the saved copy: it stays open, so a card session isn't
    thrown out every 30 seconds, and the PIN comes back as soon as the server can be reached.

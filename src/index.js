@@ -8,11 +8,11 @@ import { ttsApi } from "./tts.js";
    same textbook-db database via the D1 binding below) but keeps its own separate cookie/session,
    since this is a separate Worker from the engine. */
 
-// One hour per PIN entry. The cookie name changed when sessions went hourly, so older long-lived
+// Two hours per PIN entry. The cookie name changed when sessions went hourly, so older long-lived
 // sessions stop working. site_exp (readable by the page) tells the app when to reload.
 const SESSION_COOKIE = "site_session_h";
 const EXP_COOKIE = "site_exp";
-const SESSION_MS = 3600000;
+const SESSION_MS = 2 * 3600000;
 const PIN_WINDOW_MS = 3600000;
 const PIN_MAX_ATTEMPTS = 8;
 

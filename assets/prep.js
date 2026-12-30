@@ -4,7 +4,7 @@
    and the Section A topics in order of how many questions they get.
 
    State is a flat map of ticks: `done['<id>.<step>'] = timestamp`, negative once un-ticked, so the
-   newest change wins when two devices merge. Minutes done on a day come from those timestamps.
+   newest change wins when two devices merge. Minutes done today are the ticks since he started the day.
 
    Two phases. "learn" is all the learning plus the older papers, finished by the ready date.
    "final" is the newest papers, kept back for the days between the ready date and the first exam.
@@ -42,6 +42,24 @@ function setDone(k, on) {
   save();
 }
 
+/* ------------------------------------------------------------------ his day
+   A day on the tracker starts when he presses "Start next day", never because the clock passed
+   midnight: S.day = { at, by }, by 'me' once pressed. Everything ticked since `at` is today's.
+   The first one is made from what is already there: the day of the last tick if that was within 12
+   hours, so an evening already under way is kept. */
+function day() {
+  if (!S.day || !S.day.at) {
+    const now = Date.now(), last = Math.max(0, ...Object.values(S.done).filter(t => t > 0 && t <= now));
+    S.day = { at: dayStart(now - last < DAY / 2 ? last : now), by: 'auto' };
+    store.set(KEY, S);
+  }
+  return S.day;
+}
+function nextDay() { S.day = { at: Date.now(), by: 'me' }; save(); }
+/* The date the countdown uses. It stays put past midnight. A whole day missed does count, because
+   the exam has come closer: from then on it follows one day behind the calendar. */
+const planDay = () => { const d = new Date(dayStart(Date.now())); d.setDate(d.getDate() - 1); return Math.max(dayStart(day().at), d.getTime()); };
+
 /* ------------------------------------------------------------------ exam dates
    Individual dates are not published yet, so everything counts down to the first day of the
    assessment window until he types a real date in. */
@@ -55,8 +73,8 @@ function firstExamMs() {
 const buffer = () => (typeof S.buffer === 'number' ? S.buffer : 7);
 const readyMs = () => firstExamMs() - buffer() * DAY;
 /* days up to the ready date, which is the first exam less the buffer he wants to be finished by */
-const daysLeft = () => Math.max(1, Math.ceil((readyMs() - dayStart(Date.now())) / DAY));
-const daysToExam = () => Math.max(0, Math.ceil((firstExamMs() - dayStart(Date.now())) / DAY));
+const daysLeft = () => Math.max(1, Math.ceil((readyMs() - planDay()) / DAY));
+const daysToExam = () => Math.max(0, Math.ceil((firstExamMs() - planDay()) / DAY));
 
 /* ------------------------------------------------------------------ work items */
 /* Pace is how much faster he works than the listed minutes. */
@@ -85,17 +103,14 @@ function items(ex) {
 }
 const allItems = () => P.exams.flatMap(items);
 
-function minutesOn(dateStr) {
-  const from = parseISO(dateStr), to = from + DAY;
-  return sum(allItems().filter(i => { const ts = S.done[i.k] || 0; return ts >= from && ts < to; }), i => i.est);
-}
+const minutesToday = () => sum(allItems().filter(i => (S.done[i.k] || 0) >= day().at), i => i.est);
 
 /* ------------------------------------------------------------------ the plan */
 function plan() {
   const all = allItems(), cap = P.dailyCapMins;
   const left = ph => sum(all.filter(i => !i.done && i.phase === ph), i => i.est);
-  const learn = left('learn'), final = left('final'), did = minutesOn(today());
-  const inFinal = !learn || dayStart(Date.now()) >= readyMs();
+  const learn = left('learn'), final = left('final'), did = minutesToday();
+  const inFinal = !learn || planDay() >= readyMs();
   const days = inFinal ? Math.max(1, daysToExam()) : daysLeft();
   // the day's number is set by what was left this morning, so ticking things does not lower it
   const morning = (inFinal ? learn + final : learn) + did;
@@ -115,9 +130,9 @@ function order() {
   });
   return out.sort((a, b) => a.key - b.key);
 }
-/* Fixed for the day: what was outstanding this morning. Ticked items stay on it, struck through. */
+/* Fixed until he starts the next day: what was outstanding when this one began. Ticked items stay on it, struck through. */
 function queue(limit) {
-  const start = parseISO(today()), out = [];
+  const start = day().at, out = [];
   let m = 0;
   for (const it of order()) {
     if (it.done && (S.done[it.k] || 0) < start) continue;
@@ -179,8 +194,8 @@ function header() {
   <div class="prep-plan${pl.over ? ' is-over' : ''}">
     <p class="prep-aim">${line}</p>
     ${bar(pl.did, Math.max(pl.need, pl.did) || 1, 'prep-bar-day')}
-    <p class="prep-daynums">Today: ${hrs(pl.did)} of ${hrs(pl.need)} h
-      <span><button class="prep-mini" data-act="dates">Exam dates</button><button class="prep-mini" data-act="buffer">Finish ${buffer()} days early</button><button class="prep-mini" data-act="pace">Pace ${pace() === 1 ? 'as listed' : pace() + '\u00d7'}</button></span></p>
+    <p class="prep-daynums">${iso(day().at) === today() ? 'Today' : `Day started ${niceDate(day().at)}`}: ${hrs(pl.did)} of ${hrs(pl.need)} h
+      <span><button class="prep-mini prep-next" data-act="next">Start next day</button><button class="prep-mini" data-act="dates">Exam dates</button><button class="prep-mini" data-act="buffer">Finish ${buffer()} days early</button><button class="prep-mini" data-act="pace">Pace ${pace() === 1 ? 'as listed' : pace() + '\u00d7'}</button></span></p>
   </div>`;
 }
 
@@ -281,6 +296,10 @@ function onClick(e) {
     for (const k of Object.keys(S.done)) S.done[k] = -now;
     save(); render(); B.toast('Tracker reset');
   }
+  if (act.dataset.act === 'next') {
+    if (act.dataset.sure !== '1') { act.dataset.sure = '1'; act.textContent = 'Tap again to start it'; return; }
+    nextDay(); render(); B.toast('New day started. Anything unticked has moved over');
+  }
   if (act.dataset.act === 'dates') datesDialog();
   if (act.dataset.act === 'buffer') pick('Finish the learning this early', 'buffer', buffer(), [3, 5, 7, 10], n => `${n} days`);
   if (act.dataset.act === 'pace') pick('How fast you really work', 'pace', pace(), [1, 1.2, 1.35, 1.5, 1.75, 2], n => n === 1 ? 'As listed' : n + '\u00d7 faster');
@@ -328,12 +347,20 @@ function datesDialog() {
 /* ------------------------------------------------------------------ sync
    flashcards.js carries this in the signed-in progress blob. Ticks merge one by one, newest change
    wins; the settings (dates, days early, pace) go together, from whichever device set them last. */
-function snapshot() { return { v: 2, start: S.start, done: S.done, dates: S.dates || {}, buffer: S.buffer, pace: S.pace, optAt: S.optAt || 0 }; }
+function snapshot() { return { v: 2, start: S.start, done: S.done, dates: S.dates || {}, buffer: S.buffer, pace: S.pace, optAt: S.optAt || 0, day: S.day }; }
+/* a day he started himself beats one made automatically; then the latest press wins */
+function mergeDay(x, y) {
+  if (!x || !x.at) return y;
+  if (!y || !y.at) return x;
+  if (x.by !== y.by) return x.by === 'me' ? x : y;
+  return (x.by === 'me') === (x.at >= y.at) ? x : y;
+}
 function merge(a, b) {
   a = a || {}; b = b || {};
   const s = (b.optAt || 0) > (a.optAt || 0) ? b : a, o = s === a ? b : a;
   const out = { v: 2, start: a.start || b.start, done: {}, dates: s.optAt ? (s.dates || {}) : Object.assign({}, b.dates, a.dates), optAt: s.optAt || 0 };
   for (const n of ['buffer', 'pace']) out[n] = typeof s[n] === 'number' ? s[n] : o[n];
+  out.day = mergeDay(a.day, b.day);
   const da = a.done || {}, db = b.done || {};
   for (const k of new Set([...Object.keys(da), ...Object.keys(db)])) {
     out.done[k] = Math.abs(db[k] || 0) > Math.abs(da[k] || 0) ? db[k] : da[k];
